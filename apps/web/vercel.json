@@ -1,0 +1,6 @@
+{
+  "installCommand": "cd ../.. && npm install",
+  "buildCommand": "cd ../.. && npm run db:generate -w @karinama/api && npm run build -w @karinama/web",
+  "framework": "nextjs",
+  "regions": ["bom1"]
+}

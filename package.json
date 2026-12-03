@@ -1,0 +1,17 @@
+{
+  "name": "karinama",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run dev -w @karinama/api\" \"npm run dev -w @karinama/web\"",
+    "dev:api": "npm run dev -w @karinama/api",
+    "dev:web": "npm run dev -w @karinama/web",
+    "db:push": "npm run db:push -w @karinama/api",
+    "db:seed": "npm run db:seed -w @karinama/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
