@@ -1,7 +1,7 @@
 export const dynamic = 'force-dynamic';
 
 import { ChronicleCard } from '@/components/ChronicleCard';
-import { getChronicles } from '@/lib/api';
+import { getChronicles } from '@/lib/serverData';
 
 export const metadata = { title: 'Chronicles' };
 

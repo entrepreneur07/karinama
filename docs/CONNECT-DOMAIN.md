@@ -7,9 +7,8 @@ Single Vercel project hosts **both** the storefront and `/api/v1/*` (no separate
 SQLite does not work on Vercel. Use **Neon** (free):
 
 1. Create a project at [neon.tech](https://neon.tech).
-2. Copy the **PostgreSQL** connection string.
-3. In `apps/api/prisma/schema.prisma`, change `provider = "sqlite"` → `provider = "postgresql"` (only for production deploys; or keep Postgres everywhere).
-4. From your machine, with `DATABASE_URL` set to Neon:
+2. Copy the **PostgreSQL** connection string (use Neon **pooled** / connection-pooler host for Vercel serverless, with `?sslmode=require`).
+3. From your machine, with `DATABASE_URL` set to Neon (if you skip push/seed, the site shows a server error — tables missing):
 
    ```bash
    cd "/Users/sarthak/Coding practice/karinama"

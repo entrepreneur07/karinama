@@ -3,7 +3,7 @@ export const dynamic = 'force-dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getProduct } from '@/lib/api';
+import { getProduct } from '@/lib/serverData';
 import { formatUsd, statusLabel } from '@/lib/format';
 
 type Props = { params: Promise<{ slug: string }> };

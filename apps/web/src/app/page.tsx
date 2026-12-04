@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ChronicleCard } from '@/components/ChronicleCard';
 import { ProductCard } from '@/components/ProductCard';
-import { getChronicles, getProducts } from '@/lib/api';
+import { getChronicles, getProducts } from '@/lib/serverData';
 
 export default async function HomePage() {
   const [chronicles, products] = await Promise.all([getChronicles(), getProducts()]);

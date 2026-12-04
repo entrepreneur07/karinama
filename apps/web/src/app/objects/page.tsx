@@ -1,7 +1,7 @@
 export const dynamic = 'force-dynamic';
 
 import { ProductCard } from '@/components/ProductCard';
-import { getProducts, getChronicles } from '@/lib/api';
+import { getProducts, getChronicles } from '@/lib/serverData';
 import Link from 'next/link';
 
 export const metadata = { title: 'Objects' };

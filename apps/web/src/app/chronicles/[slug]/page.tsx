@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ProductCard } from '@/components/ProductCard';
-import { getChronicle } from '@/lib/api';
+import { getChronicle } from '@/lib/serverData';
 
 type Props = { params: Promise<{ slug: string }> };
 

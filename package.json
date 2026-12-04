@@ -9,7 +9,8 @@
     "dev:api": "npm run dev -w @karinama/api",
     "dev:web": "npm run dev -w @karinama/web",
     "db:push": "npm run db:push -w @karinama/api",
-    "db:seed": "npm run db:seed -w @karinama/api"
+    "db:seed": "npm run db:seed -w @karinama/api",
+    "postinstall": "npm run db:generate -w @karinama/api"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

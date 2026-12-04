@@ -1,5 +1,6 @@
 import { prisma } from '../lib/prisma';
 import { AppError } from '../errors/AppError';
+import { serializeProduct } from './productService';
 
 export async function listChronicles() {
   return prisma.chronicle.findMany({
@@ -18,5 +19,8 @@ export async function getChronicleBySlug(slug: string) {
   if (!chronicle) {
     throw new AppError('Chronicle not found', { statusCode: 404, code: 'NOT_FOUND' });
   }
-  return chronicle;
+  return {
+    ...chronicle,
+    products: chronicle.products.map(serializeProduct),
+  };
 }
