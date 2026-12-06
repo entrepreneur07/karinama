@@ -2,7 +2,7 @@ import type { ProductStatus } from '@prisma/client';
 import { prisma } from '../lib/prisma';
 import { AppError } from '../errors/AppError';
 
-function parseImages(images: string): string[] {
+function parseJsonArray(images: string): string[] {
   try {
     const parsed = JSON.parse(images) as unknown;
     return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : [];
@@ -11,15 +11,38 @@ function parseImages(images: string): string[] {
   }
 }
 
-export function serializeProduct<T extends { images: string }>(product: T) {
-  return { ...product, images: parseImages(product.images) };
+function parseSpecifications(raw: string): Record<string, string> {
+  try {
+    const parsed = JSON.parse(raw) as unknown;
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      return Object.fromEntries(
+        Object.entries(parsed).filter(([, v]) => typeof v === 'string') as [string, string][],
+      );
+    }
+    return {};
+  } catch {
+    return {};
+  }
 }
 
-export async function listProducts(filters?: { chronicleSlug?: string; status?: ProductStatus }) {
-  const chronicleId = filters?.chronicleSlug
+export function serializeProduct<
+  T extends { images: string; specifications: string },
+>(product: T) {
+  return {
+    ...product,
+    images: parseJsonArray(product.images),
+    specifications: parseSpecifications(product.specifications),
+  };
+}
+
+export async function listProducts(filters?: {
+  categorySlug?: string;
+  status?: ProductStatus;
+}) {
+  const categoryId = filters?.categorySlug
     ? (
-        await prisma.chronicle.findUnique({
-          where: { slug: filters.chronicleSlug },
+        await prisma.category.findUnique({
+          where: { slug: filters.categorySlug },
           select: { id: true },
         })
       )?.id
@@ -27,11 +50,14 @@ export async function listProducts(filters?: { chronicleSlug?: string; status?: 
 
   const products = await prisma.product.findMany({
     where: {
-      ...(chronicleId ? { chronicleId } : {}),
+      ...(categoryId ? { categoryId } : {}),
       ...(filters?.status ? { status: filters.status } : {}),
     },
-    orderBy: [{ chronicle: { sortOrder: 'asc' } }, { sortOrder: 'asc' }],
-    include: { chronicle: { select: { code: true, slug: true, title: true } } },
+    orderBy: [{ category: { sortOrder: 'asc' } }, { sortOrder: 'asc' }],
+    include: {
+      category: { select: { slug: true, name: true } },
+      artist: { select: { slug: true, name: true, portraitUrl: true, craftLine: true } },
+    },
   });
   return products.map(serializeProduct);
 }
@@ -39,7 +65,10 @@ export async function listProducts(filters?: { chronicleSlug?: string; status?: 
 export async function getProductBySlug(slug: string) {
   const product = await prisma.product.findUnique({
     where: { slug },
-    include: { chronicle: true },
+    include: {
+      category: true,
+      artist: true,
+    },
   });
   if (!product) {
     throw new AppError('Object not found', { statusCode: 404, code: 'NOT_FOUND' });
@@ -50,30 +79,46 @@ export async function getProductBySlug(slug: string) {
 export type CreateProductInput = {
   slug: string;
   name: string;
-  chronicleId: string;
+  categoryId: string;
+  artistId: string;
   description: string;
+  storyExcerpt?: string;
   materials: string;
+  artform: string;
+  giTag?: string;
+  provenance: string;
+  authenticityNotes: string;
+  careInstructions?: string;
+  complianceNotes?: string;
   dimensionsIn?: string;
   dimensionsCm?: string;
-  artisanName?: string;
+  weightGrams?: number;
   clusterLocation?: string;
   priceUsdCents?: number;
   status?: ProductStatus;
+  leadTimeDays?: number;
+  leadTimeNote?: string;
+  specifications?: Record<string, string>;
   images?: string[];
   sortOrder?: number;
 };
 
 export async function createProduct(input: CreateProductInput) {
-  const chronicle = await prisma.chronicle.findUnique({ where: { id: input.chronicleId } });
-  if (!chronicle) {
-    throw new AppError('Chronicle not found', { statusCode: 400, code: 'BAD_REQUEST' });
+  const [category, artist] = await Promise.all([
+    prisma.category.findUnique({ where: { id: input.categoryId } }),
+    prisma.artist.findUnique({ where: { id: input.artistId } }),
+  ]);
+  if (!category || !artist) {
+    throw new AppError('Category or artist not found', { statusCode: 400, code: 'BAD_REQUEST' });
   }
+  const { specifications, images, ...rest } = input;
   const product = await prisma.product.create({
     data: {
-      ...input,
-      images: JSON.stringify(input.images ?? []),
+      ...rest,
+      images: JSON.stringify(images ?? []),
+      specifications: JSON.stringify(specifications ?? {}),
     },
-    include: { chronicle: true },
+    include: { category: true, artist: true },
   });
   return serializeProduct(product);
 }
@@ -83,14 +128,15 @@ export async function updateProduct(id: string, input: Partial<CreateProductInpu
   if (!existing) {
     throw new AppError('Object not found', { statusCode: 404, code: 'NOT_FOUND' });
   }
-  const { images, ...rest } = input;
+  const { specifications, images, ...rest } = input;
   const product = await prisma.product.update({
     where: { id },
     data: {
       ...rest,
       ...(images !== undefined ? { images: JSON.stringify(images) } : {}),
+      ...(specifications !== undefined ? { specifications: JSON.stringify(specifications) } : {}),
     },
-    include: { chronicle: true },
+    include: { category: true, artist: true },
   });
   return serializeProduct(product);
 }

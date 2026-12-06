@@ -1,22 +1,40 @@
 import 'server-only';
 
-import * as chronicleService from '@karinama/api/services/chronicleService';
+import * as artistService from '@karinama/api/services/artistService';
+import * as categoryService from '@karinama/api/services/categoryService';
 import * as productService from '@karinama/api/services/productService';
 
-export type { Chronicle, Product, ProductStatus } from '@/lib/api';
+export type {
+  Artist,
+  Category,
+  Product,
+  ProductStatus,
+} from '@/lib/api';
 
-/** Server components call Prisma via services — no HTTP self-fetch on Vercel. */
-export async function getChronicles() {
-  return chronicleService.listChronicles();
+export async function getCategories() {
+  return categoryService.listCategories();
 }
 
-export async function getChronicle(slug: string) {
-  return chronicleService.getChronicleBySlug(slug);
+export async function getCategory(slug: string) {
+  return categoryService.getCategoryBySlug(slug);
 }
 
-export async function getProducts(params?: { chronicle?: string }) {
+export async function getArtists() {
+  return artistService.listArtists();
+}
+
+export async function getArtist(slug: string) {
+  return artistService.getArtistBySlug(slug);
+}
+
+export async function getProducts(params?: { category?: string; status?: string }) {
   return productService.listProducts(
-    params?.chronicle ? { chronicleSlug: params.chronicle } : undefined,
+    params?.category || params?.status
+      ? {
+          categorySlug: params.category,
+          status: params.status as import('@prisma/client').ProductStatus | undefined,
+        }
+      : undefined,
   );
 }
 

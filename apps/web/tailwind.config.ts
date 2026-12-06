@@ -6,7 +6,11 @@ const config: Config = {
     extend: {
       colors: {
         obsidian: { DEFAULT: '#111111', soft: '#181818' },
-        brass: { DEFAULT: '#C89D66', dark: '#B88B52' },
+        brass: {
+          DEFAULT: '#C89D66',
+          dark: '#B88B52',
+          light: '#E8D4A8',
+        },
         kora: { DEFAULT: '#F4EFE6', dark: '#E8E0D4' },
       },
       fontFamily: {

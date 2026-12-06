@@ -3,8 +3,9 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 enum ProductStatus {
@@ -13,15 +14,12 @@ enum ProductStatus {
   SOLD_OUT
 }
 
-model Chronicle {
+model Category {
   id           String    @id @default(cuid())
-  code         String    @unique
   slug         String    @unique
-  title        String
-  subtitle     String?
-  cluster      String
-  materials    String
-  storyHook    String
+  name         String
+  tagline      String?
+  description  String
   heroImageUrl String?
   sortOrder    Int       @default(0)
   products     Product[]
@@ -29,24 +27,53 @@ model Chronicle {
   updatedAt    DateTime  @updatedAt
 }
 
+model Artist {
+  id           String    @id @default(cuid())
+  slug         String    @unique
+  name         String
+  honorific    String?
+  title        String?
+  bio          String
+  portraitUrl  String?
+  cluster      String
+  craftLine    String
+  yearsActive  String?
+  sortOrder    Int       @default(0)
+  products     Product[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
 model Product {
-  id              String        @id @default(cuid())
-  slug            String        @unique
-  name            String
-  chronicleId     String
-  chronicle       Chronicle     @relation(fields: [chronicleId], references: [id], onDelete: Cascade)
-  description     String
-  materials       String
-  dimensionsIn    String?
-  dimensionsCm    String?
-  artisanName     String?
-  clusterLocation String?
-  priceUsdCents   Int?
-  status          ProductStatus @default(IN_DEVELOPMENT)
-  images          String        @default("[]")
-  sortOrder       Int           @default(0)
-  createdAt       DateTime      @default(now())
-  updatedAt       DateTime      @updatedAt
+  id                  String        @id @default(cuid())
+  slug                String        @unique
+  name                String
+  categoryId          String
+  category            Category      @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  artistId            String
+  artist              Artist        @relation(fields: [artistId], references: [id], onDelete: Restrict)
+  description         String
+  storyExcerpt        String?
+  materials           String
+  artform             String
+  giTag               String?
+  provenance          String
+  authenticityNotes   String
+  careInstructions    String?
+  complianceNotes     String?
+  dimensionsIn        String?
+  dimensionsCm        String?
+  weightGrams         Int?
+  clusterLocation     String?
+  priceUsdCents       Int?
+  status              ProductStatus @default(IN_DEVELOPMENT)
+  leadTimeDays        Int?
+  leadTimeNote        String?
+  specifications      String        @default("{}")
+  images              String        @default("[]")
+  sortOrder           Int           @default(0)
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
 }
 
 model Inquiry {

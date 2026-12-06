@@ -10,18 +10,30 @@ function apiBase() {
 
 export type ProductStatus = 'IN_DEVELOPMENT' | 'AVAILABLE' | 'SOLD_OUT';
 
-export type Chronicle = {
+export type Category = {
   id: string;
-  code: string;
   slug: string;
-  title: string;
-  subtitle: string | null;
-  cluster: string;
-  materials: string;
-  storyHook: string;
+  name: string;
+  tagline: string | null;
+  description: string;
   heroImageUrl: string | null;
   sortOrder: number;
   _count?: { products: number };
+  products?: Product[];
+};
+
+export type Artist = {
+  id: string;
+  slug: string;
+  name: string;
+  honorific: string | null;
+  title: string | null;
+  bio: string;
+  portraitUrl: string | null;
+  cluster: string;
+  craftLine: string;
+  yearsActive: string | null;
+  sortOrder: number;
   products?: Product[];
 };
 
@@ -29,18 +41,30 @@ export type Product = {
   id: string;
   slug: string;
   name: string;
-  chronicleId: string;
+  categoryId: string;
+  artistId: string;
   description: string;
+  storyExcerpt: string | null;
   materials: string;
+  artform: string;
+  giTag: string | null;
+  provenance: string;
+  authenticityNotes: string;
+  careInstructions: string | null;
+  complianceNotes: string | null;
   dimensionsIn: string | null;
   dimensionsCm: string | null;
-  artisanName: string | null;
+  weightGrams: number | null;
   clusterLocation: string | null;
   priceUsdCents: number | null;
   status: ProductStatus;
+  leadTimeDays: number | null;
+  leadTimeNote: string | null;
+  specifications: Record<string, string>;
   images: string[];
   sortOrder: number;
-  chronicle?: Pick<Chronicle, 'code' | 'slug' | 'title'>;
+  category?: Pick<Category, 'slug' | 'name'> | Category;
+  artist?: (Pick<Artist, 'slug' | 'name'> & Partial<Pick<Artist, 'portraitUrl' | 'craftLine' | 'bio'>>) | Artist;
 };
 
 async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
@@ -59,18 +83,23 @@ async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-export async function getChronicles() {
-  const { data } = await fetchJson<{ data: Chronicle[] }>('/api/v1/chronicles');
+export async function getCategories() {
+  const { data } = await fetchJson<{ data: Category[] }>('/api/v1/categories');
   return data;
 }
 
-export async function getChronicle(slug: string) {
-  const { data } = await fetchJson<{ data: Chronicle }>(`/api/v1/chronicles/${slug}`);
+export async function getCategory(slug: string) {
+  const { data } = await fetchJson<{ data: Category }>(`/api/v1/categories/${slug}`);
   return data;
 }
 
-export async function getProducts(params?: { chronicle?: string }) {
-  const qs = params?.chronicle ? `?chronicle=${encodeURIComponent(params.chronicle)}` : '';
+export async function getArtist(slug: string) {
+  const { data } = await fetchJson<{ data: Artist }>(`/api/v1/artists/${slug}`);
+  return data;
+}
+
+export async function getProducts(params?: { category?: string }) {
+  const qs = params?.category ? `?category=${encodeURIComponent(params.category)}` : '';
   const { data } = await fetchJson<{ data: Product[] }>(`/api/v1/objects${qs}`);
   return data;
 }
@@ -93,17 +122,14 @@ export async function submitInquiry(body: {
   });
 }
 
-export async function adminCreateProduct(
-  body: Record<string, unknown>,
-  adminKey: string,
-) {
+export async function adminCreateProduct(body: Record<string, unknown>) {
   const base = apiBase() || getSiteUrl();
   const res = await fetch(`${base}/api/v1/admin/objects`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'x-admin-key': adminKey,
     },
+    credentials: 'include',
     body: JSON.stringify(body),
     cache: 'no-store',
   });

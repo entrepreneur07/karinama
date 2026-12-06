@@ -26,7 +26,7 @@ export function TradeInquiryForm() {
       });
       if (!res.ok) {
         const j = await res.json().catch(() => ({}));
-        throw new Error((j as { error?: { message?: string } })?.error?.message ?? 'Could not send');
+        throw new Error(formatInquiryApiError(j));
       }
       setStatus('ok');
       form.reset();
@@ -45,7 +45,15 @@ export function TradeInquiryForm() {
       </Field>
       <Field label="Name" name="name" required />
       <Field label="Email" name="email" type="email" required />
-      <Field label="Message" name="message" as="textarea" required rows={6} placeholder="Markets, MOQ, timelines…" />
+      <Field
+        label="Message"
+        name="message"
+        as="textarea"
+        required
+        rows={6}
+        minLength={10}
+        placeholder="Markets, MOQ, timelines… (at least 10 characters)"
+      />
 
       <button
         type="submit"
@@ -56,11 +64,23 @@ export function TradeInquiryForm() {
       </button>
 
       {status === 'ok' && (
-        <p className="text-sm text-obsidian/70">Thank you — we will reply from sarthak@karinama.com.</p>
+        <p className="text-sm text-obsidian/70">Thank you — we will connect with you soon.</p>
       )}
       {status === 'error' && error && <p className="text-sm text-red-800">{error}</p>}
     </form>
   );
+}
+
+function formatInquiryApiError(body: unknown): string {
+  const error = (body as { error?: { message?: unknown } })?.error;
+  if (!error?.message) return 'Could not send';
+  if (typeof error.message === 'string') return error.message;
+  if (typeof error.message === 'object' && error.message !== null) {
+    return Object.entries(error.message as Record<string, string[] | undefined>)
+      .flatMap(([field, messages]) => (messages ?? []).map((m) => `${field}: ${m}`))
+      .join(' ');
+  }
+  return 'Could not send';
 }
 
 function Field({
@@ -70,6 +90,7 @@ function Field({
   type,
   required,
   rows,
+  minLength,
   placeholder,
   children,
 }: {
@@ -79,6 +100,7 @@ function Field({
   type?: string;
   required?: boolean;
   rows?: number;
+  minLength?: number;
   placeholder?: string;
   children?: React.ReactNode;
 }) {
@@ -89,7 +111,14 @@ function Field({
     <label className="block text-xs uppercase tracking-widest text-obsidian/60">
       {label}
       {as === 'textarea' ? (
-        <textarea name={name} required={required} rows={rows} placeholder={placeholder} className={className} />
+        <textarea
+          name={name}
+          required={required}
+          rows={rows}
+          minLength={minLength}
+          placeholder={placeholder}
+          className={className}
+        />
       ) : as === 'select' ? (
         <select name={name} className={className}>
           {children}

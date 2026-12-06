@@ -1,15 +1,32 @@
 import { NextResponse } from 'next/server';
 import { ZodError } from 'zod';
 import { AppError } from '@karinama/api/errors/AppError';
+import { auth } from '@/auth';
+import { isAdminEmail } from '@/lib/adminAllowlist';
 
 export function jsonData<T>(data: T, status = 200) {
   return NextResponse.json({ data }, { status });
 }
 
+function zodErrorMessage(err: ZodError) {
+  const fieldErrors = err.flatten().fieldErrors;
+  const parts = Object.entries(fieldErrors).flatMap(([field, messages]) =>
+    (messages ?? []).map((m) => `${field}: ${m}`),
+  );
+  return parts.join(' ') || 'Validation failed';
+}
+
 export function handleRouteError(err: unknown) {
   if (err instanceof ZodError) {
+    const fieldErrors = err.flatten().fieldErrors;
     return NextResponse.json(
-      { error: { code: 'VALIDATION_ERROR', message: err.flatten().fieldErrors } },
+      {
+        error: {
+          code: 'VALIDATION_ERROR',
+          message: zodErrorMessage(err),
+          details: fieldErrors,
+        },
+      },
       { status: 400 },
     );
   }
@@ -43,4 +60,22 @@ export function requireAdminKey(request: Request): string | NextResponse {
     );
   }
   return key;
+}
+
+/** Session cookie (browser admin) or optional `x-admin-key` for scripts/CI. */
+export async function requireAdmin(request: Request): Promise<true | NextResponse> {
+  const session = await auth();
+  if (session?.user?.email && isAdminEmail(session.user.email)) {
+    return true;
+  }
+
+  const keyResult = requireAdminKey(request);
+  if (typeof keyResult === 'string') {
+    return true;
+  }
+
+  return NextResponse.json(
+    { error: { code: 'UNAUTHORIZED', message: 'Unauthorized' } },
+    { status: 401 },
+  );
 }

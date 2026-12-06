@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     "./errors/AppError": "./src/errors/AppError.ts",
-    "./services/chronicleService": "./src/services/chronicleService.ts",
+    "./services/categoryService": "./src/services/categoryService.ts",
+    "./services/artistService": "./src/services/artistService.ts",
     "./services/productService": "./src/services/productService.ts",
     "./services/inquiryService": "./src/services/inquiryService.ts"
   },
@@ -18,9 +19,12 @@
     "db:generate": "prisma generate"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "@prisma/adapter-neon": "^7.10.1",
     "@prisma/client": "^6.1.0",
     "cors": "^2.8.5",
     "express": "^5.1.0",
+    "ws": "^8.23.1",
     "zod": "^3.24.1"
   },
   "prisma": {
@@ -30,6 +34,7 @@
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.0",
     "@types/node": "^22.10.2",
+    "@types/ws": "^8.18.2",
     "prisma": "^6.1.0",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2"

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
+import { LayoutShell } from '@/components/LayoutShell';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({
@@ -35,10 +34,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
-      <body className="font-sans min-h-screen flex flex-col">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+      <body className="font-sans min-h-screen flex flex-col bg-transparent text-obsidian">
+        <LayoutShell>{children}</LayoutShell>
       </body>
     </html>
   );

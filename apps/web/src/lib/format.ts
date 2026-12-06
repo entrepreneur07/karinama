@@ -19,3 +19,17 @@ export function statusLabel(status: ProductStatus) {
       return 'In development';
   }
 }
+
+export function formatWeight(grams: number | null | undefined) {
+  if (grams == null) return null;
+  if (grams >= 1000) return `${(grams / 1000).toFixed(2)} kg`;
+  return `${grams} g`;
+}
+
+export function formatLeadTime(days: number | null | undefined, note: string | null | undefined) {
+  if (note) return note;
+  if (days == null) return null;
+  if (days < 7) return `${days} days`;
+  const weeks = Math.round(days / 7);
+  return `≈ ${weeks} week${weeks === 1 ? '' : 's'}`;
+}

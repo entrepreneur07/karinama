@@ -5,8 +5,8 @@ import * as productService from '../services/productService';
 export const listProducts: RequestHandler = async (req, res, next) => {
   try {
     const status = req.query.status as ProductStatus | undefined;
-    const chronicleSlug = req.query.chronicle as string | undefined;
-    const data = await productService.listProducts({ status, chronicleSlug });
+    const categorySlug = req.query.category as string | undefined;
+    const data = await productService.listProducts({ status, categorySlug });
     res.json({ data });
   } catch (e) {
     next(e);

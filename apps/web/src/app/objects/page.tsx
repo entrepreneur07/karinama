@@ -1,67 +1,45 @@
 export const dynamic = 'force-dynamic';
 
-import { ProductCard } from '@/components/ProductCard';
-import { getProducts, getChronicles } from '@/lib/serverData';
 import Link from 'next/link';
+import { InnerPageHero } from '@/components/InnerPageHero';
+import { ProductCard } from '@/components/ProductCard';
+import { PAGE_BACKGROUNDS } from '@/lib/pageBackgrounds';
+import { getCategories, getProducts } from '@/lib/serverData';
 
 export const metadata = { title: 'Objects' };
 
-type Props = { searchParams: Promise<{ chronicle?: string }> };
-
-export default async function ObjectsPage({ searchParams }: Props) {
-  const { chronicle } = await searchParams;
-  const [products, chronicles] = await Promise.all([
-    getProducts(chronicle ? { chronicle } : undefined),
-    getChronicles(),
-  ]);
+export default async function ObjectsPage() {
+  const [products, categories] = await Promise.all([getProducts(), getCategories()]);
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-16">
-      <p className="text-xs uppercase tracking-widest2 text-brass-dark">Catalog</p>
-      <h1 className="font-display text-5xl text-obsidian mt-2">Objects</h1>
-      <p className="mt-4 max-w-2xl text-obsidian/70">
-        Export samples and production-ready SKUs. Status reflects studio and karkhana readiness.
-      </p>
+    <>
+      <InnerPageHero
+        image={PAGE_BACKGROUNDS.catalog}
+        eyebrow="Catalog"
+        title="Objects"
+        description="Documented handicraft for kitchen, dining, and home — each object linked to an artisan profile."
+      />
 
-      <div className="mt-8 flex flex-wrap gap-2">
-        <FilterPill href="/objects" active={!chronicle}>
-          All
-        </FilterPill>
-        {chronicles.map((c) => (
-          <FilterPill key={c.slug} href={`/objects?chronicle=${c.slug}`} active={chronicle === c.slug}>
-            {c.code} {c.title}
-          </FilterPill>
-        ))}
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mt-12">
-        {products.map((p) => (
-          <ProductCard key={p.id} product={p} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function FilterPill({
-  href,
-  active,
-  children,
-}: {
-  href: string;
-  active: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <Link
-      href={href}
-      className={`text-xs uppercase tracking-widest px-4 py-2 border transition-colors ${
-        active
-          ? 'bg-obsidian text-kora border-obsidian'
-          : 'border-obsidian/20 text-obsidian/70 hover:border-brass'
-      }`}
-    >
-      {children}
-    </Link>
+      <section className="mx-auto max-w-6xl px-6 pb-8 pt-12">
+        <nav className="flex flex-wrap gap-6">
+          {categories.map((c) => (
+            <Link
+              key={c.id}
+              href={`/${c.slug}`}
+              className="text-[10px] font-semibold uppercase tracking-[0.28em] text-obsidian/75 transition-colors hover:text-brass-dark"
+            >
+              {c.name}
+            </Link>
+          ))}
+        </nav>
+      </section>
+      <section className="mx-auto max-w-6xl px-6 pb-24">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {products.map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
+        </div>
+      </section>
+    </>
   );
 }

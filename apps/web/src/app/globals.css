@@ -8,10 +8,20 @@
   }
 
   body {
-    @apply bg-kora text-obsidian antialiased;
+    @apply text-obsidian antialiased;
+    font-feature-settings: 'kern' 1, 'liga' 1;
   }
 
   ::selection {
     @apply bg-brass/30 text-obsidian;
+  }
+}
+
+@keyframes heroKenBurns {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1.12);
   }
 }

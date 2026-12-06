@@ -7,7 +7,7 @@ Monorepo for **karinama.com**: editorial storefront (Next.js) + catalog API (Exp
 | Package | Path | Role |
 |---------|------|------|
 | `@karinama/web` | `apps/web` | Public site, admin product form, SEO |
-| `@karinama/api` | `apps/api` | REST API, SQLite/Postgres via Prisma |
+| `@karinama/api` | `apps/api` | REST API, Postgres via Prisma |
 
 ## Local setup
 
@@ -24,10 +24,12 @@ npm run dev
 
 Copy `apps/api/.env.example` → `apps/api/.env` and `apps/web/.env.example` → `apps/web/.env.local` if needed.
 
-### Admin (dev)
+### Admin auth
 
-- Open http://localhost:3000/admin
-- Uses `x-admin-key` header (`ADMIN_API_KEY` in API env; mirrored as `NEXT_PUBLIC_ADMIN_API_KEY` for local dev only)
+- **Sign in:** http://localhost:3000/admin → redirects to `/admin/login`
+- **Local dev:** set `AUTH_SECRET`, `ADMIN_EMAILS`, `ADMIN_DEV_EMAIL`, and `ADMIN_DEV_PASSWORD` in `apps/web/.env.local` (see `.env.example`)
+- **Production:** Google OAuth (`GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`) + `ADMIN_EMAILS` allowlist on Vercel
+- **API:** `/api/v1/admin/*` accepts session cookie or optional `x-admin-key` (`ADMIN_API_KEY`) for scripts
 
 ## Deploy & domain (karinama.com)
 
@@ -39,7 +41,8 @@ Copy `apps/api/.env.example` → `apps/api/.env` and `apps/web/.env.example` →
 
 ## Routes
 
-- `/` — home
-- `/chronicles`, `/chronicles/[slug]`
-- `/objects`, `/objects/[slug]`
-- `/craft-process`, `/trade`, `/admin`
+- `/` — immersive hero
+- `/kitchen`, `/dining`, `/home-decors` — categories
+- `/objects`, `/objects/[slug]` — catalog & dense product pages
+- `/artists/[slug]` — artisan profiles
+- `/blogs`, `/connect`, `/craft-process`, `/trade`, `/admin`

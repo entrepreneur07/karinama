@@ -7,7 +7,7 @@ Single Vercel project hosts **both** the storefront and `/api/v1/*` (no separate
 SQLite does not work on Vercel. Use **Neon** (free):
 
 1. Create a project at [neon.tech](https://neon.tech).
-2. Copy the **PostgreSQL** connection string (use Neon **pooled** / connection-pooler host for Vercel serverless, with `?sslmode=require`).
+2. In **Connect**, copy both strings: **pooled** → `DATABASE_URL` (app + Prisma Neon adapter), **direct** → `DIRECT_URL` (local `db:push` only), each with `?sslmode=require`.
 3. From your machine, with `DATABASE_URL` set to Neon (if you skip push/seed, the site shows a server error — tables missing):
 
    ```bash
@@ -25,11 +25,13 @@ SQLite does not work on Vercel. Use **Neon** (free):
 
    | Name | Value |
    |------|--------|
-   | `DATABASE_URL` | Neon connection string |
-   | `ADMIN_API_KEY` | Long random secret |
+   | `DATABASE_URL` | Neon pooled connection string |
+   | `DIRECT_URL` | Neon direct connection string |
+   | `AUTH_SECRET` | `openssl rand -base64 32` |
+   | `ADMIN_EMAILS` | Comma-separated admin emails |
+   | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google OAuth (callback `/api/auth/callback/google`) |
+   | `ADMIN_API_KEY` | Optional — scripts only, not browser |
    | `NEXT_PUBLIC_SITE_URL` | `https://karinama.com` |
-
-   Do **not** set `NEXT_PUBLIC_ADMIN_API_KEY` in production.
 
 5. Deploy.
 
