@@ -134,7 +134,7 @@ export function LandingHero() {
       </section>
 
       <ShopCategorySection />
-      <Footer variant="immersive" />
+      <Footer variant="immersive" backgroundImage="/brand/footer-home-bazaar.jpg" />
     </div>
   );
 }
