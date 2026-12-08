@@ -14,6 +14,16 @@ enum ProductStatus {
   SOLD_OUT
 }
 
+enum OrderStatus {
+  PENDING
+  PAID
+  FAILED
+  CONFIRMED
+  SHIPPED
+  DELIVERED
+  REFUNDED
+}
+
 model Category {
   id           String    @id @default(cuid())
   slug         String    @unique
@@ -84,4 +94,22 @@ model Inquiry {
   email     String
   message   String
   createdAt DateTime @default(now())
+}
+
+model Order {
+  id                String      @id @default(cuid())
+  productSlug       String
+  productName       String
+  amountInrPaise    Int
+  currency          String      @default("INR")
+  razorpayOrderId   String      @unique
+  razorpayPaymentId String?     @unique
+  status            OrderStatus @default(PENDING)
+  paidAt            DateTime?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+
+  @@index([status])
+  @@index([productSlug])
+  @@index([createdAt(sort: Desc)])
 }

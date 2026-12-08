@@ -72,7 +72,7 @@ export function toRazorpayAppError(err: unknown): AppError {
   ) {
     return new AppError(
       'Razorpay rejected your API keys. In apps/web/.env.local use Key ID + Key Secret from the same mode (Test or Live) under Settings → API Keys, set NEXT_PUBLIC_RAZORPAY_KEY_ID to that Key ID, then restart the dev server.',
-      { statusCode: 503, code: 'RAZORPAY_AUTH', expose: true },
+      { statusCode: 401, code: 'RAZORPAY_AUTH', expose: true },
     );
   }
 

@@ -57,14 +57,15 @@ export function BuyNowButton({ product, razorpayEnabled, whatsAppFallbackUrl }: 
         throw new Error(json?.error?.message ?? 'Could not start checkout');
       }
 
-      const { orderId, amount, currency, productName } = json.data as {
+      const { orderId, keyId, amount, currency, productName } = json.data as {
         orderId: string;
+        keyId: string;
         amount: number;
         currency: string;
         productName: string;
       };
 
-      const key = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
+      const key = keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
       if (!key) throw new Error('Payment key missing');
 
       await loadRazorpayScript();
@@ -97,13 +98,18 @@ export function BuyNowButton({ product, razorpayEnabled, whatsAppFallbackUrl }: 
               product_slug: product.slug,
               payment_id: response.razorpay_payment_id,
             });
-            window.location.href = `/order/success?object=${encodeURIComponent(product.slug)}`;
+            const internalOrderId =
+              typeof verifyJson.data?.orderId === 'string' ? verifyJson.data.orderId : '';
+            const qs = new URLSearchParams({ object: product.slug });
+            if (internalOrderId) qs.set('order', internalOrderId);
+            window.location.href = `/order/success?${qs.toString()}`;
           } catch (e) {
             track('buy_now_failed', {
               product_slug: product.slug,
               stage: 'verify',
             });
             setError(e instanceof Error ? e.message : 'Verification failed');
+            setLoading(false);
           }
         },
         modal: {
@@ -113,11 +119,25 @@ export function BuyNowButton({ product, razorpayEnabled, whatsAppFallbackUrl }: 
           },
         },
       });
+      rzp.on('payment.failed', (response: unknown) => {
+        track('buy_now_failed', { product_slug: product.slug, stage: 'payment_failed' });
+        const description =
+          response &&
+          typeof response === 'object' &&
+          'error' in response &&
+          response.error &&
+          typeof response.error === 'object' &&
+          'description' in response.error &&
+          typeof response.error.description === 'string'
+            ? response.error.description
+            : null;
+        setError(description ?? 'Payment failed. Please try again.');
+        setLoading(false);
+      });
       rzp.open();
     } catch (e) {
       track('buy_now_failed', { product_slug: product.slug, stage: 'checkout' });
       setError(e instanceof Error ? e.message : 'Checkout failed');
-    } finally {
       setLoading(false);
     }
   }

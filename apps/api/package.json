@@ -9,6 +9,7 @@
     "./services/artistService": "./src/services/artistService.ts",
     "./services/productService": "./src/services/productService.ts",
     "./services/inquiryService": "./src/services/inquiryService.ts",
+    "./services/orderService": "./src/services/orderService.ts",
     "./services/catalogService": "./src/services/catalogService.ts"
   },
   "scripts": {

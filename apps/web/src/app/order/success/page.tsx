@@ -7,19 +7,24 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-type Props = { searchParams: Promise<{ object?: string }> };
+type Props = { searchParams: Promise<{ object?: string; order?: string }> };
 
 export default async function OrderSuccessPage({ searchParams }: Props) {
-  const { object } = await searchParams;
+  const { object, order } = await searchParams;
 
   return (
     <div className="mx-auto max-w-xl bg-kora px-6 py-20 text-center md:py-28">
       <p className="text-[10px] font-semibold uppercase tracking-[0.38em] text-brass-dark">Thank you</p>
       <h1 className="mt-4 font-display text-4xl font-medium text-obsidian">Payment received</h1>
       <p className="mt-6 text-base font-medium leading-relaxed text-obsidian/80">
-        We have your order{object ? ` for this object` : ''}. Our studio will confirm dispatch
+        We have your order{object ? ` for this product` : ''}. Our studio will confirm dispatch
         timelines and courier tracking by email or WhatsApp within one business day.
       </p>
+      {order ? (
+        <p className="mt-6 text-xs font-medium uppercase tracking-[0.22em] text-obsidian/45">
+          Order reference <span className="text-obsidian/70">{order}</span>
+        </p>
+      ) : null}
       <OrderActions object={object} />
       <p className="mt-10 text-xs text-obsidian/55">
         Questions?{' '}
@@ -39,7 +44,7 @@ function OrderActions({ object }: { object?: string }) {
           href={`/objects/${object}`}
           className="border border-obsidian/15 px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.3em] text-obsidian hover:border-brass"
         >
-          Back to object
+          Back to product
         </Link>
       ) : null}
       <Link

@@ -1,4 +1,5 @@
 import { auth } from '@/auth';
+import { AdminOrdersPanel } from '@/components/admin/AdminOrdersPanel';
 import { AdminProductForm } from '@/components/AdminProductForm';
 import { AdminSignOutButton } from '@/components/admin/AdminSignOutButton';
 import { redirect } from 'next/navigation';
@@ -30,6 +31,7 @@ export default async function AdminPage() {
       <div className="mt-10">
         <AdminProductForm />
       </div>
+      <AdminOrdersPanel />
     </div>
   );
 }

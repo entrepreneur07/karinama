@@ -15,6 +15,10 @@ type Props = {
   razorpayEnabled: boolean;
 };
 
+const razorpayTestMode =
+  typeof process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID === 'string' &&
+  process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID.startsWith('rzp_test_');
+
 export function ProductPurchasePanel({ product, razorpayEnabled }: Props) {
   const inr = formatInr(product.priceInrPaise);
   const whatsAppFallbackUrl = whatsAppBuyUrl({
@@ -56,6 +60,22 @@ export function ProductPurchasePanel({ product, razorpayEnabled }: Props) {
             razorpayEnabled={razorpayEnabled}
             whatsAppFallbackUrl={whatsAppFallbackUrl}
           />
+          {razorpayEnabled && razorpayTestMode ? (
+            <p className="mt-4 text-xs leading-relaxed text-obsidian/60">
+              Razorpay test mode: wallet apps often reject the checkout QR (“invalid UPI ID”). In the
+              Razorpay window choose UPI and enter{' '}
+              <code className="text-[11px] text-obsidian/80">success@razorpay</code>, or use a{' '}
+              <a
+                href="https://razorpay.com/docs/payments/payments/test-card-upi-details/"
+                className="text-brass-dark underline-offset-2 hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                test card
+              </a>
+              . Real QR/UPI works after live keys and KYC on Razorpay.
+            </p>
+          ) : null}
         </div>
 
         <ul className="mt-6 space-y-1.5 text-xs font-medium text-obsidian/65">
