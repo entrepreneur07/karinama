@@ -4,12 +4,16 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { track } from '@vercel/analytics';
 import type { Product } from '@/lib/api';
-import { whatsAppBuyUrl } from '@/lib/siteContact';
+import { DeliveryDetailsModal } from '@/components/checkout/DeliveryDetailsModal';
+import type { DeliveryPrefill } from '@/components/checkout/DeliveryDetailsFields';
+import type { DeliveryDetails } from '@/lib/deliveryDetailsSchema';
+import { deliveryDetailsSchema } from '@/lib/deliveryDetailsSchema';
 
 type Props = {
   product: Pick<Product, 'slug' | 'name' | 'priceInrPaise' | 'status'>;
   razorpayEnabled: boolean;
   whatsAppFallbackUrl: string | null;
+  deliveryPrefill?: DeliveryPrefill;
 };
 
 function loadRazorpayScript() {
@@ -33,7 +37,13 @@ function loadRazorpayScript() {
   });
 }
 
-export function BuyNowButton({ product, razorpayEnabled, whatsAppFallbackUrl }: Props) {
+export function BuyNowButton({
+  product,
+  razorpayEnabled,
+  whatsAppFallbackUrl,
+  deliveryPrefill,
+}: Props) {
+  const [modalOpen, setModalOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -41,7 +51,13 @@ export function BuyNowButton({ product, razorpayEnabled, whatsAppFallbackUrl }: 
   const preorder = product.status === 'IN_DEVELOPMENT';
   const soldOut = product.status === 'SOLD_OUT';
 
-  async function startRazorpayCheckout() {
+  async function openRazorpayWithDelivery(details: DeliveryDetails) {
+    const parsed = deliveryDetailsSchema.safeParse(details);
+    if (!parsed.success) {
+      setError(parsed.error.issues.map((e) => e.message).join(' ') || 'Check your delivery details');
+      return;
+    }
+
     track('buy_now_click', { product_slug: product.slug, channel: 'razorpay' });
     setLoading(true);
     setError(null);
@@ -50,19 +66,27 @@ export function BuyNowButton({ product, razorpayEnabled, whatsAppFallbackUrl }: 
       const res = await fetch('/api/v1/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slug: product.slug }),
+        body: JSON.stringify({ slug: product.slug, ...parsed.data }),
       });
       const json = await res.json();
       if (!res.ok) {
         throw new Error(json?.error?.message ?? 'Could not start checkout');
       }
 
-      const { orderId, keyId, amount, currency, productName } = json.data as {
+      const {
+        orderId,
+        keyId,
+        amount,
+        currency,
+        productName,
+        prefill,
+      } = json.data as {
         orderId: string;
         keyId: string;
         amount: number;
         currency: string;
         productName: string;
+        prefill?: { name?: string; email?: string; contact?: string };
       };
 
       const key = keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
@@ -70,6 +94,8 @@ export function BuyNowButton({ product, razorpayEnabled, whatsAppFallbackUrl }: 
 
       await loadRazorpayScript();
       if (!window.Razorpay) throw new Error('Payment could not load');
+
+      setModalOpen(false);
 
       const rzp = new window.Razorpay({
         key,
@@ -79,6 +105,7 @@ export function BuyNowButton({ product, razorpayEnabled, whatsAppFallbackUrl }: 
         description: productName,
         order_id: orderId,
         notes: { product_slug: product.slug },
+        prefill,
         theme: { color: '#C89D66' },
         handler: async (response) => {
           try {
@@ -113,12 +140,14 @@ export function BuyNowButton({ product, razorpayEnabled, whatsAppFallbackUrl }: 
             });
             setError(e instanceof Error ? e.message : 'Verification failed');
             setLoading(false);
+            setModalOpen(true);
           }
         },
         modal: {
           ondismiss: () => {
             track('buy_now_dismissed', { product_slug: product.slug });
             setLoading(false);
+            setModalOpen(true);
           },
         },
       });
@@ -136,6 +165,7 @@ export function BuyNowButton({ product, razorpayEnabled, whatsAppFallbackUrl }: 
             : null;
         setError(description ?? 'Payment failed. Please try again.');
         setLoading(false);
+        setModalOpen(true);
       });
       rzp.open();
     } catch (e) {
@@ -158,11 +188,31 @@ export function BuyNowButton({ product, razorpayEnabled, whatsAppFallbackUrl }: 
 
   return (
     <div className="flex flex-col gap-3">
+      <DeliveryDetailsModal
+        open={modalOpen && razorpayEnabled && canBuy}
+        title="Where should we ship?"
+        subtitle="Pan-India insured courier. You will pay securely in the next step via Razorpay (UPI, cards, netbanking)."
+        submitLabel="Continue to payment"
+        loading={loading}
+        error={error}
+        defaultValues={deliveryPrefill}
+        onClose={() => {
+          if (!loading) {
+            setModalOpen(false);
+            setError(null);
+          }
+        }}
+        onSubmit={openRazorpayWithDelivery}
+      />
+
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         {canBuy && razorpayEnabled ? (
           <button
             type="button"
-            onClick={startRazorpayCheckout}
+            onClick={() => {
+              setError(null);
+              setModalOpen(true);
+            }}
             disabled={loading}
             className="inline-flex w-full items-center justify-center border border-obsidian bg-obsidian px-6 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.24em] text-kora transition-colors hover:bg-obsidian-soft disabled:opacity-60 sm:w-auto sm:px-8 sm:tracking-[0.32em]"
           >
@@ -214,7 +264,7 @@ export function BuyNowButton({ product, razorpayEnabled, whatsAppFallbackUrl }: 
           Ask a question
         </Link>
       </div>
-      {error ? <p className="text-sm text-red-900">{error}</p> : null}
+      {error && !modalOpen ? <p className="text-sm text-red-900">{error}</p> : null}
     </div>
   );
 }

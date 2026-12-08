@@ -11,8 +11,21 @@
 
   body {
     overflow-x: clip;
-    @apply bg-kora text-obsidian antialiased;
-    font-feature-settings: 'kern' 1, 'liga' 1;
+    @apply bg-kora font-normal text-obsidian antialiased;
+    font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+    font-variant-numeric: proportional-nums;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold tracking-[0.01em] text-obsidian;
+    text-wrap: balance;
+  }
+
+  /* Prices & order IDs — align digits in lists and checkout */
+  .tabular-price {
+    font-variant-numeric: tabular-nums;
   }
 
   img,

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { InnerPageHero } from '@/components/InnerPageHero';
 import { ProductCard } from '@/components/ProductCard';
 import { PAGE_BACKGROUNDS } from '@/lib/pageBackgrounds';
+import { typeLabel } from '@/lib/typography';
 import { DatabaseUnavailable } from '@/components/DatabaseUnavailable';
 import { isDatabaseUnavailable } from '@/lib/dbUnavailable';
 import { getCategories, getProducts } from '@/lib/serverData';
@@ -37,7 +38,7 @@ export default async function ObjectsPage() {
             <Link
               key={c.id}
               href={`/${c.slug}`}
-              className="text-[10px] font-semibold uppercase tracking-[0.28em] text-obsidian/75 transition-colors hover:text-brass-dark"
+              className={`${typeLabel} text-obsidian/70 transition-colors hover:text-brass-dark`}
             >
               {c.name}
             </Link>

@@ -1,6 +1,8 @@
 import { Suspense } from 'react';
 import { AdminLoginForm } from '@/components/admin/AdminLoginForm';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata = { title: 'Admin sign in', robots: { index: false, follow: false } };
 
 function LoginContent() {

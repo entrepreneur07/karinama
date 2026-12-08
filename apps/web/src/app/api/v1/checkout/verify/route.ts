@@ -2,6 +2,8 @@ import { z } from 'zod';
 import { AppError } from '@karinama/api/errors/AppError';
 import * as orderService from '@karinama/api/services/orderService';
 import { handleRouteError, jsonData } from '@/lib/apiRoute';
+import * as userService from '@karinama/api/services/userService';
+import { getOptionalCustomerUserId } from '@/lib/customerSession';
 import { enforceRateLimit } from '@/lib/rateLimit';
 import {
   assertRazorpayPaymentMatchesOrder,
@@ -55,10 +57,20 @@ export async function POST(request: Request) {
       productSlug: body.productSlug,
     });
 
+    const userId = await getOptionalCustomerUserId();
+    let finalOrder = order;
+    if (userId && !order.userId) {
+      const linked = await userService.attachUserToOrder(order.id, userId);
+      if (linked) finalOrder = linked;
+      if (order.customerPhone) {
+        await userService.claimOrdersByPhone(userId, order.customerPhone);
+      }
+    }
+
     return jsonData({
       ok: true,
-      orderId: order.id,
-      trackingToken: order.trackingToken,
+      orderId: finalOrder.id,
+      trackingToken: finalOrder.trackingToken,
       paymentId: body.razorpay_payment_id,
       razorpayOrderId: body.razorpay_order_id,
       productSlug: body.productSlug,

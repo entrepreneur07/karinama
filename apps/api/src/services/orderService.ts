@@ -3,12 +3,25 @@ import { AppError } from '../errors/AppError';
 import { normalizeIndianPhone, phonesMatch } from '../lib/phone';
 import { prisma } from '../lib/prisma';
 
+export type OrderShippingInput = {
+  customerName: string;
+  customerPhone: string;
+  customerEmail?: string;
+  addressLine1: string;
+  addressLine2?: string;
+  city: string;
+  state: string;
+  pincode: string;
+};
+
 export type CreatePendingOrderInput = {
   productSlug: string;
   productName: string;
   amountInrPaise: number;
   currency?: string;
   razorpayOrderId: string;
+  userId?: string;
+  shipping: OrderShippingInput;
 };
 
 export type CreateCodOrderInput = {
@@ -23,6 +36,7 @@ export type CreateCodOrderInput = {
   city: string;
   state: string;
   pincode: string;
+  userId?: string;
 };
 
 export type UpdateFulfillmentInput = {
@@ -42,7 +56,29 @@ export async function getOrderByRazorpayOrderId(razorpayOrderId: string) {
   return prisma.order.findUnique({ where: { razorpayOrderId } });
 }
 
+function shippingToOrderData(shipping: OrderShippingInput) {
+  const phone = normalizeIndianPhone(shipping.customerPhone);
+  if (phone.length !== 10) {
+    throw new AppError('Enter a valid 10-digit Indian mobile number', {
+      statusCode: 400,
+      code: 'INVALID_PHONE',
+      expose: true,
+    });
+  }
+  return {
+    customerName: shipping.customerName.trim(),
+    customerPhone: phone,
+    customerEmail: shipping.customerEmail?.trim() || null,
+    addressLine1: shipping.addressLine1.trim(),
+    addressLine2: shipping.addressLine2?.trim() || null,
+    city: shipping.city.trim(),
+    state: shipping.state.trim(),
+    pincode: shipping.pincode.trim(),
+  };
+}
+
 export async function createPendingOrder(input: CreatePendingOrderInput) {
+  const ship = shippingToOrderData(input.shipping);
   return prisma.order.upsert({
     where: { razorpayOrderId: input.razorpayOrderId },
     create: {
@@ -53,12 +89,15 @@ export async function createPendingOrder(input: CreatePendingOrderInput) {
       paymentMethod: PaymentMethod.PREPAID,
       razorpayOrderId: input.razorpayOrderId,
       status: OrderStatus.PENDING,
+      userId: input.userId ?? null,
+      ...ship,
     },
     update: {
       productSlug: input.productSlug,
       productName: input.productName,
       amountInrPaise: input.amountInrPaise,
       currency: input.currency ?? 'INR',
+      ...ship,
     },
   });
 }
@@ -81,6 +120,7 @@ export async function createCodOrder(input: CreateCodOrderInput) {
       currency: 'INR',
       paymentMethod: PaymentMethod.COD,
       status: OrderStatus.COD_PLACED,
+      userId: input.userId ?? null,
       customerName: input.customerName.trim(),
       customerPhone: phone,
       customerEmail: input.customerEmail?.trim() || null,
@@ -289,7 +329,7 @@ export async function lookupOrderForCustomer(params: {
   }
 
   if (params.trackingToken) {
-    if (order.trackingToken !== params.trackingToken) {
+    if (!order.trackingToken || order.trackingToken !== params.trackingToken) {
       throw new AppError('Invalid tracking link', { statusCode: 403, code: 'FORBIDDEN', expose: true });
     }
   } else if (params.phone) {

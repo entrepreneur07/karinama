@@ -20,11 +20,26 @@ export function assertCheckoutConfigured() {
   assertRazorpayKeyAlignment();
 }
 
+export type RazorpayCustomerDetails = {
+  name: string;
+  contact: string;
+  email: string;
+  shipping_address: {
+    line1: string;
+    line2: string;
+    city: string;
+    country: string;
+    state: string;
+    zipcode: string;
+  };
+};
+
 export async function createRazorpayOrder(params: {
   amount: number;
   currency?: string;
   receipt: string;
   notes?: Record<string, string>;
+  customerDetails?: RazorpayCustomerDetails;
 }) {
   const amount = params.amount;
   if (!Number.isInteger(amount) || amount < MIN_AMOUNT_PAISE) {
@@ -39,12 +54,17 @@ export async function createRazorpayOrder(params: {
   const razorpay = getRazorpayClient();
 
   try {
-    const order = await razorpay.orders.create({
+    const payload: Parameters<typeof razorpay.orders.create>[0] = {
       amount,
       currency,
       receipt: params.receipt.slice(0, 40),
       notes: params.notes,
-    });
+    };
+    if (params.customerDetails) {
+      (payload as { customer_details?: RazorpayCustomerDetails }).customer_details =
+        params.customerDetails;
+    }
+    const order = await razorpay.orders.create(payload);
     return order;
   } catch (err) {
     console.error('[razorpay] orders.create failed', err);

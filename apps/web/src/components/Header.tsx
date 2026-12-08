@@ -55,7 +55,7 @@ function BrandMark({
   return (
     <div className="min-w-0">
       <p
-        className={`truncate font-display text-base sm:text-xl tracking-[0.12em] sm:tracking-[0.2em] transition-colors ${
+        className={`truncate font-display text-base font-semibold sm:text-xl tracking-[0.14em] sm:tracking-[0.18em] transition-colors ${
           overlay
             ? overlayOnDark
               ? 'text-brass-light group-hover:text-brass-light'
@@ -67,7 +67,7 @@ function BrandMark({
       </p>
       {!compact && (
         <p
-          className={`hidden text-[10px] uppercase tracking-widest2 sm:block ${
+          className={`hidden font-sans text-[11px] font-medium uppercase tracking-[0.28em] sm:block ${
             overlay
               ? overlayOnDark
                 ? 'text-brass-light/70'
@@ -80,7 +80,7 @@ function BrandMark({
       )}
       {compact && (
         <p
-          className={`truncate text-[9px] uppercase tracking-[0.2em] sm:hidden ${
+          className={`truncate font-sans text-[10px] font-medium uppercase tracking-[0.18em] sm:hidden ${
             overlay
               ? overlayOnDark
                 ? 'text-brass-light/70'

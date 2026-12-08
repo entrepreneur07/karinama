@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { ProductSummary } from '@/lib/api';
 import { displayProductPrice, statusLabel } from '@/lib/format';
+import { typeBodySm, typeDisplayPrice, typeLabel } from '@/lib/typography';
 
 export function ProductCard({
   product,
@@ -29,33 +30,43 @@ export function ProductCard({
             sizes="(max-width: 768px) 50vw, 33vw"
           />
         ) : (
-          <div className="flex h-full items-center justify-center font-display text-2xl text-obsidian/20">
+          <div className="flex h-full items-center justify-center font-display text-2xl font-medium text-obsidian/25">
             {product.name}
           </div>
         )}
       </div>
       <div className="space-y-2 px-5 py-6">
         {product.category && (
-          <p className="text-[10px] uppercase tracking-[0.32em] text-brass-dark">{product.category.name}</p>
+          <p className={`${typeLabel} ${brass ? 'text-brass' : ''}`}>{product.category.name}</p>
         )}
         <h3
-          className={`font-display text-2xl leading-snug ${brass ? 'text-brass-dark' : 'text-obsidian'}`}
+          className={`font-display text-[1.65rem] font-semibold leading-snug tracking-[0.01em] ${
+            brass ? 'text-brass-dark' : 'text-obsidian'
+          }`}
         >
           {product.name}
         </h3>
         {product.artist && (
-          <p className={`text-xs ${brass ? 'text-brass-dark/70' : 'text-obsidian/50'}`}>
+          <p className={`${typeBodySm} ${brass ? 'text-brass-dark/75' : ''}`}>
             By {product.artist.name}
           </p>
         )}
         <div className="flex items-baseline justify-between gap-2 pt-1">
           <p
-            className={`text-[10px] uppercase tracking-widest ${brass ? 'text-brass-dark/65' : 'text-obsidian/40'}`}
+            className={`font-sans text-[11px] font-medium uppercase tracking-[0.14em] ${
+              brass ? 'text-brass-dark/70' : 'text-obsidian/45'
+            }`}
           >
             {statusLabel(product.status)}
           </p>
           {price && (
-            <p className={`text-sm ${brass ? 'text-brass' : 'text-obsidian/80'}`}>{price}</p>
+            <p
+              className={`${typeDisplayPrice} text-lg ${
+                brass ? 'text-brass-dark' : ''
+              }`}
+            >
+              {price}
+            </p>
           )}
         </div>
       </div>

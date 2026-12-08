@@ -14,6 +14,11 @@ enum ProductStatus {
   SOLD_OUT
 }
 
+enum UserRole {
+  CUSTOMER
+  ADMIN
+}
+
 enum PaymentMethod {
   PREPAID
   COD
@@ -94,6 +99,18 @@ model Product {
   updatedAt           DateTime      @updatedAt
 }
 
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  phone     String?  @unique
+  image     String?
+  role      UserRole @default(CUSTOMER)
+  orders    Order[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 model Inquiry {
   id        String   @id @default(cuid())
   type      String
@@ -105,6 +122,8 @@ model Inquiry {
 
 model Order {
   id                String        @id @default(cuid())
+  userId            String?
+  user              User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
   productSlug       String
   productName       String
   amountInrPaise    Int
@@ -127,12 +146,13 @@ model Order {
   trackingId        String?
   trackingUrl       String?
   internalNotes     String?
-  trackingToken     String        @unique @default(cuid())
+  trackingToken     String?       @unique @default(cuid())
   createdAt         DateTime      @default(now())
   updatedAt         DateTime      @updatedAt
 
   @@index([status])
   @@index([productSlug])
   @@index([paymentMethod])
+  @@index([userId])
   @@index([createdAt(sort: Desc)])
 }

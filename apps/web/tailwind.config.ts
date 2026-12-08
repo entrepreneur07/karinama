@@ -15,8 +15,11 @@ const config: Config = {
         kora: { DEFAULT: '#F7F0E6', dark: '#E8E1D4', muted: '#E0D8C8' },
       },
       fontFamily: {
-        display: ['var(--font-cormorant)', 'Georgia', 'serif'],
-        sans: ['var(--font-jakarta)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-cormorant)', 'Georgia', 'Times New Roman', 'serif'],
+        sans: ['var(--font-source-sans)', 'system-ui', 'Segoe UI', 'sans-serif'],
+      },
+      fontSize: {
+        label: ['0.6875rem', { lineHeight: '1rem', letterSpacing: '0.22em' }],
       },
       letterSpacing: {
         widest2: '0.35em',

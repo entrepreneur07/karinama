@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
+import { Cormorant_Garamond, Source_Sans_3 } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import { LayoutShell } from '@/components/LayoutShell';
+import { AppSessionProvider } from '@/components/providers/AppSessionProvider';
 import { SiteOrganizationJsonLd } from '@/components/SiteOrganizationJsonLd';
 import './globals.css';
 
@@ -12,10 +13,10 @@ const cormorant = Cormorant_Garamond({
   display: 'swap',
 });
 
-const jakarta = Plus_Jakarta_Sans({
+/** Humanist sans — strong numerals & small UI type (pairs with Cormorant for craft/luxury D2C). */
+const sourceSans = Source_Sans_3({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-jakarta',
+  variable: '--font-source-sans',
   display: 'swap',
 });
 
@@ -47,10 +48,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
-      <body className="font-sans flex min-h-screen flex-col bg-kora text-obsidian">
+    <html lang="en" className={`${cormorant.variable} ${sourceSans.variable}`}>
+      <body className="font-sans flex min-h-screen flex-col bg-kora text-[1.0625rem] leading-[1.65] text-obsidian antialiased">
         <SiteOrganizationJsonLd />
-        <LayoutShell>{children}</LayoutShell>
+        <AppSessionProvider>
+          <LayoutShell>{children}</LayoutShell>
+        </AppSessionProvider>
         <Analytics />
       </body>
     </html>

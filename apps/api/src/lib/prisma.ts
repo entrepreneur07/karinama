@@ -11,8 +11,8 @@ const globalForPrisma = globalThis as unknown as {
 
 function useTcpDriver() {
   if (process.env.KARINAMA_DATABASE_DRIVER === 'tcp') return true;
-  if (process.env.KARINAMA_DATABASE_DRIVER === 'websocket') return false;
-  return process.env.NODE_ENV === 'development' && !process.env.VERCEL;
+  // Pooler + Neon adapter (default for Next.js / Vercel). Use `tcp` for CLI when needed.
+  return false;
 }
 
 function withQueryParams(url: string, params: Record<string, string>) {

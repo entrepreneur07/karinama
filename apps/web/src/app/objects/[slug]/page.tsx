@@ -4,6 +4,7 @@ import { ProductJsonLd } from '@/components/product/ProductJsonLd';
 import { getCatalogSlugs, getProduct } from '@/lib/serverData';
 import { buildProductMetadata } from '@/lib/seo';
 import { isRazorpayConfigured } from '@/lib/razorpay';
+import { getDeliveryPrefillForSession } from '@/lib/deliveryPrefill';
 import { AppError } from '@karinama/api/errors/AppError';
 import { databaseUnavailableMessage, isDatabaseUnavailable } from '@/lib/dbUnavailable';
 
@@ -35,10 +36,15 @@ export default async function ObjectDetailPage({ params }: Props) {
   try {
     const product = await getProduct(slug);
     const razorpayEnabled = isRazorpayConfigured();
+    const deliveryPrefill = await getDeliveryPrefillForSession();
     return (
       <>
         <ProductJsonLd product={product} />
-        <ProductDetailView product={product} razorpayEnabled={razorpayEnabled} />
+        <ProductDetailView
+          product={product}
+          razorpayEnabled={razorpayEnabled}
+          deliveryPrefill={deliveryPrefill}
+        />
       </>
     );
   } catch (err) {

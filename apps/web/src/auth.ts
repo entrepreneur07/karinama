@@ -3,6 +3,7 @@ import Google from 'next-auth/providers/google';
 import Credentials from 'next-auth/providers/credentials';
 import type { NextAuthConfig } from 'next-auth';
 import { isAdminEmail } from '@/lib/adminAllowlist';
+import * as userService from '@karinama/api/services/userService';
 
 function buildProviders() {
   const providers: NextAuthConfig['providers'] = [];
@@ -35,7 +36,12 @@ function buildProviders() {
           if (!email || !password) return null;
           if (email !== devEmail || password !== devPassword) return null;
           if (!isAdminEmail(email)) return null;
-          return { id: 'dev-admin', email, name: 'Studio Admin' };
+          const dbUser = await userService.upsertFromOAuth({ email, name: 'Studio Admin' });
+          return {
+            id: dbUser.id,
+            email: dbUser.email,
+            name: dbUser.name ?? 'Studio Admin',
+          };
         },
       }),
     );
@@ -49,23 +55,36 @@ export const authConfig = {
   secret: process.env.AUTH_SECRET,
   session: { strategy: 'jwt' },
   pages: {
-    signIn: '/admin/login',
-    error: '/admin/login',
+    signIn: '/login',
+    error: '/login',
   },
   providers: buildProviders(),
   callbacks: {
-    signIn({ user }) {
-      return isAdminEmail(user.email);
+    signIn({ user, account }) {
+      if (account?.provider === 'dev-credentials') {
+        return isAdminEmail(user.email);
+      }
+      return !!user.email;
     },
-    jwt({ token, user }) {
+    async jwt({ token, user }) {
       if (user?.email) {
-        token.email = user.email;
+        const dbUser = await userService.upsertFromOAuth({
+          email: user.email,
+          name: user.name,
+          image: user.image,
+        });
+        token.sub = dbUser.id;
+        token.userId = dbUser.id;
+        token.role = dbUser.role;
+        token.email = dbUser.email;
       }
       return token;
     },
     session({ session, token }) {
-      if (session.user && token.email) {
-        session.user.email = token.email as string;
+      if (session.user) {
+        session.user.id = token.userId as string;
+        session.user.role = token.role as 'CUSTOMER' | 'ADMIN';
+        if (token.email) session.user.email = token.email as string;
       }
       return session;
     },

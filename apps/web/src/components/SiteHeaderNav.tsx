@@ -31,6 +31,9 @@ export function SiteHeaderNav({
           </Link>
         ))}
         <AboutNavDropdown tone={tone} />
+        <Link href="/account" className={`shrink-0 transition-colors ${link}`}>
+          Account
+        </Link>
       </nav>
       <nav
         className={`flex w-full max-w-full gap-4 overflow-x-auto whitespace-nowrap pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden ${className}`}
@@ -46,6 +49,12 @@ export function SiteHeaderNav({
           </Link>
         ))}
         <AboutNavMobileLinks tone={tone} />
+        <Link
+          href="/account"
+          className={`shrink-0 text-[10px] font-medium uppercase tracking-[0.16em] text-brass-light/75 hover:text-brass-light ${tone === 'cream' ? 'text-obsidian/65 hover:text-brass-dark' : tone === 'dark' ? 'text-brass-dark/80 hover:text-brass' : ''}`}
+        >
+          Account
+        </Link>
       </nav>
     </>
   );

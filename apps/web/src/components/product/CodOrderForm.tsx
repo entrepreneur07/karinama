@@ -3,12 +3,18 @@
 import { useState } from 'react';
 import { track } from '@vercel/analytics';
 import type { Product } from '@/lib/api';
+import {
+  DeliveryDetailsFields,
+  readDeliveryDetailsFromFormData,
+  type DeliveryPrefill,
+} from '@/components/checkout/DeliveryDetailsFields';
 
 type Props = {
   product: Pick<Product, 'slug' | 'name' | 'priceInrPaise' | 'status'>;
+  deliveryPrefill?: DeliveryPrefill;
 };
 
-export function CodOrderForm({ product }: Props) {
+export function CodOrderForm({ product, deliveryPrefill }: Props) {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -21,17 +27,9 @@ export function CodOrderForm({ product }: Props) {
     setError(null);
     track('cod_order_submit', { product_slug: product.slug });
 
-    const fd = new FormData(e.currentTarget);
     const payload = {
       slug: product.slug,
-      customerName: String(fd.get('customerName') ?? ''),
-      customerPhone: String(fd.get('customerPhone') ?? ''),
-      customerEmail: String(fd.get('customerEmail') ?? ''),
-      addressLine1: String(fd.get('addressLine1') ?? ''),
-      addressLine2: String(fd.get('addressLine2') ?? ''),
-      city: String(fd.get('city') ?? ''),
-      state: String(fd.get('state') ?? ''),
-      pincode: String(fd.get('pincode') ?? ''),
+      ...readDeliveryDetailsFromFormData(new FormData(e.currentTarget)),
     };
 
     try {
@@ -76,28 +74,11 @@ export function CodOrderForm({ product }: Props) {
             Pay when the courier delivers. Karinama will confirm your slot by phone or WhatsApp within one
             business day.
           </p>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Field label="Full name" name="customerName" required autoComplete="name" />
-            <Field label="Mobile" name="customerPhone" required type="tel" placeholder="10-digit" autoComplete="tel" />
-            <Field
-              label="Email (optional)"
-              name="customerEmail"
-              type="email"
-              className="sm:col-span-2"
-              autoComplete="email"
-            />
-            <Field
-              label="Address line 1"
-              name="addressLine1"
-              required
-              className="sm:col-span-2"
-              autoComplete="street-address"
-            />
-            <Field label="Address line 2" name="addressLine2" className="sm:col-span-2" />
-            <Field label="City" name="city" required autoComplete="address-level2" />
-            <Field label="State" name="state" required autoComplete="address-level1" />
-            <Field label="Pincode" name="pincode" required pattern="\d{6}" placeholder="6 digits" />
-          </div>
+          <DeliveryDetailsFields
+            idPrefix="cod-"
+            defaultValues={deliveryPrefill}
+            emailOptional
+          />
           {error ? <p className="text-sm text-red-900">{error}</p> : null}
           <div className="flex flex-col gap-2 sm:flex-row">
             <button
@@ -118,27 +99,5 @@ export function CodOrderForm({ product }: Props) {
         </form>
       )}
     </div>
-  );
-}
-
-function Field({
-  label,
-  name,
-  className = '',
-  ...rest
-}: {
-  label: string;
-  name: string;
-  className?: string;
-} & React.InputHTMLAttributes<HTMLInputElement>) {
-  return (
-    <label className={`block text-xs font-medium text-obsidian/75 ${className}`}>
-      {label}
-      <input
-        name={name}
-        className="mt-1 w-full border border-obsidian/15 bg-kora px-3 py-2 text-sm text-obsidian outline-none focus:border-brass"
-        {...rest}
-      />
-    </label>
   );
 }

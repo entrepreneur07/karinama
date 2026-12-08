@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Product } from '@/lib/api';
 import { BuyNowButton } from '@/components/product/BuyNowButton';
 import { CodOrderForm } from '@/components/product/CodOrderForm';
+import type { DeliveryPrefill } from '@/components/checkout/DeliveryDetailsFields';
 import {
   bulkOrderMailto,
   supportEmail,
@@ -10,17 +11,23 @@ import {
   whatsAppBuyUrl,
 } from '@/lib/siteContact';
 import { formatInr, statusLabel } from '@/lib/format';
+import {
+  typeBodySm,
+  typeDisplayPriceLg,
+  typeLabel,
+} from '@/lib/typography';
 
 type Props = {
   product: Product;
   razorpayEnabled: boolean;
+  deliveryPrefill?: DeliveryPrefill;
 };
 
 const razorpayTestMode =
   typeof process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID === 'string' &&
   process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID.startsWith('rzp_test_');
 
-export function ProductPurchasePanel({ product, razorpayEnabled }: Props) {
+export function ProductPurchasePanel({ product, razorpayEnabled, deliveryPrefill }: Props) {
   const inr = formatInr(product.priceInrPaise);
   const whatsAppFallbackUrl = whatsAppBuyUrl({
     name: product.name,
@@ -33,16 +40,14 @@ export function ProductPurchasePanel({ product, razorpayEnabled }: Props) {
   return (
     <div className="mt-10 space-y-8">
       <section className="rounded-sm border border-obsidian/12 bg-kora-dark p-4 sm:p-6 md:p-8">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.38em] text-brass-dark">
-          Buy in India
-        </p>
+        <p className={typeLabel}>Buy in India</p>
         {inr ? (
-          <p className="mt-4 font-display text-3xl font-medium text-obsidian">
-            {inr}
-            <span className="ml-2 text-sm font-sans font-medium text-obsidian/55">MRP (incl. GST)</span>
+          <p className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+            <span className={typeDisplayPriceLg}>{inr}</span>
+            <span className={`${typeBodySm} text-obsidian/55`}>MRP (incl. GST)</span>
           </p>
         ) : (
-          <p className="mt-4 text-sm font-medium text-obsidian/70">
+          <p className={`mt-4 ${typeBodySm}`}>
             Price on request —{' '}
             <Link href="/connect" className="text-brass-dark underline-offset-2 hover:underline">
               contact us
@@ -50,7 +55,7 @@ export function ProductPurchasePanel({ product, razorpayEnabled }: Props) {
             to buy this piece in India.
           </p>
         )}
-        <p className="mt-2 text-sm font-medium text-obsidian/70">
+        <p className={`mt-2 ${typeBodySm}`}>
           {statusLabel(product.status)}
           {product.leadTimeNote ? ` · ${product.leadTimeNote}` : null}
         </p>
@@ -60,8 +65,9 @@ export function ProductPurchasePanel({ product, razorpayEnabled }: Props) {
             product={product}
             razorpayEnabled={razorpayEnabled}
             whatsAppFallbackUrl={whatsAppFallbackUrl}
+            deliveryPrefill={deliveryPrefill}
           />
-          <CodOrderForm product={product} />
+          <CodOrderForm product={product} deliveryPrefill={deliveryPrefill} />
           {razorpayEnabled && razorpayTestMode ? (
             <p className="mt-4 text-xs leading-relaxed text-obsidian/60">
               Razorpay test mode: wallet apps often reject the checkout QR (“invalid UPI ID”). In the
@@ -80,7 +86,7 @@ export function ProductPurchasePanel({ product, razorpayEnabled }: Props) {
           ) : null}
         </div>
 
-        <ul className="mt-6 space-y-1.5 text-xs font-medium text-obsidian/65">
+        <ul className={`mt-6 space-y-1.5 ${typeBodySm}`}>
           <li>Pan-India insured courier · artisan packing</li>
           <li>Maker and cluster details on every chronicle pack</li>
           {razorpayEnabled ? <li>Checkout via Razorpay — UPI, cards, netbanking</li> : null}
@@ -103,14 +109,12 @@ export function ProductPurchasePanel({ product, razorpayEnabled }: Props) {
       </section>
 
       <section className="rounded-sm border border-brass/25 bg-kora p-4 sm:p-6 md:p-8">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.38em] text-brass-dark">
-          Bulk &amp; wholesale
-        </p>
-        <p className="mt-4 text-sm font-medium leading-relaxed text-obsidian/80">
+        <p className={typeLabel}>Bulk &amp; wholesale</p>
+        <p className={`mt-4 ${typeBodySm} leading-relaxed text-obsidian/85`}>
           Boutiques, hotels, corporate gifting, and export programs — share MOQ, timeline, and delivery
           city. We respond with line sheets and artisan documentation.
         </p>
-        <ul className="mt-6 space-y-3 text-sm font-medium text-obsidian/85">
+        <ul className={`mt-6 space-y-3 ${typeBodySm} text-obsidian/88`}>
           <li>
             <a href={`mailto:${supportEmail()}`} className="text-brass-dark underline-offset-4 hover:underline">
               {supportEmail()}

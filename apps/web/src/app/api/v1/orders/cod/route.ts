@@ -1,20 +1,15 @@
-import { z } from 'zod';
 import { AppError } from '@karinama/api/errors/AppError';
 import * as orderService from '@karinama/api/services/orderService';
 import { getProduct } from '@/lib/serverData';
 import { handleRouteError, jsonData } from '@/lib/apiRoute';
+import { getOptionalCustomerUserId } from '@/lib/customerSession';
 import { enforceRateLimit } from '@/lib/rateLimit';
+import * as userService from '@karinama/api/services/userService';
+import { deliveryDetailsSchema } from '@/lib/deliveryDetailsSchema';
+import { z } from 'zod';
 
-const bodySchema = z.object({
+const bodySchema = deliveryDetailsSchema.extend({
   slug: z.string().min(1).max(120),
-  customerName: z.string().min(2).max(120),
-  customerPhone: z.string().min(10).max(20),
-  customerEmail: z.string().email().optional().or(z.literal('')),
-  addressLine1: z.string().min(5).max(200),
-  addressLine2: z.string().max(200).optional(),
-  city: z.string().min(2).max(80),
-  state: z.string().min(2).max(80),
-  pincode: z.string().regex(/^\d{6}$/, 'Pincode must be 6 digits'),
 });
 
 export async function POST(request: Request) {
@@ -41,6 +36,8 @@ export async function POST(request: Request) {
       });
     }
 
+    const userId = await getOptionalCustomerUserId();
+
     const order = await orderService.createCodOrder({
       productSlug: body.slug,
       productName: product.name,
@@ -53,7 +50,12 @@ export async function POST(request: Request) {
       city: body.city,
       state: body.state,
       pincode: body.pincode,
+      userId: userId ?? undefined,
     });
+
+    if (userId) {
+      await userService.claimOrdersByPhone(userId, body.customerPhone);
+    }
 
     return jsonData(
       {

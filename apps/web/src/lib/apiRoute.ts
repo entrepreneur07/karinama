@@ -3,6 +3,7 @@ import { ZodError } from 'zod';
 import { AppError } from '@karinama/api/errors/AppError';
 import { auth } from '@/auth';
 import { isAdminEmail } from '@/lib/adminAllowlist';
+import { UserRole } from '@prisma/client';
 
 export function jsonData<T>(data: T, status = 200) {
   return NextResponse.json({ data }, { status });
@@ -60,6 +61,18 @@ export function requireAdminKey(request: Request): string | NextResponse {
     );
   }
   return key;
+}
+
+/** Logged-in customer (storefront account). */
+export async function requireCustomer(): Promise<{ userId: string } | NextResponse> {
+  const session = await auth();
+  if (!session?.user?.id || session.user.role !== UserRole.CUSTOMER) {
+    return NextResponse.json(
+      { error: { code: 'UNAUTHORIZED', message: 'Sign in to continue' } },
+      { status: 401 },
+    );
+  }
+  return { userId: session.user.id };
 }
 
 /** Session cookie (browser admin) or optional `x-admin-key` for scripts/CI. */

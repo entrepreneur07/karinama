@@ -10,6 +10,7 @@
     "./services/productService": "./src/services/productService.ts",
     "./services/inquiryService": "./src/services/inquiryService.ts",
     "./services/orderService": "./src/services/orderService.ts",
+    "./services/userService": "./src/services/userService.ts",
     "./services/catalogService": "./src/services/catalogService.ts"
   },
   "scripts": {
@@ -18,6 +19,7 @@
     "build": "tsc",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
+    "db:backfill-tracking": "KARINAMA_DATABASE_DRIVER=tcp tsx prisma/backfill-order-tracking-tokens.ts",
     "db:generate": "prisma generate"
   },
   "dependencies": {

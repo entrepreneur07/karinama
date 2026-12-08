@@ -2,18 +2,25 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Product } from '@/lib/api';
 import { ProductPurchasePanel } from '@/components/product/ProductPurchasePanel';
+import type { DeliveryPrefill } from '@/components/checkout/DeliveryDetailsFields';
 import { formatInr, formatLeadTime, formatWeight, statusLabel } from '@/lib/format';
-
-const labelClass = 'text-[10px] font-semibold uppercase tracking-[0.3em] text-brass-dark';
-const bodyClass = 'text-base font-medium text-obsidian/90 leading-relaxed';
-const mutedClass = 'text-sm font-medium text-obsidian/80';
+import {
+  typeBody,
+  typeBodySm,
+  typeDisplayPrice,
+  typeDisplayHero,
+  typeLabel,
+  typeLead,
+} from '@/lib/typography';
 
 export function ProductDetailView({
   product,
   razorpayEnabled = false,
+  deliveryPrefill,
 }: {
   product: Product;
   razorpayEnabled?: boolean;
+  deliveryPrefill?: DeliveryPrefill;
 }) {
   const inr = formatInr(product.priceInrPaise);
   const lead = formatLeadTime(product.leadTimeDays, product.leadTimeNote);
@@ -36,7 +43,7 @@ export function ProductDetailView({
   return (
     <article className="bg-kora py-10 md:py-14">
       <div className="mx-auto max-w-6xl px-4 pb-4 sm:px-6">
-        <nav className={`${labelClass} tracking-[0.32em]`}>
+        <nav className={`${typeLabel} tracking-[0.28em] text-brass-dark/90`}>
           {category && (
             <>
               <Link href={`/${category.slug}`} className="hover:text-brass transition-colors">
@@ -45,7 +52,7 @@ export function ProductDetailView({
               <span className="mx-3 text-brass-dark/40">/</span>
             </>
           )}
-          <span className="font-semibold text-obsidian">{product.name}</span>
+          <span className="font-normal text-obsidian/85">{product.name}</span>
         </nav>
       </div>
 
@@ -70,35 +77,35 @@ export function ProductDetailView({
               ))
             ) : (
               <div className="relative flex aspect-[4/5] items-center justify-center border border-obsidian/10 bg-kora-muted p-8 text-center">
-                <p className={`font-display text-2xl ${mutedClass}`}>{product.name}</p>
+                <p className={`font-display text-2xl font-medium ${typeBodySm}`}>{product.name}</p>
               </div>
             )}
           </div>
 
           <div className="min-w-0">
             {category && (
-              <p className="text-[10px] uppercase tracking-[0.38em] text-brass">Karinama · {category.name}</p>
+              <p className={`${typeLabel} text-brass`}>Karinama · {category.name}</p>
             )}
-            <h1 className="mt-4 font-display text-[clamp(1.6rem,5.5vw,3rem)] font-medium leading-tight tracking-wide text-obsidian">
-              {product.name}
-            </h1>
+            <h1 className={`mt-4 ${typeDisplayHero}`}>{product.name}</h1>
             {product.storyExcerpt && (
-              <p className={`mt-5 text-lg ${bodyClass}`}>{product.storyExcerpt}</p>
+              <p className={`mt-5 ${typeLead}`}>{product.storyExcerpt}</p>
             )}
 
             <div className="mt-6 flex flex-wrap items-baseline gap-4">
-              {inr && (
-                <p className="font-display text-2xl font-medium text-obsidian">{inr}</p>
-              )}
-              <p className={`text-sm ${mutedClass}`}>{statusLabel(product.status)}</p>
+              {inr && <p className={typeDisplayPrice}>{inr}</p>}
+              <p className={typeBodySm}>{statusLabel(product.status)}</p>
             </div>
 
-            <ProductPurchasePanel product={product} razorpayEnabled={razorpayEnabled} />
+            <ProductPurchasePanel
+              product={product}
+              razorpayEnabled={razorpayEnabled}
+              deliveryPrefill={deliveryPrefill}
+            />
 
-            <p className={`mt-10 ${bodyClass}`}>{product.description}</p>
+            <p className={`mt-10 ${typeBody}`}>{product.description}</p>
 
             <DensePanel title="Authenticity" className="mt-14">
-              <p className={`text-sm ${bodyClass}`}>{product.authenticityNotes}</p>
+              <p className={typeBodySm}>{product.authenticityNotes}</p>
               <SpecTable
                 className="mt-8"
                 rows={[
@@ -116,7 +123,7 @@ export function ProductDetailView({
 
             {product.careInstructions && (
               <DensePanel title="Care" className="mt-10">
-                <p className={`text-sm ${bodyClass}`}>{product.careInstructions}</p>
+                <p className={typeBodySm}>{product.careInstructions}</p>
               </DensePanel>
             )}
 
@@ -135,18 +142,16 @@ export function ProductDetailView({
                     </div>
                   )}
                   <div>
-                    <p className="font-display text-2xl text-brass-dark">{product.artist.name}</p>
+                    <p className="font-display text-2xl font-semibold text-brass-dark">{product.artist.name}</p>
                     {'craftLine' in product.artist && product.artist.craftLine && (
-                      <p className={`mt-1 text-xs uppercase tracking-[0.2em] ${labelClass}`}>
-                        {product.artist.craftLine}
-                      </p>
+                      <p className={`mt-1 ${typeLabel}`}>{product.artist.craftLine}</p>
                     )}
                     {artistFull && (
-                      <p className={`mt-4 text-sm line-clamp-4 ${bodyClass}`}>{artistFull.bio}</p>
+                      <p className={`mt-4 line-clamp-4 ${typeBodySm}`}>{artistFull.bio}</p>
                     )}
                     <Link
                       href={`/artists/${product.artist.slug}`}
-                      className="mt-5 inline-block text-[10px] uppercase tracking-[0.35em] text-brass hover:text-brass-dark transition-colors"
+                      className={`mt-5 inline-block ${typeLabel} hover:text-brass transition-colors`}
                     >
                       View artisan profile →
                     </Link>
@@ -172,9 +177,7 @@ function DensePanel({
 }) {
   return (
     <section className={className}>
-      <h2 className="border-b border-obsidian/12 pb-3 text-[10px] font-semibold uppercase tracking-[0.38em] text-brass-dark">
-        {title}
-      </h2>
+      <h2 className={`border-b border-obsidian/12 pb-3 ${typeLabel}`}>{title}</h2>
       <div className="mt-6">{children}</div>
     </section>
   );
@@ -188,11 +191,11 @@ function SpecTable({
   className?: string;
 }) {
   return (
-    <dl className={`space-y-4 text-sm ${className}`}>
+    <dl className={`space-y-4 ${className}`}>
       {rows.map((row) => (
         <div key={row.label} className="grid grid-cols-1 gap-1 sm:grid-cols-3 sm:gap-6">
-          <dt className="text-[10px] uppercase tracking-[0.28em] text-brass-dark/70">{row.label}</dt>
-          <dd className={`sm:col-span-2 ${bodyClass}`}>{row.value}</dd>
+          <dt className={`${typeLabel} text-brass-dark/80`}>{row.label}</dt>
+          <dd className={`sm:col-span-2 ${typeBodySm}`}>{row.value}</dd>
         </div>
       ))}
     </dl>
