@@ -26,6 +26,11 @@ export const metadata: Metadata = {
   description:
     'Handcrafted kitchen, dining, and home objects from Indian artisans — delivered across India, with wholesale and export programs for trade partners.',
   metadataBase: new URL('https://karinama.com'),
+  icons: {
+    icon: [{ url: '/icon.png', type: 'image/png', sizes: '32x32' }],
+    shortcut: '/favicon.ico',
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
   openGraph: {
     title: 'Karinama — Chronicles of the Hand',
     description: 'Artisan handicraft for Indian homes — and documented wholesale for global trade.',
