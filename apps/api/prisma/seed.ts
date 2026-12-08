@@ -126,11 +126,7 @@ async function main() {
         'Magnet test': 'Pass — no ferrous core',
         'Chronicle pack': 'Alloy card, artisan ID, care card, weight log',
       }),
-      images: JSON.stringify([
-        'https://images.unsplash.com/photo-1513397504730-10a826b8de5a?w=1600&q=85',
-        'https://images.unsplash.com/photo-1610701596007-115028617175b?w=1600&q=85',
-        'https://images.unsplash.com/photo-1586105251261-72a75649a25d?w=1600&q=85',
-      ]),
+      images: JSON.stringify(['/hero/hero-04.jpg', '/hero/hero-01.jpg', '/hero/hero-02.jpg']),
       sortOrder: 1,
     },
   });
@@ -167,10 +163,7 @@ async function main() {
         'Dyes': 'None — natural cotton',
         'Chronicle pack': 'Loom card, artisan photo, fold care insert',
       }),
-      images: JSON.stringify([
-        'https://images.unsplash.com/photo-1588444837495-c7b2fc05548d?w=1600&q=85',
-        'https://images.unsplash.com/photo-1513507803901-2aaeb8ead000?w=1600&q=85',
-      ]),
+      images: JSON.stringify(['/hero/hero-02.jpg', '/hero/hero-03.jpg']),
       sortOrder: 1,
     },
   });
@@ -209,10 +202,7 @@ async function main() {
         'GI cluster': 'Varanasi wooden lacquerware',
         'Chronicle pack': 'Process photos, GI note, artist card',
       }),
-      images: JSON.stringify([
-        'https://images.unsplash.com/photo-1610701596011-b8e4a4b5e4c0?w=1600&q=85',
-        'https://images.unsplash.com/photo-1452860606245-08befc0ff690?w=1600&q=85',
-      ]),
+      images: JSON.stringify(['/hero/hero-03.jpg', '/hero/hero-04.jpg']),
       sortOrder: 1,
     },
   });

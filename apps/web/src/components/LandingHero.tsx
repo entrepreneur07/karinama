@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { BrandEmblem } from '@/components/BrandEmblem';
 import { Footer } from '@/components/Footer';
 import { ShopCategorySection } from '@/components/ShopCategorySection';
+import { TrustStrip } from '@/components/TrustStrip';
 import { useEffect, useState } from 'react';
 
 const HERO_IMAGES = [
@@ -18,8 +19,8 @@ const NAV_LINKS = [
   { href: '/kitchen', label: 'Kitchen' },
   { href: '/dining', label: 'Dining' },
   { href: '/home-decors', label: 'Decor' },
+  { href: '/objects', label: 'Objects' },
   { href: '/artists', label: 'Artists' },
-  { href: '/blogs', label: 'Blogs' },
   { href: '/connect', label: 'Connect' },
 ] as const;
 
@@ -134,6 +135,7 @@ export function LandingHero() {
       </section>
 
       <ShopCategorySection />
+      <TrustStrip tone="dark" />
       <Footer variant="immersive" backgroundImage="/brand/footer-home-bazaar.jpg" />
     </div>
   );

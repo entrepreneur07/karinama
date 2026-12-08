@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import { LayoutShell } from '@/components/LayoutShell';
+import { SiteOrganizationJsonLd } from '@/components/SiteOrganizationJsonLd';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   },
   description:
     'Handcrafted kitchen, dining, and home objects from Indian artisans — delivered across India, with wholesale and export programs for trade partners.',
-  metadataBase: new URL('https://karinama.com'),
+  metadataBase: new URL('https://www.karinama.com'),
   icons: {
     icon: [{ url: '/icon.png', type: 'image/png', sizes: '32x32' }],
     shortcut: '/favicon.ico',
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
       <body className="font-sans flex min-h-screen flex-col bg-kora text-obsidian">
+        <SiteOrganizationJsonLd />
         <LayoutShell>{children}</LayoutShell>
         <Analytics />
       </body>

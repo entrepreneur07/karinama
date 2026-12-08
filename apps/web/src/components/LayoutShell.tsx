@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
+import { TrustStrip } from '@/components/TrustStrip';
 import {
   immersiveFooterBackground,
   isCategoryRoute,
@@ -34,6 +35,7 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
         />
       )}
       <main className={immersiveHome ? '' : 'relative z-0 flex-1'}>{children}</main>
+      {!immersiveHome && <TrustStrip />}
       {!immersiveHome && (
         <Footer
           variant={immersiveFooter ? 'immersive' : 'glass'}

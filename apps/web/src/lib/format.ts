@@ -9,6 +9,11 @@ export function formatInr(paise: number | null | undefined) {
   }).format(paise / 100);
 }
 
+/** Storefront list/card price — INR for India D2C; no USD on customer-facing UI. */
+export function displayProductPrice(paise: number | null | undefined) {
+  return formatInr(paise);
+}
+
 export function formatUsd(cents: number | null | undefined) {
   if (cents == null || cents <= 0) return null;
   return new Intl.NumberFormat('en-US', {

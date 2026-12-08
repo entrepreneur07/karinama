@@ -23,10 +23,10 @@ export function Footer({ variant = 'default', backgroundImage }: FooterProps) {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-16 md:grid-cols-3">
         <div>
           <p className="font-display text-2xl text-brass tracking-[0.15em]">KARINAMA</p>
-          <p className={`mt-2 text-sm ${muted}`}>कारी-नामा · Varanasi · Export studio</p>
+          <p className={`mt-2 text-sm ${muted}`}>कारी-नामा · Varanasi · Handcraft atelier</p>
           <p className={`mt-6 text-sm leading-relaxed ${body}`}>
-            Co-created with Uttar Pradesh artisans. Documented provenance for US, UK, and EU trade
-            partners.
+            Handcrafted kitchen, dining, and home objects — co-created with Uttar Pradesh artisans,
+            delivered across India. Wholesale and export programs for trade partners.
           </p>
         </div>
         <div className="text-sm space-y-2">
@@ -71,7 +71,7 @@ export function Footer({ variant = 'default', backgroundImage }: FooterProps) {
         </div>
       </div>
       <div className={`border-t ${divider} py-6 text-center text-xs ${copy}`}>
-        © {new Date().getFullYear()} Karinama. Asset-light export atelier.
+        © {new Date().getFullYear()} Karinama. Artisan objects for Indian homes and global trade.
       </div>
     </>
   );

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ProductSummary } from '@/lib/api';
-import { formatInr, statusLabel } from '@/lib/format';
+import { displayProductPrice, statusLabel } from '@/lib/format';
 
 export function ProductCard({
   product,
@@ -12,7 +12,7 @@ export function ProductCard({
 }) {
   const brass = tone === 'brass';
   const image = product.images[0];
-  const price = formatInr(product.priceInrPaise);
+  const price = displayProductPrice(product.priceInrPaise);
 
   return (
     <Link

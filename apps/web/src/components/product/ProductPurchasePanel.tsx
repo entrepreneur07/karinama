@@ -31,10 +31,18 @@ export function ProductPurchasePanel({ product, razorpayEnabled }: Props) {
         <p className="text-[10px] font-semibold uppercase tracking-[0.38em] text-brass-dark">
           Buy in India
         </p>
-        {inr && (
+        {inr ? (
           <p className="mt-4 font-display text-3xl font-medium text-obsidian">
             {inr}
             <span className="ml-2 text-sm font-sans font-medium text-obsidian/55">MRP (incl. GST)</span>
+          </p>
+        ) : (
+          <p className="mt-4 text-sm font-medium text-obsidian/70">
+            Price on request —{' '}
+            <Link href="/connect" className="text-brass-dark underline-offset-2 hover:underline">
+              contact us
+            </Link>{' '}
+            to buy this piece in India.
           </p>
         )}
         <p className="mt-2 text-sm font-medium text-obsidian/70">
@@ -50,10 +58,15 @@ export function ProductPurchasePanel({ product, razorpayEnabled }: Props) {
           />
         </div>
 
-        <p className="mt-6 text-xs leading-relaxed text-obsidian/60">
-          {razorpayEnabled
-            ? 'Secure checkout powered by Razorpay (UPI, cards, netbanking). Pan-India insured courier.'
-            : 'Pan-India delivery — pay via the link we share after you confirm your order.'}{' '}
+        <ul className="mt-6 space-y-1.5 text-xs font-medium text-obsidian/65">
+          <li>Pan-India insured courier · artisan packing</li>
+          <li>Maker and cluster details on every chronicle pack</li>
+          {razorpayEnabled ? <li>Checkout via Razorpay — UPI, cards, netbanking</li> : null}
+        </ul>
+        <p className="mt-4 text-xs leading-relaxed text-obsidian/60">
+          {!razorpayEnabled
+            ? 'Prefer to pay after we confirm your order? Use WhatsApp or the form below.'
+            : null}{' '}
           See{' '}
           <Link href="/shipping" className="text-brass-dark underline-offset-2 hover:underline">
             Shipping

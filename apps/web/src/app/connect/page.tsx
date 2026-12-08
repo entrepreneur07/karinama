@@ -1,7 +1,12 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { ConnectInquirySection } from '@/components/ConnectInquirySection';
-import { supportEmail, supportPhoneDisplay, supportPhoneTel } from '@/lib/siteContact';
+import {
+  supportEmail,
+  supportPhoneDisplay,
+  supportPhoneTel,
+  whatsAppBuyUrl,
+} from '@/lib/siteContact';
 
 export const metadata = {
   title: 'Connect',
@@ -11,6 +16,10 @@ export const metadata = {
 export default function ConnectPage() {
   const phone = supportPhoneDisplay();
   const tel = supportPhoneTel();
+  const whatsAppGeneral = whatsAppBuyUrl({
+    name: 'Karinama catalog',
+    slug: 'objects',
+  });
 
   return (
     <div className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:gap-16 sm:px-6 sm:py-20 md:py-28 lg:grid-cols-2">
@@ -31,6 +40,16 @@ export default function ConnectPage() {
           {phone && tel ? (
             <a href={`tel:+${tel}`} className="block text-brass-dark underline-offset-4 hover:underline">
               {phone}
+            </a>
+          ) : null}
+          {whatsAppGeneral ? (
+            <a
+              href={whatsAppGeneral}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex border border-brass/40 px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-brass-dark hover:bg-brass/10"
+            >
+              Order on WhatsApp
             </a>
           ) : null}
         </div>
