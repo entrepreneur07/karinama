@@ -55,6 +55,9 @@ export function Footer({ variant = 'default', backgroundImage }: FooterProps) {
           <FooterLink href="/trade" linkClass={link}>
             Trade &amp; wholesale
           </FooterLink>
+          <FooterLink href="/orders/track" linkClass={link}>
+            Track order
+          </FooterLink>
           <FooterLink href="/shipping" linkClass={link}>
             Shipping
           </FooterLink>

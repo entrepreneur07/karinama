@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Product } from '@/lib/api';
 import { BuyNowButton } from '@/components/product/BuyNowButton';
+import { CodOrderForm } from '@/components/product/CodOrderForm';
 import {
   bulkOrderMailto,
   supportEmail,
@@ -60,6 +61,7 @@ export function ProductPurchasePanel({ product, razorpayEnabled }: Props) {
             razorpayEnabled={razorpayEnabled}
             whatsAppFallbackUrl={whatsAppFallbackUrl}
           />
+          <CodOrderForm product={product} />
           {razorpayEnabled && razorpayTestMode ? (
             <p className="mt-4 text-xs leading-relaxed text-obsidian/60">
               Razorpay test mode: wallet apps often reject the checkout QR (“invalid UPI ID”). In the
@@ -82,6 +84,7 @@ export function ProductPurchasePanel({ product, razorpayEnabled }: Props) {
           <li>Pan-India insured courier · artisan packing</li>
           <li>Maker and cluster details on every chronicle pack</li>
           {razorpayEnabled ? <li>Checkout via Razorpay — UPI, cards, netbanking</li> : null}
+          <li>Cash on delivery (COD) — pan-India</li>
         </ul>
         <p className="mt-4 text-xs leading-relaxed text-obsidian/60">
           {!razorpayEnabled

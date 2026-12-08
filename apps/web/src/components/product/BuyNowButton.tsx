@@ -100,8 +100,11 @@ export function BuyNowButton({ product, razorpayEnabled, whatsAppFallbackUrl }: 
             });
             const internalOrderId =
               typeof verifyJson.data?.orderId === 'string' ? verifyJson.data.orderId : '';
+            const trackingToken =
+              typeof verifyJson.data?.trackingToken === 'string' ? verifyJson.data.trackingToken : '';
             const qs = new URLSearchParams({ object: product.slug });
             if (internalOrderId) qs.set('order', internalOrderId);
+            if (trackingToken) qs.set('t', trackingToken);
             window.location.href = `/order/success?${qs.toString()}`;
           } catch (e) {
             track('buy_now_failed', {

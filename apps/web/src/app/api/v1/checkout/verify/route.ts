@@ -58,6 +58,7 @@ export async function POST(request: Request) {
     return jsonData({
       ok: true,
       orderId: order.id,
+      trackingToken: order.trackingToken,
       paymentId: body.razorpay_payment_id,
       razorpayOrderId: body.razorpay_order_id,
       productSlug: body.productSlug,

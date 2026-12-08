@@ -1,5 +1,6 @@
-import { OrderStatus } from '@prisma/client';
+import { OrderStatus, PaymentMethod } from '@prisma/client';
 import { AppError } from '../errors/AppError';
+import { normalizeIndianPhone, phonesMatch } from '../lib/phone';
 import { prisma } from '../lib/prisma';
 
 export type CreatePendingOrderInput = {
@@ -9,6 +10,33 @@ export type CreatePendingOrderInput = {
   currency?: string;
   razorpayOrderId: string;
 };
+
+export type CreateCodOrderInput = {
+  productSlug: string;
+  productName: string;
+  amountInrPaise: number;
+  customerName: string;
+  customerPhone: string;
+  customerEmail?: string;
+  addressLine1: string;
+  addressLine2?: string;
+  city: string;
+  state: string;
+  pincode: string;
+};
+
+export type UpdateFulfillmentInput = {
+  status?: OrderStatus;
+  courierName?: string | null;
+  trackingId?: string | null;
+  trackingUrl?: string | null;
+  internalNotes?: string | null;
+  markCodCollected?: boolean;
+};
+
+export async function getOrderById(id: string) {
+  return prisma.order.findUnique({ where: { id } });
+}
 
 export async function getOrderByRazorpayOrderId(razorpayOrderId: string) {
   return prisma.order.findUnique({ where: { razorpayOrderId } });
@@ -22,6 +50,7 @@ export async function createPendingOrder(input: CreatePendingOrderInput) {
       productName: input.productName,
       amountInrPaise: input.amountInrPaise,
       currency: input.currency ?? 'INR',
+      paymentMethod: PaymentMethod.PREPAID,
       razorpayOrderId: input.razorpayOrderId,
       status: OrderStatus.PENDING,
     },
@@ -30,6 +59,36 @@ export async function createPendingOrder(input: CreatePendingOrderInput) {
       productName: input.productName,
       amountInrPaise: input.amountInrPaise,
       currency: input.currency ?? 'INR',
+    },
+  });
+}
+
+export async function createCodOrder(input: CreateCodOrderInput) {
+  const phone = normalizeIndianPhone(input.customerPhone);
+  if (phone.length !== 10) {
+    throw new AppError('Enter a valid 10-digit Indian mobile number', {
+      statusCode: 400,
+      code: 'INVALID_PHONE',
+      expose: true,
+    });
+  }
+
+  return prisma.order.create({
+    data: {
+      productSlug: input.productSlug,
+      productName: input.productName,
+      amountInrPaise: input.amountInrPaise,
+      currency: 'INR',
+      paymentMethod: PaymentMethod.COD,
+      status: OrderStatus.COD_PLACED,
+      customerName: input.customerName.trim(),
+      customerPhone: phone,
+      customerEmail: input.customerEmail?.trim() || null,
+      addressLine1: input.addressLine1.trim(),
+      addressLine2: input.addressLine2?.trim() || null,
+      city: input.city.trim(),
+      state: input.state.trim(),
+      pincode: input.pincode.trim(),
     },
   });
 }
@@ -59,10 +118,7 @@ export async function confirmOrderPayment(input: {
     });
   }
 
-  if (
-    order.status === OrderStatus.PAID &&
-    order.razorpayPaymentId === input.razorpayPaymentId
-  ) {
+  if (order.status === OrderStatus.PAID && order.razorpayPaymentId === input.razorpayPaymentId) {
     return order;
   }
 
@@ -84,7 +140,6 @@ export async function confirmOrderPayment(input: {
   });
 }
 
-/** Webhook / retry path when client verify already ran or failed silently. */
 export async function syncCapturedPayment(razorpayOrderId: string, razorpayPaymentId: string) {
   const order = await prisma.order.findUnique({ where: { razorpayOrderId } });
   if (!order) return null;
@@ -113,28 +168,173 @@ export async function listOrders(limit = 50) {
   });
 }
 
-export async function updateOrderStatus(id: string, status: OrderStatus) {
-  const existing = await prisma.order.findUnique({ where: { id } });
-  if (!existing) {
-    throw new AppError('Order not found', { statusCode: 404, code: 'NOT_FOUND', expose: true });
-  }
-
-  const fulfillmentStatuses: OrderStatus[] = [
+function assertCanSetFulfillmentStatus(
+  existing: { status: OrderStatus; paymentMethod: PaymentMethod },
+  next: OrderStatus,
+) {
+  const canShipFrom: OrderStatus[] = [
+    OrderStatus.PAID,
+    OrderStatus.COD_PLACED,
     OrderStatus.CONFIRMED,
     OrderStatus.SHIPPED,
     OrderStatus.DELIVERED,
+  ];
+
+  const fulfillmentOnly: OrderStatus[] = [
+    OrderStatus.CONFIRMED,
+    OrderStatus.SHIPPED,
+    OrderStatus.DELIVERED,
+    OrderStatus.CANCELLED,
     OrderStatus.REFUNDED,
   ];
-  if (fulfillmentStatuses.includes(status) && existing.status === OrderStatus.PENDING) {
-    throw new AppError('Cannot update fulfillment status before payment is recorded', {
+
+  if (!fulfillmentOnly.includes(next)) return;
+
+  if (existing.status === OrderStatus.PENDING || existing.status === OrderStatus.FAILED) {
+    throw new AppError('Complete or place payment before updating fulfillment', {
       statusCode: 400,
       code: 'INVALID_STATUS',
       expose: true,
     });
   }
 
-  return prisma.order.update({
-    where: { id },
-    data: { status },
-  });
+  if (next === OrderStatus.REFUNDED && existing.paymentMethod !== PaymentMethod.PREPAID) {
+    throw new AppError('Refunds apply to prepaid orders only', {
+      statusCode: 400,
+      code: 'INVALID_STATUS',
+      expose: true,
+    });
+  }
+
+  if (next === OrderStatus.SHIPPED && !canShipFrom.includes(existing.status)) {
+    throw new AppError('Order must be paid or confirmed before shipping', {
+      statusCode: 400,
+      code: 'INVALID_STATUS',
+      expose: true,
+    });
+  }
+}
+
+export async function updateOrderStatus(id: string, status: OrderStatus) {
+  const existing = await prisma.order.findUnique({ where: { id } });
+  if (!existing) {
+    throw new AppError('Order not found', { statusCode: 404, code: 'NOT_FOUND', expose: true });
+  }
+
+  assertCanSetFulfillmentStatus(existing, status);
+
+  const data: { status: OrderStatus; codCollectedAt?: Date } = { status };
+  if (
+    status === OrderStatus.DELIVERED &&
+    existing.paymentMethod === PaymentMethod.COD &&
+    !existing.codCollectedAt
+  ) {
+    data.codCollectedAt = new Date();
+  }
+
+  return prisma.order.update({ where: { id }, data });
+}
+
+export async function updateOrderFulfillment(id: string, input: UpdateFulfillmentInput) {
+  const existing = await prisma.order.findUnique({ where: { id } });
+  if (!existing) {
+    throw new AppError('Order not found', { statusCode: 404, code: 'NOT_FOUND', expose: true });
+  }
+
+  if (input.status) {
+    assertCanSetFulfillmentStatus(existing, input.status);
+  }
+
+  const data: Parameters<typeof prisma.order.update>[0]['data'] = {};
+
+  if (input.status) data.status = input.status;
+  if (input.courierName !== undefined) data.courierName = input.courierName;
+  if (input.trackingId !== undefined) data.trackingId = input.trackingId;
+  if (input.trackingUrl !== undefined) data.trackingUrl = input.trackingUrl;
+  if (input.internalNotes !== undefined) data.internalNotes = input.internalNotes;
+
+  const markingDelivered =
+    input.status === OrderStatus.DELIVERED ||
+    (input.markCodCollected && existing.paymentMethod === PaymentMethod.COD);
+
+  if (input.markCodCollected && existing.paymentMethod === PaymentMethod.COD) {
+    data.codCollectedAt = new Date();
+    if (!input.status) data.status = OrderStatus.DELIVERED;
+  }
+
+  if (
+    (input.status === OrderStatus.DELIVERED || markingDelivered) &&
+    existing.paymentMethod === PaymentMethod.COD &&
+    !existing.codCollectedAt &&
+    !input.markCodCollected
+  ) {
+    data.codCollectedAt = new Date();
+  }
+
+  if (Object.keys(data).length === 0) {
+    throw new AppError('No updates provided', { statusCode: 400, code: 'VALIDATION_ERROR', expose: true });
+  }
+
+  return prisma.order.update({ where: { id }, data });
+}
+
+export async function lookupOrderForCustomer(params: {
+  orderId: string;
+  phone?: string;
+  trackingToken?: string;
+}) {
+  const order = await prisma.order.findUnique({ where: { id: params.orderId.trim() } });
+  if (!order) {
+    throw new AppError('Order not found', { statusCode: 404, code: 'NOT_FOUND', expose: true });
+  }
+
+  if (params.trackingToken) {
+    if (order.trackingToken !== params.trackingToken) {
+      throw new AppError('Invalid tracking link', { statusCode: 403, code: 'FORBIDDEN', expose: true });
+    }
+  } else if (params.phone) {
+    if (!order.customerPhone) {
+      throw new AppError(
+        'This order has no phone on file. Open the tracking link from your order confirmation.',
+        { statusCode: 400, code: 'PHONE_NOT_ON_ORDER', expose: true },
+      );
+    }
+    if (!phonesMatch(order.customerPhone, params.phone)) {
+      throw new AppError('Phone number does not match this order', {
+        statusCode: 403,
+        code: 'FORBIDDEN',
+        expose: true,
+      });
+    }
+  } else {
+    throw new AppError('Phone or tracking link required', {
+      statusCode: 400,
+      code: 'VALIDATION_ERROR',
+      expose: true,
+    });
+  }
+
+  return toPublicOrder(order);
+}
+
+function toPublicOrder(order: Awaited<ReturnType<typeof getOrderById>> & object) {
+  return {
+    id: order.id,
+    productSlug: order.productSlug,
+    productName: order.productName,
+    amountInrPaise: order.amountInrPaise,
+    currency: order.currency,
+    paymentMethod: order.paymentMethod,
+    status: order.status,
+    paidAt: order.paidAt,
+    codCollectedAt: order.codCollectedAt,
+    courierName: order.courierName,
+    trackingId: order.trackingId,
+    trackingUrl: order.trackingUrl,
+    city: order.city,
+    state: order.state,
+    pincode: order.pincode,
+    createdAt: order.createdAt,
+    updatedAt: order.updatedAt,
+  };
 }

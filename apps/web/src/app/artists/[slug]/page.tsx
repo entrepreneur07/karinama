@@ -74,7 +74,7 @@ export default async function ArtistPage({ params }: Props) {
 
       <section id="objects" className="border-t border-obsidian/10 bg-kora-dark/40 scroll-mt-24">
         <div className="mx-auto max-w-6xl px-6 py-20">
-          <h2 className="text-[10px] uppercase tracking-[0.38em] text-obsidian/45 mb-10">Objects by this hand</h2>
+          <h2 className="text-[10px] uppercase tracking-[0.38em] text-obsidian/45 mb-10">Crafts by this hand</h2>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {artist.products?.map((p) => (
               <ProductCard key={p.id} product={p} />
