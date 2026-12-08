@@ -2,6 +2,7 @@ import NextAuth from 'next-auth';
 import Google from 'next-auth/providers/google';
 import Credentials from 'next-auth/providers/credentials';
 import type { NextAuthConfig } from 'next-auth';
+import { authConfig } from '@/auth.config';
 import { isAdminEmail } from '@/lib/adminAllowlist';
 import * as userService from '@karinama/api/services/userService';
 
@@ -50,14 +51,8 @@ function buildProviders() {
   return providers;
 }
 
-export const authConfig = {
-  trustHost: true,
-  secret: process.env.AUTH_SECRET,
-  session: { strategy: 'jwt' },
-  pages: {
-    signIn: '/login',
-    error: '/login',
-  },
+export const { handlers, auth, signIn, signOut } = NextAuth({
+  ...authConfig,
   providers: buildProviders(),
   callbacks: {
     signIn({ user, account }) {
@@ -80,15 +75,9 @@ export const authConfig = {
       }
       return token;
     },
-    session({ session, token }) {
-      if (session.user) {
-        session.user.id = token.userId as string;
-        session.user.role = token.role as 'CUSTOMER' | 'ADMIN';
-        if (token.email) session.user.email = token.email as string;
-      }
-      return session;
+    session(params) {
+      const mapped = authConfig.callbacks?.session?.(params);
+      return mapped ?? params.session;
     },
   },
-} satisfies NextAuthConfig;
-
-export const { handlers, auth, signIn, signOut } = NextAuth(authConfig);
+});
