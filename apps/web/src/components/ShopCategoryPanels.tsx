@@ -14,7 +14,7 @@ export function ShopCategoryPanels({ className = '' }: { className?: string }) {
         <Link
           key={panel.href}
           href={panel.href}
-          className="group relative min-h-[33.333dvh] flex-1 overflow-hidden md:min-h-0"
+          className="group relative min-h-[28svh] flex-1 overflow-hidden sm:min-h-[30svh] md:min-h-0"
         >
           <Image
             src={panel.image}

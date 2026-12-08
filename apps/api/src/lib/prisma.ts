@@ -49,7 +49,20 @@ function isConnectionError(err: unknown): boolean {
   );
 }
 
-async function withConnectionRetry<T>(fn: () => Promise<T>, maxAttempts = 4): Promise<T> {
+function connectionRetryAttempts() {
+  if (process.env.VERCEL) return 2;
+  return 4;
+}
+
+function connectionRetryDelayMs(attempt: number) {
+  if (process.env.VERCEL) return 150 * (attempt + 1);
+  return 700 * (attempt + 1);
+}
+
+async function withConnectionRetry<T>(
+  fn: () => Promise<T>,
+  maxAttempts = connectionRetryAttempts(),
+): Promise<T> {
   let last: unknown;
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     try {
@@ -59,7 +72,7 @@ async function withConnectionRetry<T>(fn: () => Promise<T>, maxAttempts = 4): Pr
       if (!isConnectionError(err) || attempt === maxAttempts - 1) {
         throw err;
       }
-      await new Promise((resolve) => setTimeout(resolve, 700 * (attempt + 1)));
+      await new Promise((resolve) => setTimeout(resolve, connectionRetryDelayMs(attempt)));
     }
   }
   throw last;
@@ -87,6 +100,5 @@ function createPrismaClient() {
 
 export const prisma = globalForPrisma.prisma ?? createPrismaClient();
 
-if (process.env.NODE_ENV !== 'production') {
-  globalForPrisma.prisma = prisma;
-}
+// Reuse one client per serverless instance (warm invocations skip connect churn).
+globalForPrisma.prisma = prisma;

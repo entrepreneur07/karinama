@@ -4,7 +4,7 @@ export const metadata = { title: 'Trade' };
 
 export default function TradePage() {
   return (
-    <div className="mx-auto max-w-6xl px-6 py-16 grid lg:grid-cols-2 gap-16">
+    <div className="mx-auto max-w-6xl grid gap-12 px-4 py-14 sm:gap-16 sm:px-6 sm:py-16 lg:grid-cols-2">
       <div>
         <p className="text-xs uppercase tracking-widest2 text-brass-dark">Wholesale</p>
         <h1 className="font-display text-5xl text-obsidian mt-2">Trade</h1>

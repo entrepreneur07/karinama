@@ -22,7 +22,9 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
   return (
     <div
       className={
-        immersiveHome ? 'min-h-screen' : 'relative flex min-h-screen flex-col bg-kora text-obsidian'
+        immersiveHome
+          ? 'min-h-screen overflow-x-clip'
+          : 'relative flex min-h-screen flex-col overflow-x-clip bg-kora text-obsidian'
       }
     >
       {!immersiveHome && (

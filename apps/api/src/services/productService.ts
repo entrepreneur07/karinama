@@ -26,14 +26,23 @@ function parseSpecifications(raw: string): Record<string, string> {
 }
 
 export function serializeProduct<
-  T extends { images: string; specifications: string },
+  T extends { images: string; specifications?: string },
 >(product: T) {
   return {
     ...product,
     images: parseJsonArray(product.images),
-    specifications: parseSpecifications(product.specifications),
+    specifications:
+      'specifications' in product && typeof product.specifications === 'string'
+        ? parseSpecifications(product.specifications)
+        : {},
   };
 }
+
+/** Fields needed for ProductCard grids — avoids loading long PDP copy on list pages. */
+export const productCardInclude = {
+  category: { select: { slug: true, name: true } },
+  artist: { select: { slug: true, name: true, portraitUrl: true } },
+} as const;
 
 export async function listProducts(filters?: {
   categorySlug?: string;
@@ -54,9 +63,18 @@ export async function listProducts(filters?: {
       ...(filters?.status ? { status: filters.status } : {}),
     },
     orderBy: [{ category: { sortOrder: 'asc' } }, { sortOrder: 'asc' }],
-    include: {
-      category: { select: { slug: true, name: true } },
-      artist: { select: { slug: true, name: true, portraitUrl: true, craftLine: true } },
+    select: {
+      id: true,
+      slug: true,
+      name: true,
+      categoryId: true,
+      artistId: true,
+      images: true,
+      status: true,
+      priceInrPaise: true,
+      sortOrder: true,
+      category: productCardInclude.category,
+      artist: productCardInclude.artist,
     },
   });
   return products.map(serializeProduct);
@@ -95,6 +113,7 @@ export type CreateProductInput = {
   weightGrams?: number;
   clusterLocation?: string;
   priceUsdCents?: number;
+  priceInrPaise?: number;
   status?: ProductStatus;
   leadTimeDays?: number;
   leadTimeNote?: string;

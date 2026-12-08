@@ -1,6 +1,6 @@
 import { prisma } from '../lib/prisma';
 import { AppError } from '../errors/AppError';
-import { serializeProduct } from './productService';
+import { productCardInclude, serializeProduct } from './productService';
 
 export async function listArtists() {
   return prisma.artist.findMany({
@@ -9,6 +9,7 @@ export async function listArtists() {
       _count: { select: { products: true } },
       products: {
         orderBy: { sortOrder: 'asc' },
+        take: 1,
         select: { slug: true },
       },
     },
@@ -21,9 +22,18 @@ export async function getArtistBySlug(slug: string) {
     include: {
       products: {
         orderBy: { sortOrder: 'asc' },
-        include: {
-          category: { select: { slug: true, name: true } },
-          artist: { select: { slug: true, name: true } },
+        select: {
+          id: true,
+          slug: true,
+          name: true,
+          categoryId: true,
+          artistId: true,
+          images: true,
+          status: true,
+          priceInrPaise: true,
+          sortOrder: true,
+          category: productCardInclude.category,
+          artist: productCardInclude.artist,
         },
       },
     },

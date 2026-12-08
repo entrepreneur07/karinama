@@ -8,12 +8,14 @@ const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   variable: '--font-cormorant',
+  display: 'swap',
 });
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   variable: '--font-jakarta',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
@@ -22,20 +24,25 @@ export const metadata: Metadata = {
     template: '%s · Karinama',
   },
   description:
-    'Kari-Nama documents Indian handicraft export objects co-created with Uttar Pradesh artisans — wood, brass, and textile chronicles for global trade.',
+    'Handcrafted kitchen, dining, and home objects from Indian artisans — delivered across India, with wholesale and export programs for trade partners.',
   metadataBase: new URL('https://karinama.com'),
   openGraph: {
     title: 'Karinama — Chronicles of the Hand',
-    description: 'Export studio & chronicles from Varanasi, India.',
+    description: 'Artisan handicraft for Indian homes — and documented wholesale for global trade.',
     siteName: 'Karinama',
     type: 'website',
+    images: [{ url: '/brand/karinama-logo.jpg', width: 1200, height: 630, alt: 'Karinama' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/brand/karinama-logo.jpg'],
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
-      <body className="font-sans min-h-screen flex flex-col bg-transparent text-obsidian">
+      <body className="font-sans flex min-h-screen flex-col bg-kora text-obsidian">
         <LayoutShell>{children}</LayoutShell>
         <Analytics />
       </body>

@@ -1,12 +1,21 @@
-export const dynamic = 'force-dynamic';
-
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ProductCard } from '@/components/ProductCard';
-import { getArtist } from '@/lib/serverData';
 import { AppError } from '@karinama/api/errors/AppError';
 import { databaseUnavailableMessage, isDatabaseUnavailable } from '@/lib/dbUnavailable';
+import { getArtist, getCatalogSlugs } from '@/lib/serverData';
+
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  try {
+    const { artists } = await getCatalogSlugs();
+    return artists.map((a) => ({ slug: a.slug }));
+  } catch {
+    return [];
+  }
+}
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -37,7 +46,7 @@ export default async function ArtistPage({ params }: Props) {
   <div>
       <div className="mx-auto max-w-6xl px-6 py-16 md:py-24 grid gap-16 lg:grid-cols-[280px_1fr]">
         <div className="text-center lg:text-left">
-          <div className="relative mx-auto lg:mx-0 h-40 w-40 overflow-hidden rounded-full bg-obsidian/5">
+          <div className="relative mx-auto h-40 w-40 overflow-hidden rounded-full bg-kora-dark lg:mx-0">
             {artist.portraitUrl ? (
               <Image src={artist.portraitUrl} alt={artist.name} fill className="object-cover" sizes="160px" />
             ) : (

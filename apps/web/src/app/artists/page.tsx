@@ -1,11 +1,12 @@
-export const dynamic = 'force-dynamic';
-
 import Image from 'next/image';
 import Link from 'next/link';
 import { InnerPageHero } from '@/components/InnerPageHero';
 import { PAGE_BACKGROUNDS } from '@/lib/pageBackgrounds';
+import { DatabaseUnavailable } from '@/components/DatabaseUnavailable';
+import { isDatabaseUnavailable } from '@/lib/dbUnavailable';
 import { getArtists } from '@/lib/serverData';
 
+export const revalidate = 300;
 export const metadata = { title: 'Artists' };
 
 function objectsLink(artist: Awaited<ReturnType<typeof getArtists>>[number]) {
@@ -20,7 +21,15 @@ function objectsLink(artist: Awaited<ReturnType<typeof getArtists>>[number]) {
 }
 
 export default async function ArtistsPage() {
-  const artists = await getArtists();
+  let artists;
+  try {
+    artists = await getArtists();
+  } catch (err) {
+    if (isDatabaseUnavailable(err)) {
+      return <DatabaseUnavailable />;
+    }
+    throw err;
+  }
 
   return (
     <>
@@ -31,7 +40,7 @@ export default async function ArtistsPage() {
         description="Master artisans behind Karinama — clustered craft lines, documented provenance, co-created objects."
       />
 
-      <ul className="mx-auto max-w-6xl px-6 py-20 md:py-24 grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mx-auto grid max-w-6xl gap-12 bg-kora px-4 py-14 sm:px-6 sm:py-20 sm:grid-cols-2 md:py-24 lg:grid-cols-3">
         {artists.map((artist) => (
           <li key={artist.id} className="flex flex-col items-center text-center sm:items-start sm:text-left">
             <Link

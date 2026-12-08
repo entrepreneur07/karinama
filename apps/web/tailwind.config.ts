@@ -11,7 +11,8 @@ const config: Config = {
           dark: '#B88B52',
           light: '#E8D4A8',
         },
-        kora: { DEFAULT: '#F4EFE6', dark: '#E8E0D4' },
+        /** Warm page canvas & surfaces (Zishta-style light golden cream) */
+        kora: { DEFAULT: '#F7F0E6', dark: '#E8E1D4', muted: '#E0D8C8' },
       },
       fontFamily: {
         display: ['var(--font-cormorant)', 'Georgia', 'serif'],

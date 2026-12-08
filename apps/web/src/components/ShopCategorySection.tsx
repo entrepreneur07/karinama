@@ -5,9 +5,9 @@ export function ShopCategorySection() {
     <section
       id="shop"
       aria-label="Shop by category"
-      className="min-h-[100dvh] bg-obsidian scroll-mt-0"
+      className="min-h-[min(100svh,100dvh)] bg-obsidian scroll-mt-0"
     >
-      <ShopCategoryPanels className="min-h-[100dvh]" />
+      <ShopCategoryPanels className="min-h-[min(100svh,100dvh)]" />
     </section>
   );
 }

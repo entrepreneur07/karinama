@@ -66,6 +66,7 @@ model Product {
   weightGrams         Int?
   clusterLocation     String?
   priceUsdCents       Int?
+  priceInrPaise       Int?
   status              ProductStatus @default(IN_DEVELOPMENT)
   leadTimeDays        Int?
   leadTimeNote        String?

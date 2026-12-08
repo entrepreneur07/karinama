@@ -1,7 +1,7 @@
-export const dynamic = 'force-dynamic';
-
 import { CategoryShowcase } from '@/components/CategoryShowcase';
 import { getCategory } from '@/lib/serverData';
+
+export const revalidate = 300;
 import { notFound } from 'next/navigation';
 
 export const metadata = { title: 'Decor' };

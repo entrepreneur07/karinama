@@ -1,5 +1,14 @@
 import type { ProductStatus } from './api';
 
+export function formatInr(paise: number | null | undefined) {
+  if (paise == null || paise <= 0) return null;
+  return new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 0,
+  }).format(paise / 100);
+}
+
 export function formatUsd(cents: number | null | undefined) {
   if (cents == null || cents <= 0) return null;
   return new Intl.NumberFormat('en-US', {

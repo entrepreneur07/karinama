@@ -1,14 +1,21 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Product } from '@/lib/api';
-import { formatLeadTime, formatUsd, formatWeight, statusLabel } from '@/lib/format';
+import { ProductPurchasePanel } from '@/components/product/ProductPurchasePanel';
+import { formatInr, formatLeadTime, formatWeight, statusLabel } from '@/lib/format';
 
 const labelClass = 'text-[10px] font-semibold uppercase tracking-[0.3em] text-brass-dark';
 const bodyClass = 'text-base font-medium text-obsidian/90 leading-relaxed';
 const mutedClass = 'text-sm font-medium text-obsidian/80';
 
-export function ProductDetailView({ product }: { product: Product }) {
-  const price = formatUsd(product.priceUsdCents);
+export function ProductDetailView({
+  product,
+  razorpayEnabled = false,
+}: {
+  product: Product;
+  razorpayEnabled?: boolean;
+}) {
+  const inr = formatInr(product.priceInrPaise);
   const lead = formatLeadTime(product.leadTimeDays, product.leadTimeNote);
   const weight = formatWeight(product.weightGrams);
   const artistFull = product.artist && 'bio' in product.artist ? product.artist : null;
@@ -22,13 +29,13 @@ export function ProductDetailView({ product }: { product: Product }) {
     weight ? { label: 'Weight', value: weight } : null,
     product.clusterLocation ? { label: 'Cluster', value: product.clusterLocation } : null,
     product.giTag ? { label: 'Heritage / GI', value: product.giTag } : null,
-    lead ? { label: 'Lead time', value: lead } : null,
+    lead ? { label: 'Delivery', value: lead } : null,
     ...Object.entries(product.specifications).map(([label, value]) => ({ label, value })),
   ].filter((r): r is { label: string; value: string } => r != null);
 
   return (
-    <article className="py-10 md:py-14">
-      <div className="mx-auto max-w-6xl px-6 pb-4">
+    <article className="bg-kora py-10 md:py-14">
+      <div className="mx-auto max-w-6xl px-4 pb-4 sm:px-6">
         <nav className={`${labelClass} tracking-[0.32em]`}>
           {category && (
             <>
@@ -42,14 +49,14 @@ export function ProductDetailView({ product }: { product: Product }) {
         </nav>
       </div>
 
-      <div className="mx-auto max-w-6xl px-6 pb-20">
-        <div className="grid gap-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-20">
+      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-20">
           <div className="space-y-4 lg:sticky lg:top-28 lg:self-start">
             {product.images.length > 0 ? (
               product.images.map((src, i) => (
                 <div
                   key={`${src}-${i}`}
-                  className="relative aspect-[4/5] overflow-hidden border border-obsidian/10 bg-kora shadow-md"
+                  className="relative aspect-[4/5] overflow-hidden border border-obsidian/10 bg-kora-dark shadow-md"
                 >
                   <Image
                     src={src}
@@ -62,7 +69,7 @@ export function ProductDetailView({ product }: { product: Product }) {
                 </div>
               ))
             ) : (
-              <div className="relative aspect-[4/5] flex items-center justify-center border border-brass/25 bg-kora/90 p-8 text-center">
+              <div className="relative flex aspect-[4/5] items-center justify-center border border-obsidian/10 bg-kora-muted p-8 text-center">
                 <p className={`font-display text-2xl ${mutedClass}`}>{product.name}</p>
               </div>
             )}
@@ -72,31 +79,21 @@ export function ProductDetailView({ product }: { product: Product }) {
             {category && (
               <p className="text-[10px] uppercase tracking-[0.38em] text-brass">Karinama · {category.name}</p>
             )}
-            <h1 className="mt-4 font-display text-4xl font-medium leading-tight tracking-wide text-obsidian md:text-5xl">
+            <h1 className="mt-4 font-display text-[clamp(1.6rem,5.5vw,3rem)] font-medium leading-tight tracking-wide text-obsidian">
               {product.name}
             </h1>
             {product.storyExcerpt && (
               <p className={`mt-5 text-lg ${bodyClass}`}>{product.storyExcerpt}</p>
             )}
 
-            <div className="mt-8 flex flex-wrap items-center gap-6 border-y border-obsidian/12 py-6">
-              <div>
-                <p className={labelClass}>Status</p>
-                <p className={`mt-1 text-sm ${mutedClass}`}>{statusLabel(product.status)}</p>
-              </div>
-              {price && (
-                <div>
-                  <p className={labelClass}>Price</p>
-                  <p className={`mt-1 text-sm font-medium text-brass`}>{price} USD</p>
-                </div>
+            <div className="mt-6 flex flex-wrap items-baseline gap-4">
+              {inr && (
+                <p className="font-display text-2xl font-medium text-obsidian">{inr}</p>
               )}
-              {lead && (
-                <div>
-                  <p className={labelClass}>Delivery</p>
-                  <p className={`mt-1 text-sm max-w-xs ${mutedClass}`}>{lead}</p>
-                </div>
-              )}
+              <p className={`text-sm ${mutedClass}`}>{statusLabel(product.status)}</p>
             </div>
+
+            <ProductPurchasePanel product={product} razorpayEnabled={razorpayEnabled} />
 
             <p className={`mt-10 ${bodyClass}`}>{product.description}</p>
 
@@ -127,7 +124,7 @@ export function ProductDetailView({ product }: { product: Product }) {
               <DensePanel title="The hand" className="mt-10">
                 <div className="flex gap-6">
                   {product.artist.portraitUrl && (
-                    <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border border-brass/30 bg-kora/90">
+                    <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border border-obsidian/10 bg-kora-dark">
                       <Image
                         src={product.artist.portraitUrl}
                         alt={product.artist.name}
@@ -151,27 +148,12 @@ export function ProductDetailView({ product }: { product: Product }) {
                       href={`/artists/${product.artist.slug}`}
                       className="mt-5 inline-block text-[10px] uppercase tracking-[0.35em] text-brass hover:text-brass-dark transition-colors"
                     >
-                      View artist profile →
+                      View artisan profile →
                     </Link>
                   </div>
                 </div>
               </DensePanel>
             )}
-
-            <div className="mt-14 flex flex-wrap gap-4">
-              <Link
-                href={`/connect?object=${product.slug}`}
-                className="border border-brass bg-brass/90 px-8 py-3.5 text-[10px] font-semibold uppercase tracking-[0.35em] text-kora hover:bg-brass transition-colors"
-              >
-                Request trade pack
-              </Link>
-              <Link
-                href="/connect"
-                className="border border-brass/50 px-8 py-3.5 text-[10px] font-semibold uppercase tracking-[0.35em] text-brass-dark hover:border-brass hover:text-brass transition-colors"
-              >
-                Connect
-              </Link>
-            </div>
           </div>
         </div>
       </div>

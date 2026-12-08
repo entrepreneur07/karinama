@@ -5,11 +5,19 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
+    @apply bg-kora;
   }
 
   body {
-    @apply text-obsidian antialiased;
+    overflow-x: clip;
+    @apply bg-kora text-obsidian antialiased;
     font-feature-settings: 'kern' 1, 'liga' 1;
+  }
+
+  img,
+  video {
+    max-width: 100%;
   }
 
   ::selection {

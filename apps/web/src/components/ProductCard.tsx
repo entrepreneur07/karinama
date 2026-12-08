@@ -1,19 +1,25 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { Product } from '@/lib/api';
-import { formatUsd, statusLabel } from '@/lib/format';
+import type { ProductSummary } from '@/lib/api';
+import { formatInr, statusLabel } from '@/lib/format';
 
-export function ProductCard({ product, tone = 'default' }: { product: Product; tone?: 'default' | 'brass' }) {
+export function ProductCard({
+  product,
+  tone = 'default',
+}: {
+  product: ProductSummary;
+  tone?: 'default' | 'brass';
+}) {
   const brass = tone === 'brass';
   const image = product.images[0];
-  const price = formatUsd(product.priceUsdCents);
+  const price = formatInr(product.priceInrPaise);
 
   return (
     <Link
       href={`/objects/${product.slug}`}
-      className="group block border border-obsidian/12 bg-kora shadow-sm transition-colors hover:border-brass/45"
+      className="group block border border-obsidian/10 bg-kora-dark shadow-sm transition-colors hover:border-brass/45"
     >
-      <div className="relative aspect-[4/5] overflow-hidden bg-kora-dark">
+      <div className="relative aspect-[4/5] overflow-hidden bg-kora-muted">
         {image ? (
           <Image
             src={image}

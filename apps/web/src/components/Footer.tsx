@@ -20,7 +20,7 @@ export function Footer({ variant = 'default', backgroundImage }: FooterProps) {
 
   const inner = (
     <>
-      <div className="mx-auto max-w-6xl px-6 py-16 grid gap-10 md:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-16 md:grid-cols-3">
         <div>
           <p className="font-display text-2xl text-brass tracking-[0.15em]">KARINAMA</p>
           <p className={`mt-2 text-sm ${muted}`}>कारी-नामा · Varanasi · Export studio</p>
@@ -54,6 +54,12 @@ export function Footer({ variant = 'default', backgroundImage }: FooterProps) {
           </FooterLink>
           <FooterLink href="/trade" linkClass={link}>
             Trade &amp; wholesale
+          </FooterLink>
+          <FooterLink href="/shipping" linkClass={link}>
+            Shipping
+          </FooterLink>
+          <FooterLink href="/returns" linkClass={link}>
+            Returns
           </FooterLink>
         </div>
         <div className="text-sm">

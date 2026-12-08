@@ -1,9 +1,9 @@
-export const dynamic = 'force-dynamic';
-
 import Link from 'next/link';
 import { DatabaseUnavailable } from '@/components/DatabaseUnavailable';
 import { isDatabaseUnavailable } from '@/lib/dbUnavailable';
 import { getCategories } from '@/lib/serverData';
+
+export const revalidate = 300;
 
 export const metadata = { title: 'Blogs' };
 
@@ -30,7 +30,7 @@ export default async function BlogsPage() {
           <li key={c.id} className="border-b border-obsidian/10">
             <Link
               href={`/${c.slug}`}
-              className="flex flex-col gap-2 py-10 sm:flex-row sm:items-center sm:justify-between hover:bg-kora-dark/30 px-2 -mx-2 transition-colors"
+              className="-mx-2 flex flex-col gap-2 px-2 py-10 transition-colors hover:bg-kora-dark sm:flex-row sm:items-center sm:justify-between"
             >
               <div>
                 <p className="text-[10px] uppercase tracking-[0.32em] text-brass-dark">{c.name}</p>

@@ -1,15 +1,26 @@
-export const dynamic = 'force-dynamic';
-
 import Link from 'next/link';
 import { InnerPageHero } from '@/components/InnerPageHero';
 import { ProductCard } from '@/components/ProductCard';
 import { PAGE_BACKGROUNDS } from '@/lib/pageBackgrounds';
+import { DatabaseUnavailable } from '@/components/DatabaseUnavailable';
+import { isDatabaseUnavailable } from '@/lib/dbUnavailable';
 import { getCategories, getProducts } from '@/lib/serverData';
+
+export const revalidate = 300;
 
 export const metadata = { title: 'Objects' };
 
 export default async function ObjectsPage() {
-  const [products, categories] = await Promise.all([getProducts(), getCategories()]);
+  let products;
+  let categories;
+  try {
+    [products, categories] = await Promise.all([getProducts(), getCategories()]);
+  } catch (err) {
+    if (isDatabaseUnavailable(err)) {
+      return <DatabaseUnavailable />;
+    }
+    throw err;
+  }
 
   return (
     <>
@@ -20,7 +31,7 @@ export default async function ObjectsPage() {
         description="Documented handicraft for kitchen, dining, and home — each object linked to an artisan profile."
       />
 
-      <section className="mx-auto max-w-6xl px-6 pb-8 pt-12">
+      <section className="mx-auto max-w-6xl bg-kora px-4 sm:px-6 pb-8 pt-12">
         <nav className="flex flex-wrap gap-6">
           {categories.map((c) => (
             <Link
@@ -33,7 +44,7 @@ export default async function ObjectsPage() {
           ))}
         </nav>
       </section>
-      <section className="mx-auto max-w-6xl px-6 pb-24">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 pb-24">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((p) => (
             <ProductCard key={p.id} product={p} />

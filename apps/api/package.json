@@ -8,7 +8,8 @@
     "./services/categoryService": "./src/services/categoryService.ts",
     "./services/artistService": "./src/services/artistService.ts",
     "./services/productService": "./src/services/productService.ts",
-    "./services/inquiryService": "./src/services/inquiryService.ts"
+    "./services/inquiryService": "./src/services/inquiryService.ts",
+    "./services/catalogService": "./src/services/catalogService.ts"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",

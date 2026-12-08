@@ -1,10 +1,22 @@
-export const dynamic = 'force-dynamic';
-
 import { notFound } from 'next/navigation';
 import { ProductDetailView } from '@/components/product/ProductDetailView';
-import { getProduct } from '@/lib/serverData';
+import { ProductJsonLd } from '@/components/product/ProductJsonLd';
+import { getCatalogSlugs, getProduct } from '@/lib/serverData';
+import { buildProductMetadata } from '@/lib/seo';
+import { isRazorpayConfigured } from '@/lib/razorpay';
 import { AppError } from '@karinama/api/errors/AppError';
 import { databaseUnavailableMessage, isDatabaseUnavailable } from '@/lib/dbUnavailable';
+
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  try {
+    const { products } = await getCatalogSlugs();
+    return products.map((p) => ({ slug: p.slug }));
+  } catch {
+    return [];
+  }
+}
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -12,7 +24,7 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   try {
     const p = await getProduct(slug);
-    return { title: p.name, description: p.storyExcerpt ?? p.description.slice(0, 160) };
+    return buildProductMetadata(p);
   } catch {
     return { title: 'Object' };
   }
@@ -22,7 +34,13 @@ export default async function ObjectDetailPage({ params }: Props) {
   const { slug } = await params;
   try {
     const product = await getProduct(slug);
-    return <ProductDetailView product={product} />;
+    const razorpayEnabled = isRazorpayConfigured();
+    return (
+      <>
+        <ProductJsonLd product={product} />
+        <ProductDetailView product={product} razorpayEnabled={razorpayEnabled} />
+      </>
+    );
   } catch (err) {
     if (err instanceof AppError && err.statusCode === 404) notFound();
     if (isDatabaseUnavailable(err)) {

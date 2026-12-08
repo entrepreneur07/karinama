@@ -24,9 +24,9 @@ export function CategoryShowcase({ category }: { category: Category }) {
         description={category.description}
       />
 
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <div className="flex items-end justify-between gap-4 mb-12">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-obsidian/65">
+      <section className="mx-auto max-w-6xl bg-kora px-4 py-14 sm:px-6 sm:py-20">
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-obsidian/65 sm:tracking-[0.35em]">
             {category.products?.length ?? 0} object
             {(category.products?.length ?? 0) === 1 ? '' : 's'}
           </p>

@@ -2,7 +2,15 @@
 
 import { useState } from 'react';
 
-export function TradeInquiryForm() {
+type TradeInquiryFormProps = {
+  defaultMessage?: string;
+  defaultType?: 'trade' | 'artisan' | 'general';
+};
+
+export function TradeInquiryForm({
+  defaultMessage = '',
+  defaultType = 'trade',
+}: TradeInquiryFormProps) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'ok' | 'error'>('idle');
   const [error, setError] = useState<string | null>(null);
 
@@ -38,10 +46,10 @@ export function TradeInquiryForm() {
 
   return (
     <form onSubmit={onSubmit} className="space-y-6 max-w-lg">
-      <Field label="Inquiry type" name="type" as="select">
+      <Field label="Inquiry type" name="type" as="select" defaultValue={defaultType}>
         <option value="trade">Wholesale / trade</option>
         <option value="artisan">Artisan partnership</option>
-        <option value="general">General</option>
+        <option value="general">Order / general</option>
       </Field>
       <Field label="Name" name="name" required />
       <Field label="Email" name="email" type="email" required />
@@ -53,6 +61,7 @@ export function TradeInquiryForm() {
         rows={6}
         minLength={10}
         placeholder="Markets, MOQ, timelines… (at least 10 characters)"
+        defaultValue={defaultMessage}
       />
 
       <button
@@ -93,6 +102,7 @@ function Field({
   minLength,
   placeholder,
   children,
+  defaultValue,
 }: {
   label: string;
   name: string;
@@ -102,10 +112,11 @@ function Field({
   rows?: number;
   minLength?: number;
   placeholder?: string;
+  defaultValue?: string;
   children?: React.ReactNode;
 }) {
   const className =
-    'mt-2 w-full border border-obsidian/20 bg-kora px-4 py-3 text-obsidian focus:border-brass focus:outline-none';
+    'mt-2 w-full border border-obsidian/15 bg-kora-dark px-4 py-3 text-obsidian focus:border-brass focus:outline-none';
 
   return (
     <label className="block text-xs uppercase tracking-widest text-obsidian/60">
@@ -117,14 +128,21 @@ function Field({
           rows={rows}
           minLength={minLength}
           placeholder={placeholder}
+          defaultValue={defaultValue}
           className={className}
         />
       ) : as === 'select' ? (
-        <select name={name} className={className}>
+        <select name={name} className={className} defaultValue={defaultValue}>
           {children}
         </select>
       ) : (
-        <input name={name} type={type ?? 'text'} required={required} className={className} />
+        <input
+          name={name}
+          type={type ?? 'text'}
+          required={required}
+          defaultValue={defaultValue}
+          className={className}
+        />
       )}
     </label>
   );

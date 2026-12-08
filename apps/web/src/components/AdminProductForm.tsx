@@ -2,7 +2,7 @@
 
 export function AdminProductForm() {
   return (
-    <div className="max-w-xl border border-obsidian/10 p-8 bg-kora-dark/30 text-sm text-obsidian/70 leading-relaxed">
+    <div className="max-w-xl border border-obsidian/10 bg-kora-dark p-8 text-sm leading-relaxed text-obsidian/70">
       <p className="text-xs uppercase tracking-widest text-brass-dark mb-4">Admin</p>
       <p>
         Sample catalog is loaded via <code className="text-obsidian">npm run db:seed</code>. Full

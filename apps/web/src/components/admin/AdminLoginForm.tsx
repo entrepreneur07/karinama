@@ -50,7 +50,7 @@ export function AdminLoginForm({ showGoogle, showDevLogin }: Props) {
       </div>
 
       {(error === 'AccessDenied' || formError) && (
-        <p className="text-sm text-red-800 text-center bg-red-50 border border-red-100 px-4 py-3">
+        <p className="border border-brass/30 bg-kora-dark px-4 py-3 text-center text-sm text-red-900">
           {formError ?? 'Access denied — your Google account is not on the admin allowlist.'}
         </p>
       )}
@@ -59,7 +59,7 @@ export function AdminLoginForm({ showGoogle, showDevLogin }: Props) {
         <button
           type="button"
           onClick={() => signIn('google', { callbackUrl })}
-          className="w-full border border-obsidian/15 bg-kora py-3.5 text-xs font-semibold uppercase tracking-[0.28em] text-obsidian hover:border-brass-dark transition-colors"
+          className="w-full border border-obsidian/15 bg-kora-dark py-3.5 text-xs font-semibold uppercase tracking-[0.28em] text-obsidian hover:border-brass-dark transition-colors"
         >
           Continue with Google
         </button>
@@ -81,7 +81,7 @@ export function AdminLoginForm({ showGoogle, showDevLogin }: Props) {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 autoComplete="username"
-                className="mt-2 w-full border border-obsidian/20 bg-kora px-4 py-3 text-obsidian text-sm normal-case tracking-normal focus:border-brass focus:outline-none"
+                className="mt-2 w-full border border-obsidian/20 bg-kora-dark px-4 py-3 text-obsidian text-sm normal-case tracking-normal focus:border-brass focus:outline-none"
               />
             </label>
             <label className="block text-xs uppercase tracking-widest text-obsidian/50">
@@ -92,7 +92,7 @@ export function AdminLoginForm({ showGoogle, showDevLogin }: Props) {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 autoComplete="current-password"
-                className="mt-2 w-full border border-obsidian/20 bg-kora px-4 py-3 text-obsidian text-sm normal-case tracking-normal focus:border-brass focus:outline-none"
+                className="mt-2 w-full border border-obsidian/20 bg-kora-dark px-4 py-3 text-obsidian text-sm normal-case tracking-normal focus:border-brass focus:outline-none"
               />
             </label>
             <button

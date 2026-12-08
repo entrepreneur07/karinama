@@ -1,0 +1,108 @@
+import Link from 'next/link';
+import type { Product } from '@/lib/api';
+import { BuyNowButton } from '@/components/product/BuyNowButton';
+import {
+  bulkOrderMailto,
+  supportEmail,
+  supportPhoneDisplay,
+  supportPhoneTel,
+  whatsAppBuyUrl,
+} from '@/lib/siteContact';
+import { formatInr, statusLabel } from '@/lib/format';
+
+type Props = {
+  product: Product;
+  razorpayEnabled: boolean;
+};
+
+export function ProductPurchasePanel({ product, razorpayEnabled }: Props) {
+  const inr = formatInr(product.priceInrPaise);
+  const whatsAppFallbackUrl = whatsAppBuyUrl({
+    name: product.name,
+    slug: product.slug,
+    priceInrPaise: product.priceInrPaise,
+  });
+  const phone = supportPhoneDisplay();
+  const tel = supportPhoneTel();
+
+  return (
+    <div className="mt-10 space-y-8">
+      <section className="rounded-sm border border-obsidian/12 bg-kora-dark p-4 sm:p-6 md:p-8">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.38em] text-brass-dark">
+          Buy in India
+        </p>
+        {inr && (
+          <p className="mt-4 font-display text-3xl font-medium text-obsidian">
+            {inr}
+            <span className="ml-2 text-sm font-sans font-medium text-obsidian/55">MRP (incl. GST)</span>
+          </p>
+        )}
+        <p className="mt-2 text-sm font-medium text-obsidian/70">
+          {statusLabel(product.status)}
+          {product.leadTimeNote ? ` · ${product.leadTimeNote}` : null}
+        </p>
+
+        <div className="mt-8">
+          <BuyNowButton
+            product={product}
+            razorpayEnabled={razorpayEnabled}
+            whatsAppFallbackUrl={whatsAppFallbackUrl}
+          />
+        </div>
+
+        <p className="mt-6 text-xs leading-relaxed text-obsidian/60">
+          {razorpayEnabled
+            ? 'Secure checkout powered by Razorpay (UPI, cards, netbanking). Pan-India insured courier.'
+            : 'Pan-India delivery — pay via the link we share after you confirm your order.'}{' '}
+          See{' '}
+          <Link href="/shipping" className="text-brass-dark underline-offset-2 hover:underline">
+            Shipping
+          </Link>{' '}
+          and{' '}
+          <Link href="/returns" className="text-brass-dark underline-offset-2 hover:underline">
+            Returns
+          </Link>
+          .
+        </p>
+      </section>
+
+      <section className="rounded-sm border border-brass/25 bg-kora p-4 sm:p-6 md:p-8">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.38em] text-brass-dark">
+          Bulk &amp; wholesale
+        </p>
+        <p className="mt-4 text-sm font-medium leading-relaxed text-obsidian/80">
+          Boutiques, hotels, corporate gifting, and export programs — share MOQ, timeline, and delivery
+          city. We respond with line sheets and artisan documentation.
+        </p>
+        <ul className="mt-6 space-y-3 text-sm font-medium text-obsidian/85">
+          <li>
+            <a href={`mailto:${supportEmail()}`} className="text-brass-dark underline-offset-4 hover:underline">
+              {supportEmail()}
+            </a>
+          </li>
+          {phone && tel ? (
+            <li>
+              <a href={`tel:+${tel}`} className="text-brass-dark underline-offset-4 hover:underline">
+                {phone}
+              </a>
+            </li>
+          ) : null}
+        </ul>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a
+            href={bulkOrderMailto({ name: product.name, slug: product.slug })}
+            className="inline-flex w-full items-center justify-center border border-brass/50 px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-[0.22em] text-brass-dark transition-colors hover:border-brass hover:bg-brass/10 sm:w-auto sm:px-6 sm:tracking-[0.3em]"
+          >
+            Email bulk enquiry
+          </a>
+          <Link
+            href={`/trade?object=${product.slug}`}
+            className="inline-flex w-full items-center justify-center border border-obsidian/15 px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-[0.22em] text-obsidian/75 transition-colors hover:border-obsidian/30 sm:w-auto sm:px-6 sm:tracking-[0.3em]"
+          >
+            Trade &amp; wholesale page →
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+}

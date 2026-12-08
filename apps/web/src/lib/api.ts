@@ -19,7 +19,7 @@ export type Category = {
   heroImageUrl: string | null;
   sortOrder: number;
   _count?: { products: number };
-  products?: Product[];
+  products?: ProductSummary[];
 };
 
 export type Artist = {
@@ -34,15 +34,28 @@ export type Artist = {
   craftLine: string;
   yearsActive: string | null;
   sortOrder: number;
-  products?: Product[];
+  products?: ProductSummary[];
 };
 
-export type Product = {
+/** Grid/card rows — subset of Product fields from list queries. */
+export type ProductSummary = {
   id: string;
   slug: string;
   name: string;
+  categoryId?: string;
+  artistId?: string;
+  status: ProductStatus;
+  priceInrPaise: number | null;
+  images: string[];
+  sortOrder?: number;
+  category?: Pick<Category, 'slug' | 'name'>;
+  artist?: Pick<Artist, 'slug' | 'name' | 'portraitUrl'>;
+};
+
+export type Product = ProductSummary & {
   categoryId: string;
   artistId: string;
+  sortOrder: number;
   description: string;
   storyExcerpt: string | null;
   materials: string;
@@ -57,12 +70,12 @@ export type Product = {
   weightGrams: number | null;
   clusterLocation: string | null;
   priceUsdCents: number | null;
+  priceInrPaise: number | null;
   status: ProductStatus;
   leadTimeDays: number | null;
   leadTimeNote: string | null;
   specifications: Record<string, string>;
   images: string[];
-  sortOrder: number;
   category?: Pick<Category, 'slug' | 'name'> | Category;
   artist?: (Pick<Artist, 'slug' | 'name'> & Partial<Pick<Artist, 'portraitUrl' | 'craftLine' | 'bio'>>) | Artist;
 };
