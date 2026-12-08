@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { BrandEmblem } from '@/components/BrandEmblem';
 import { Footer } from '@/components/Footer';
 import { ShopCategorySection } from '@/components/ShopCategorySection';
-import { TrustStrip } from '@/components/TrustStrip';
+import { SiteHeaderNav } from '@/components/SiteHeaderNav';
 import { useEffect, useState } from 'react';
 
 const HERO_IMAGES = [
@@ -13,15 +13,6 @@ const HERO_IMAGES = [
   '/hero/hero-02.jpg',
   '/hero/hero-03.jpg',
   '/hero/hero-04.jpg',
-] as const;
-
-const NAV_LINKS = [
-  { href: '/kitchen', label: 'Kitchen' },
-  { href: '/dining', label: 'Dining' },
-  { href: '/home-decors', label: 'Decor' },
-  { href: '/objects', label: 'Objects' },
-  { href: '/artists', label: 'Artists' },
-  { href: '/connect', label: 'Connect' },
 ] as const;
 
 const ROTATE_MS = 7000;
@@ -69,49 +60,16 @@ export function LandingHero() {
 
         <div className="relative z-10 flex min-h-[100svh] flex-col pt-[max(0.5rem,env(safe-area-inset-top))]">
           <header className="px-4 py-4 md:px-10 md:py-7">
-            <div className="flex items-center justify-between gap-3">
-              <Link
-                href="/"
-                className="shrink-0 transition-opacity hover:opacity-90"
-                aria-label="Karinama home"
-              >
-                <BrandEmblem size="xs" priority />
-              </Link>
-              <Link
-                href="/trade"
-                className="shrink-0 border border-brass-light/55 px-3 py-2 text-[10px] font-medium uppercase tracking-widest text-brass-light"
-              >
-                Inquire
-              </Link>
+            <Link
+              href="/"
+              className="inline-flex shrink-0 transition-opacity hover:opacity-90"
+              aria-label="Karinama home"
+            >
+              <BrandEmblem size="xs" priority />
+            </Link>
+            <div className="mt-3 border-t border-white/10 pt-3 lg:mt-4 lg:border-0 lg:pt-0">
+              <SiteHeaderNav tone="light" />
             </div>
-            <nav
-              className="mt-3 flex gap-4 overflow-x-auto whitespace-nowrap border-t border-white/10 pt-3 [-ms-overflow-style:none] [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden"
-              aria-label="Main mobile"
-            >
-              {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="shrink-0 text-[10px] font-medium uppercase tracking-[0.18em] text-brass-light/85"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
-            <nav
-              className="mt-4 hidden items-center justify-center gap-x-6 lg:flex lg:gap-x-8"
-              aria-label="Main"
-            >
-              {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="text-xs font-medium uppercase tracking-[0.28em] text-brass-light/85 transition-colors hover:text-brass-light"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
           </header>
 
           <div className="flex flex-1 flex-col items-center justify-center px-4 pb-32 pt-6 text-center sm:px-6 md:pb-24">
@@ -135,7 +93,6 @@ export function LandingHero() {
       </section>
 
       <ShopCategorySection />
-      <TrustStrip tone="dark" />
       <Footer variant="immersive" backgroundImage="/brand/footer-home-bazaar.jpg" />
     </div>
   );

@@ -1,14 +1,6 @@
 import Link from 'next/link';
-
-const LINKS = [
-  { href: '/kitchen', label: 'Kitchen' },
-  { href: '/dining', label: 'Dining' },
-  { href: '/home-decors', label: 'Decor' },
-  { href: '/artists', label: 'Artists' },
-  { href: '/objects', label: 'Objects' },
-  { href: '/blogs', label: 'Blogs' },
-  { href: '/connect', label: 'Connect' },
-] as const;
+import { AboutNavDropdown, AboutNavMobileLinks } from '@/components/AboutNavDropdown';
+import { PRIMARY_NAV_LINKS } from '@/lib/aboutNav';
 
 type NavTone = 'light' | 'dark' | 'cream';
 
@@ -33,17 +25,18 @@ export function SiteHeaderNav({
         className={`hidden items-center justify-center gap-4 text-[11px] font-medium uppercase tracking-[0.2em] lg:flex lg:gap-8 lg:text-xs lg:tracking-widest ${className}`}
         aria-label="Main"
       >
-        {LINKS.map((l) => (
+        {PRIMARY_NAV_LINKS.map((l) => (
           <Link key={l.href} href={l.href} className={`shrink-0 transition-colors ${link}`}>
             {l.label}
           </Link>
         ))}
+        <AboutNavDropdown tone={tone} />
       </nav>
       <nav
         className={`flex w-full max-w-full gap-4 overflow-x-auto whitespace-nowrap pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden ${className}`}
         aria-label="Main mobile"
       >
-        {LINKS.map((l) => (
+        {PRIMARY_NAV_LINKS.map((l) => (
           <Link
             key={l.href}
             href={l.href}
@@ -52,6 +45,7 @@ export function SiteHeaderNav({
             {l.label}
           </Link>
         ))}
+        <AboutNavMobileLinks tone={tone} />
       </nav>
     </>
   );

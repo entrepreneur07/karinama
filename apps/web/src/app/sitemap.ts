@@ -15,6 +15,8 @@ const STATIC = [
   '/connect',
   '/trade',
   '/craft-process',
+  '/about/what-we-are',
+  '/about/customers-love',
   '/shipping',
   '/returns',
 ] as const;
