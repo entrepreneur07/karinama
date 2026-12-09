@@ -6,7 +6,8 @@ import { buildProductMetadata } from '@/lib/seo';
 import { isRazorpayConfigured } from '@/lib/razorpay';
 import { getDeliveryPrefillForSession } from '@/lib/deliveryPrefill';
 import { AppError } from '@karinama/api/errors/AppError';
-import { databaseUnavailableMessage, isDatabaseUnavailable } from '@/lib/dbUnavailable';
+import { DatabaseUnavailable } from '@/components/DatabaseUnavailable';
+import { isDatabaseUnavailable } from '@/lib/dbUnavailable';
 
 export const revalidate = 300;
 
@@ -50,7 +51,7 @@ export default async function ObjectDetailPage({ params }: Props) {
   } catch (err) {
     if (err instanceof AppError && err.statusCode === 404) notFound();
     if (isDatabaseUnavailable(err)) {
-      throw new Error(databaseUnavailableMessage());
+      return <DatabaseUnavailable />;
     }
     throw err;
   }

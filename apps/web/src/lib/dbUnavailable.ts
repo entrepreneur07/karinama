@@ -29,5 +29,8 @@ export function isDatabaseUnavailable(err: unknown): boolean {
 }
 
 export function databaseUnavailableMessage() {
+  if (process.env.VERCEL) {
+    return 'Our catalog is temporarily unavailable. Please refresh in a moment.';
+  }
   return 'We could not reach the database. Wait a few seconds and refresh, or restart npm run dev.';
 }

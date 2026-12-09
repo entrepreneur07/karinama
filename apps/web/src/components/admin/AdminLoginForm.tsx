@@ -49,7 +49,13 @@ export function AdminLoginForm({ showGoogle, showDevLogin }: Props) {
         </p>
       </div>
 
-      {(error === 'AccessDenied' || formError) && (
+      {error === 'Configuration' && (
+        <p className="border border-brass/30 bg-kora-dark px-4 py-3 text-center text-sm text-red-900">
+          Set <code className="text-obsidian">AUTH_SECRET</code> on Vercel (Production + Preview).
+        </p>
+      )}
+
+      {(error === 'AccessDenied' || formError) && error !== 'Configuration' && (
         <p className="border border-brass/30 bg-kora-dark px-4 py-3 text-center text-sm text-red-900">
           {formError ?? 'Access denied — your Google account is not on the admin allowlist.'}
         </p>

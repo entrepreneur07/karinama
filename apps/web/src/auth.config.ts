@@ -1,4 +1,5 @@
 import type { NextAuthConfig } from 'next-auth';
+import { resolveAuthSecret } from '@/lib/authSecret';
 
 /**
  * Edge-safe Auth.js config (no Prisma / DB). Used by middleware only.
@@ -6,7 +7,7 @@ import type { NextAuthConfig } from 'next-auth';
  */
 export const authConfig = {
   trustHost: true,
-  secret: process.env.AUTH_SECRET,
+  secret: resolveAuthSecret(),
   session: { strategy: 'jwt' },
   pages: {
     signIn: '/login',

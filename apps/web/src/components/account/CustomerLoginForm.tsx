@@ -36,7 +36,11 @@ export function CustomerLoginForm({ showGoogle }: Props) {
 
       {error && error !== 'admin_only' && (
         <p className="border border-brass/30 bg-kora-dark px-4 py-3 text-center text-sm text-red-900">
-          Sign in failed. Please try again.
+          {error === 'Configuration'
+            ? 'Sign-in is misconfigured on the server (check AUTH_SECRET on Vercel).'
+            : error === 'AccessDenied'
+              ? 'This Google account is not allowed to sign in yet. Add it as a test user in Google Cloud if the app is in Testing mode.'
+              : 'Sign in failed. Please try again.'}
         </p>
       )}
 

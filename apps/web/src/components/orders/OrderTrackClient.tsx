@@ -15,6 +15,10 @@ export function OrderTrackClient({
   const [order, setOrder] = useState<TrackedOrder | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  /** When a magic link fails, let the customer retry with mobile instead. */
+  const [useTrackingToken, setUseTrackingToken] = useState(
+    Boolean(initialOrderId && initialToken),
+  );
 
   const runLookup = useCallback(
     async (payload: { orderId: string; phone?: string; trackingToken?: string }) => {
@@ -31,7 +35,11 @@ export function OrderTrackClient({
         if (!res.ok) throw new Error(json?.error?.message ?? 'Could not find order');
         setOrder(json.data as TrackedOrder);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Lookup failed');
+        const message = err instanceof Error ? err.message : 'Lookup failed';
+        setError(message);
+        if (payload.trackingToken) {
+          setUseTrackingToken(false);
+        }
       } finally {
         setLoading(false);
       }
@@ -40,17 +48,19 @@ export function OrderTrackClient({
   );
 
   useEffect(() => {
-    if (initialOrderId && initialToken) {
+    if (initialOrderId && initialToken && useTrackingToken) {
       void runLookup({ orderId: initialOrderId, trackingToken: initialToken });
     }
-  }, [initialOrderId, initialToken, runLookup]);
+  }, [initialOrderId, initialToken, useTrackingToken, runLookup]);
+
+  const showPhoneFields = !useTrackingToken;
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     await runLookup({
       orderId: orderId.trim(),
-      phone: initialToken ? undefined : phone.trim(),
-      trackingToken: initialToken || undefined,
+      phone: showPhoneFields ? phone.trim() : undefined,
+      trackingToken: useTrackingToken && initialToken ? initialToken : undefined,
     });
   }
 
@@ -64,13 +74,13 @@ export function OrderTrackClient({
               value={orderId}
               onChange={(e) => setOrderId(e.target.value)}
               required
-              readOnly={!!initialToken}
+              readOnly={useTrackingToken && Boolean(initialToken)}
               className="mt-1 w-full border border-obsidian/15 bg-kora px-3 py-2 text-sm"
               placeholder="From confirmation page or email"
             />
           </label>
         </div>
-        {!initialToken ? (
+        {showPhoneFields ? (
           <div>
             <label className="block text-xs font-medium text-obsidian/75">
               Mobile number
@@ -84,11 +94,12 @@ export function OrderTrackClient({
               />
             </label>
             <p className="mt-2 text-xs text-obsidian/50">
-              Prepaid without a saved phone? Use the tracking link from your confirmation page.
+              Use the mobile you gave at checkout. If you only have an email link, open the full
+              tracking URL from your confirmation page.
             </p>
           </div>
         ) : null}
-        {!initialToken ? (
+        {showPhoneFields ? (
           <button
             type="submit"
             disabled={loading}
@@ -101,7 +112,24 @@ export function OrderTrackClient({
         ) : null}
       </form>
 
-      {error ? <p className="mx-auto mt-8 max-w-md text-sm text-red-900">{error}</p> : null}
+      {error ? (
+        <div className="mx-auto mt-8 max-w-md space-y-3 text-center">
+          <p className="text-sm text-red-900">{error}</p>
+          {!showPhoneFields ? null : initialToken ? (
+            <button
+              type="button"
+              className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brass-dark hover:underline"
+              onClick={() => {
+                setUseTrackingToken(true);
+                setError(null);
+                void runLookup({ orderId: orderId.trim(), trackingToken: initialToken });
+              }}
+            >
+              Retry tracking link
+            </button>
+          ) : null}
+        </div>
+      ) : null}
       {order ? (
         <div className="mx-auto mt-12 max-w-lg border-t border-obsidian/10 pt-12">
           <OrderStatusTimeline order={order} />

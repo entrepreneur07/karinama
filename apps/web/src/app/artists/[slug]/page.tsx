@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ProductCard } from '@/components/ProductCard';
 import { AppError } from '@karinama/api/errors/AppError';
-import { databaseUnavailableMessage, isDatabaseUnavailable } from '@/lib/dbUnavailable';
+import { DatabaseUnavailable } from '@/components/DatabaseUnavailable';
+import { isDatabaseUnavailable } from '@/lib/dbUnavailable';
 import { getArtist, getCatalogSlugs } from '@/lib/serverData';
 
 export const revalidate = 300;
@@ -37,7 +38,7 @@ export default async function ArtistPage({ params }: Props) {
   } catch (err) {
     if (err instanceof AppError && err.statusCode === 404) notFound();
     if (isDatabaseUnavailable(err)) {
-      throw new Error(databaseUnavailableMessage());
+      return <DatabaseUnavailable />;
     }
     throw err;
   }

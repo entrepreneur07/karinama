@@ -15,7 +15,7 @@ const STATIC = [
   '/connect',
   '/trade',
   '/craft-process',
-  '/about/what-we-are',
+  '/about/our-story',
   '/about/customers-love',
   '/shipping',
   '/returns',

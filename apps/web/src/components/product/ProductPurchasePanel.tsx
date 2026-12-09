@@ -28,6 +28,7 @@ const razorpayTestMode =
   process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID.startsWith('rzp_test_');
 
 export function ProductPurchasePanel({ product, razorpayEnabled, deliveryPrefill }: Props) {
+  const canBuy = product.status === 'AVAILABLE';
   const inr = formatInr(product.priceInrPaise);
   const whatsAppFallbackUrl = whatsAppBuyUrl({
     name: product.name,
@@ -89,8 +90,10 @@ export function ProductPurchasePanel({ product, razorpayEnabled, deliveryPrefill
         <ul className={`mt-6 space-y-1.5 ${typeBodySm}`}>
           <li>Pan-India insured courier · artisan packing</li>
           <li>Maker and cluster details on every chronicle pack</li>
-          {razorpayEnabled ? <li>Checkout via Razorpay — UPI, cards, netbanking</li> : null}
-          <li>Cash on delivery (COD) — pan-India</li>
+          {canBuy && razorpayEnabled ? (
+            <li>Checkout via Razorpay — UPI, cards, netbanking</li>
+          ) : null}
+          {canBuy ? <li>Cash on delivery (COD) — pan-India</li> : null}
         </ul>
         <p className="mt-4 text-xs leading-relaxed text-obsidian/60">
           {!razorpayEnabled

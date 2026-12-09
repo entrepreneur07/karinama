@@ -1,8 +1,8 @@
 export const ABOUT_NAV_ITEMS = [
   {
-    href: '/about/what-we-are',
-    label: 'What are we?',
-    description: 'Our promise to modern Indian homes',
+    href: '/about/our-story',
+    label: 'Our story',
+    description: 'Why Karinama exists — chronicles of the hand',
   },
   {
     href: '/about/customers-love',
