@@ -1,6 +1,12 @@
 import { TradeInquiryForm } from '@/components/TradeInquiryForm';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata = { title: 'Trade' };
+export const metadata = buildPageMetadata({
+  title: 'Trade',
+  description:
+    'Wholesale and export for boutiques, hotels, and distributors — documented Indian handicraft, MOQs, FOB/CIF terms, line sheets, and Karinama artisan chronicles.',
+  path: '/trade',
+});
 
 export default function TradePage() {
   return (

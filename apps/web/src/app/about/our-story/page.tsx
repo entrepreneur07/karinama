@@ -1,15 +1,16 @@
-import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { InnerPageHero } from '@/components/InnerPageHero';
 import { PAGE_BACKGROUNDS } from '@/lib/pageBackgrounds';
+import { buildPageMetadata } from '@/lib/seo';
 import { typeBody, typeBodySm, typeDisplayTitle, typeLabel } from '@/lib/typography';
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: 'Our story',
   description:
-    'Karinama — Chronicles of the Hand. A Varanasi-rooted atelier documenting Indian artisan clusters and bringing provenance-rich craft into modern Indian homes.',
-};
+    'Why Karinama exists — a Varanasi atelier documenting Indian artisan clusters, fair trade partnerships, and provenance-rich craft for modern Indian homes.',
+  path: '/about/our-story',
+});
 
 const pillars = [
   {

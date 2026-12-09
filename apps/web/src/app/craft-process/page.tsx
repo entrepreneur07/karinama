@@ -1,4 +1,11 @@
-export const metadata = { title: 'Craft process' };
+import { buildPageMetadata } from '@/lib/seo';
+
+export const metadata = buildPageMetadata({
+  title: 'Craft process',
+  description:
+    'How Karinama chronicles craft — cluster mapping, material verification, co-creation with artisans, and insured delivery from workshop to your doorstep across India.',
+  path: '/craft-process',
+});
 
 const steps = [
   {

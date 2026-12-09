@@ -3,6 +3,50 @@ import type { Product } from '@/lib/api';
 import { getSiteUrl } from '@/lib/siteUrl';
 
 const DEFAULT_OG = '/brand/karinama-logo.jpg';
+const META_DESC_MAX = 160;
+
+export function truncateMetaDescription(text: string, max = META_DESC_MAX): string {
+  const normalized = text.replace(/\s+/g, ' ').trim();
+  if (normalized.length <= max) return normalized;
+  const cut = normalized.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  const trimmed = lastSpace > 72 ? cut.slice(0, lastSpace) : cut;
+  return `${trimmed.trimEnd()}…`;
+}
+
+type PageMetadataInput = {
+  title: string | { absolute: string };
+  description: string;
+  path: string;
+};
+
+/** Static routes — unique meta descriptions (avoid inheriting root layout default). */
+export function buildPageMetadata({ title, description, path }: PageMetadataInput): Metadata {
+  const desc = truncateMetaDescription(description);
+  const url = absoluteUrl(path);
+  const ogImage = absoluteUrl(DEFAULT_OG);
+  const displayTitle = typeof title === 'string' ? title : title.absolute;
+
+  return {
+    title,
+    description: desc,
+    alternates: { canonical: url },
+    openGraph: {
+      title: displayTitle,
+      description: desc,
+      url,
+      siteName: 'Karinama',
+      type: 'website',
+      images: [{ url: ogImage, width: 1200, height: 630, alt: 'Karinama' }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: displayTitle,
+      description: desc,
+      images: [ogImage],
+    },
+  };
+}
 
 export function absoluteUrl(path: string) {
   const base = getSiteUrl();

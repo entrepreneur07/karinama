@@ -1,11 +1,13 @@
 import Link from 'next/link';
-import type { Metadata } from 'next';
 import { SAMPLE_REVIEWS } from '@/lib/sampleReviews';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: 'Customers Love',
-  description: 'Reviews from Karinama customers — authentic handicraft for modern Indian homes.',
-};
+  description:
+    'What Karinama buyers say — verified-style reviews on kitchen, dining, and decor objects, craftsmanship, packaging, and pan-India delivery experience.',
+  path: '/about/customers-love',
+});
 
 function Stars({ count }: { count: number }) {
   return (

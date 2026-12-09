@@ -8,10 +8,14 @@ import {
   whatsAppBuyUrl,
 } from '@/lib/siteContact';
 
-export const metadata = {
+import { buildPageMetadata } from '@/lib/seo';
+
+export const metadata = buildPageMetadata({
   title: 'Connect',
-  description: 'Order handcrafted Karinama objects across India or enquire about bulk and wholesale programs.',
-};
+  description:
+    'Contact Karinama — WhatsApp, phone, and email for orders across India, custom enquiries, bulk buying, and hospitality or boutique trade programs.',
+  path: '/connect',
+});
 
 export default function ConnectPage() {
   const phone = supportPhoneDisplay();

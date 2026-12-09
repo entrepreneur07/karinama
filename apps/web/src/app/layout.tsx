@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: '%s · Karinama',
   },
   description:
-    'Handcrafted kitchen, dining, and home objects from Indian artisans — delivered across India, with wholesale and export programs for trade partners.',
+    'Karinama — Indian handcrafted kitchen, dining, and home objects with documented artisan provenance.',
   metadataBase: new URL('https://www.karinama.com'),
   icons: {
     icon: [{ url: '/icon.png', type: 'image/png', sizes: '32x32' }],

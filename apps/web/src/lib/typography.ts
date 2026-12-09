@@ -24,13 +24,13 @@ export const typeDisplayPriceLg =
 
 /** Story lead / excerpt on product pages */
 export const typeLead =
-  'font-display text-xl font-normal leading-snug text-obsidian/90';
+  'font-display text-xl font-medium leading-snug text-obsidian';
 
 export const typeBody =
-  'font-sans text-base font-normal leading-[1.7] text-obsidian/88';
+  'font-sans text-base font-normal leading-[1.7] text-obsidian';
 
 export const typeBodySm =
-  'font-sans text-sm font-normal leading-relaxed text-obsidian/78';
+  'font-sans text-sm font-normal leading-relaxed text-obsidian/92';
 
 export const typeUiButton =
   'font-sans text-[11px] font-semibold uppercase tracking-[0.24em]';

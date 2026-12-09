@@ -8,14 +8,36 @@ import { ShopCategorySection } from '@/components/ShopCategorySection';
 import { SiteHeaderNav } from '@/components/SiteHeaderNav';
 import { useEffect, useState } from 'react';
 
-const HERO_IMAGES = [
-  '/hero/hero-01.jpg',
-  '/hero/hero-02.jpg',
-  '/hero/hero-03.jpg',
-  '/hero/hero-04.jpg',
+const HERO_SLIDES = [
+  {
+    image: '/hero/hero-01.jpg',
+    title: 'KARINAMA',
+    tagline: 'Chronicles of the Hand',
+    titleClass:
+      'hero-slide-text max-w-full font-display text-[clamp(1.65rem,7.5vw,6rem)] font-medium leading-tight tracking-[0.1em] text-brass-light sm:tracking-[0.18em] md:tracking-[0.28em]',
+  },
+  {
+    image: '/hero/hero-02.jpg',
+    title: 'Curating 100% Authentic, Traditional Indian Handicrafts for Modern Homes',
+    titleClass:
+      'hero-slide-text mx-auto max-w-4xl font-display text-[clamp(1.05rem,3.2vw,2.15rem)] font-medium leading-snug tracking-[0.06em] text-brass-light sm:tracking-[0.1em] md:leading-tight',
+  },
+  {
+    image: '/hero/hero-03.jpg',
+    title: 'Rooted in a Tradition Thousands of Years Old',
+    titleClass:
+      'hero-slide-text mx-auto max-w-3xl font-display text-[clamp(1.15rem,3.8vw,2.35rem)] font-medium leading-snug tracking-[0.08em] text-brass-light sm:tracking-[0.12em]',
+  },
+  {
+    image: '/hero/hero-04.jpg',
+    title: 'Every Piece Carries the Hand That Made It',
+    titleClass:
+      'hero-slide-text mx-auto max-w-3xl font-display text-[clamp(1.15rem,3.8vw,2.35rem)] font-medium leading-snug tracking-[0.08em] text-brass-light sm:tracking-[0.12em]',
+  },
 ] as const;
 
-const ROTATE_MS = 7000;
+/** Time each slide stays visible before crossfade. */
+const ROTATE_MS = 5000;
 const FADE_MS = 1400;
 
 function scrollToShop() {
@@ -27,9 +49,9 @@ export function LandingHero() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    HERO_IMAGES.forEach((src) => {
+    HERO_SLIDES.forEach(({ image }) => {
       const img = new window.Image();
-      img.src = src;
+      img.src = image;
     });
   }, []);
 
@@ -37,7 +59,7 @@ export function LandingHero() {
     const interval = window.setInterval(() => {
       setVisible(false);
       window.setTimeout(() => {
-        setIndex((i) => (i + 1) % HERO_IMAGES.length);
+        setIndex((i) => (i + 1) % HERO_SLIDES.length);
         setVisible(true);
       }, FADE_MS);
     }, ROTATE_MS);
@@ -52,7 +74,7 @@ export function LandingHero() {
   return (
     <div className="bg-obsidian">
       <section className="relative min-h-[100svh] w-full overflow-x-clip text-kora">
-        <HeroMotionLayer src={HERO_IMAGES[index]} visible={visible} />
+        <HeroMotionLayer src={HERO_SLIDES[index].image} visible={visible} />
         <div
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black/45"
           aria-hidden
@@ -73,12 +95,7 @@ export function LandingHero() {
           </header>
 
           <div className="flex flex-1 flex-col items-center justify-center px-4 pb-32 pt-6 text-center sm:px-6 md:pb-24">
-            <h1 className="max-w-full font-display text-[clamp(1.65rem,7.5vw,6rem)] font-medium leading-tight tracking-[0.1em] text-brass-light drop-shadow-[0_4px_24px_rgba(0,0,0,0.4)] sm:tracking-[0.18em] md:tracking-[0.28em]">
-              KARINAMA
-            </h1>
-            <p className="mt-3 max-w-[18rem] text-[9px] uppercase tracking-[0.22em] text-brass-light/75 sm:mt-4 sm:max-w-none sm:text-[10px] sm:tracking-[0.38em]">
-              Chronicles of the Hand
-            </p>
+            <HeroSlideCopy slide={HERO_SLIDES[index]} visible={visible} />
             <button
               type="button"
               onClick={scrollToShop}
@@ -102,9 +119,9 @@ function HeroIndicators({ bottom }: { bottom: number }) {
   return (
     <div className="absolute bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 flex -translate-x-1/2 flex-col items-center gap-4 sm:bottom-8 sm:gap-6">
       <div className="flex gap-2">
-        {HERO_IMAGES.map((_, i) => (
+        {HERO_SLIDES.map((slide, i) => (
           <span
-            key={HERO_IMAGES[i]}
+            key={slide.image}
             className={`h-[2px] transition-all duration-500 ${
               i === bottom ? 'w-8 bg-brass-light/90' : 'w-3 bg-brass-light/35'
             }`}
@@ -120,6 +137,30 @@ function HeroIndicators({ bottom }: { bottom: number }) {
       >
         Scroll ↓
       </button>
+    </div>
+  );
+}
+
+function HeroSlideCopy({
+  slide,
+  visible,
+}: {
+  slide: (typeof HERO_SLIDES)[number];
+  visible: boolean;
+}) {
+  return (
+    <div
+      className={`text-brass-light drop-shadow-[0_4px_24px_rgba(0,0,0,0.4)] transition-opacity ease-in-out ${
+        visible ? 'opacity-100' : 'opacity-0'
+      }`}
+      style={{ transitionDuration: `${FADE_MS}ms` }}
+    >
+      <h1 className={slide.titleClass}>{slide.title}</h1>
+      {'tagline' in slide && slide.tagline ? (
+        <p className="mt-3 max-w-[18rem] text-[9px] uppercase tracking-[0.22em] text-brass-light/75 sm:mt-4 sm:max-w-none sm:text-[10px] sm:tracking-[0.38em]">
+          {slide.tagline}
+        </p>
+      ) : null}
     </div>
   );
 }

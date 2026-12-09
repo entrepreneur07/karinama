@@ -6,10 +6,16 @@ import { typeLabel } from '@/lib/typography';
 import { DatabaseUnavailable } from '@/components/DatabaseUnavailable';
 import { isDatabaseUnavailable } from '@/lib/dbUnavailable';
 import { getCategories, getProducts } from '@/lib/serverData';
+import { buildPageMetadata } from '@/lib/seo';
 
 export const revalidate = 300;
 
-export const metadata = { title: 'Objects' };
+export const metadata = buildPageMetadata({
+  title: 'Objects',
+  description:
+    'Browse the full Karinama catalog — handcrafted kitchen, dining, and decor objects, each with artisan profile, materials, specifications, and pan-India shipping.',
+  path: '/objects',
+});
 
 export default async function ObjectsPage() {
   let products;

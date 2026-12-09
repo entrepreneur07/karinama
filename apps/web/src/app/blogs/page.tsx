@@ -2,10 +2,16 @@ import Link from 'next/link';
 import { DatabaseUnavailable } from '@/components/DatabaseUnavailable';
 import { isDatabaseUnavailable } from '@/lib/dbUnavailable';
 import { getCategories } from '@/lib/serverData';
+import { buildPageMetadata } from '@/lib/seo';
 
 export const revalidate = 300;
 
-export const metadata = { title: 'Blogs' };
+export const metadata = buildPageMetadata({
+  title: 'Blogs',
+  description:
+    'Karinama field notes — cluster visits, craft documentation, and stories behind traditional Indian kitchen, dining, and home collections.',
+  path: '/blogs',
+});
 
 export default async function BlogsPage() {
   let categories;

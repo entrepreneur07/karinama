@@ -19,7 +19,7 @@
   h1,
   h2,
   h3 {
-    @apply font-display font-semibold tracking-[0.01em] text-obsidian;
+    @apply font-display font-semibold tracking-[0.01em] text-[#0a0a0a];
     text-wrap: balance;
   }
 
@@ -36,6 +36,18 @@
   ::selection {
     @apply bg-brass/30 text-obsidian;
   }
+}
+
+.hero-slide-text {
+  text-shadow:
+    0 2px 24px rgba(0, 0, 0, 0.75),
+    0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+/** Slides 2–4: fine sans, wide tracking — lighter shadow than display title */
+.hero-slide-text-mission {
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.65);
+  font-feature-settings: 'kern' 1, 'liga' 1;
 }
 
 @keyframes heroKenBurns {

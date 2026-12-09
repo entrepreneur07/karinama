@@ -5,9 +5,15 @@ import { PAGE_BACKGROUNDS } from '@/lib/pageBackgrounds';
 import { DatabaseUnavailable } from '@/components/DatabaseUnavailable';
 import { isDatabaseUnavailable } from '@/lib/dbUnavailable';
 import { getArtists } from '@/lib/serverData';
+import { buildPageMetadata } from '@/lib/seo';
 
 export const revalidate = 300;
-export const metadata = { title: 'Artists' };
+export const metadata = buildPageMetadata({
+  title: 'Artists',
+  description:
+    'Meet the master artisans behind Karinama — brass Thathera, Bhadoi weave, Varanasi lacquer, and partner clusters with photographed profiles and documented provenance.',
+  path: '/artists',
+});
 
 function objectsLink(artist: Awaited<ReturnType<typeof getArtists>>[number]) {
   const count = artist._count.products;

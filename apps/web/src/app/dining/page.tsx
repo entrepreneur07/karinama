@@ -1,10 +1,13 @@
 import { CategoryShowcase } from '@/components/CategoryShowcase';
+import { buildCategoryPageMetadata } from '@/lib/categoryPageSeo';
 import { getCategory } from '@/lib/serverData';
-
-export const revalidate = 300;
 import { notFound } from 'next/navigation';
 
-export const metadata = { title: 'Dining' };
+export const revalidate = 300;
+
+export async function generateMetadata() {
+  return buildCategoryPageMetadata('dining');
+}
 
 export default async function DiningPage() {
   try {
