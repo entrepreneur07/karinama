@@ -58,5 +58,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: path === '' ? 1 : 0.7,
   }));
 
-  return [...staticRoutes, ...dynamic];
+  return dedupeSitemapByUrl([...staticRoutes, ...dynamic]);
+}
+
+/** Categories also emit `/kitchen` etc. — keep one `<loc>` per URL (higher priority, then newer date). */
+function dedupeSitemapByUrl(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
+  const byUrl = new Map<string, MetadataRoute.Sitemap[number]>();
+
+  for (const entry of entries) {
+    const prev = byUrl.get(entry.url);
+    if (!prev) {
+      byUrl.set(entry.url, entry);
+      continue;
+    }
+    const pri = entry.priority ?? 0;
+    const prevPri = prev.priority ?? 0;
+    if (pri > prevPri) {
+      byUrl.set(entry.url, entry);
+      continue;
+    }
+    if (pri < prevPri) continue;
+    const t = entry.lastModified ? new Date(entry.lastModified).getTime() : 0;
+    const pt = prev.lastModified ? new Date(prev.lastModified).getTime() : 0;
+    if (t > pt) byUrl.set(entry.url, entry);
+  }
+
+  return [...byUrl.values()];
 }
