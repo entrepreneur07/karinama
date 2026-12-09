@@ -1,12 +1,13 @@
-import type { Metadata } from 'next';
 import { PolicyLayout } from '@/components/policy/PolicyLayout';
 import Link from 'next/link';
+import { buildPageMetadata } from '@/lib/seo';
 import { supportEmail } from '@/lib/siteContact';
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: 'Shipping',
   description: 'Pan-India delivery timelines and courier details for Karinama handcrafted orders.',
-};
+  path: '/shipping',
+});
 
 export default function ShippingPage() {
   return (

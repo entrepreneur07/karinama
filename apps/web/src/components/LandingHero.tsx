@@ -6,6 +6,7 @@ import { BrandEmblem } from '@/components/BrandEmblem';
 import { Footer } from '@/components/Footer';
 import { ShopCategorySection } from '@/components/ShopCategorySection';
 import { SiteHeaderNav } from '@/components/SiteHeaderNav';
+import { HERO_IMAGE_QUALITY, prefetchableNextImageUrl } from '@/lib/imageDefaults';
 import { useEffect, useState } from 'react';
 
 const HERO_SLIDES = [
@@ -49,11 +50,17 @@ export function LandingHero() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    HERO_SLIDES.forEach(({ image }) => {
-      const img = new window.Image();
-      img.src = image;
-    });
-  }, []);
+    const nextIdx = (index + 1) % HERO_SLIDES.length;
+    const href = prefetchableNextImageUrl(HERO_SLIDES[nextIdx].image, 1920);
+    const link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.as = 'image';
+    link.href = href;
+    document.head.appendChild(link);
+    return () => {
+      link.remove();
+    };
+  }, [index]);
 
   useEffect(() => {
     const interval = window.setInterval(() => {
@@ -74,7 +81,11 @@ export function LandingHero() {
   return (
     <div className="bg-obsidian">
       <section className="relative min-h-[100svh] w-full overflow-x-clip text-kora">
-        <HeroMotionLayer src={HERO_SLIDES[index].image} visible={visible} />
+        <HeroMotionLayer
+          src={HERO_SLIDES[index].image}
+          visible={visible}
+          priority={index === 0}
+        />
         <div
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black/45"
           aria-hidden
@@ -165,7 +176,15 @@ function HeroSlideCopy({
   );
 }
 
-function HeroMotionLayer({ src, visible }: { src: string; visible: boolean }) {
+function HeroMotionLayer({
+  src,
+  visible,
+  priority,
+}: {
+  src: string;
+  visible: boolean;
+  priority: boolean;
+}) {
   return (
     <div
       className={`absolute inset-0 transition-opacity ease-in-out ${
@@ -174,12 +193,14 @@ function HeroMotionLayer({ src, visible }: { src: string; visible: boolean }) {
       style={{ transitionDuration: `${FADE_MS}ms` }}
     >
       <Image
+        key={src}
         src={src}
         alt=""
         fill
-        priority
+        priority={priority}
+        quality={HERO_IMAGE_QUALITY}
         sizes="100vw"
-        className="object-cover object-center sm:scale-105 sm:animate-[heroKenBurns_18s_ease-in-out_infinite_alternate]"
+        className="object-cover object-center sm:scale-105 sm:animate-[heroKenBurns_18s_ease-in-out_infinite_alternate] motion-reduce:transform-none motion-reduce:animate-none"
       />
     </div>
   );

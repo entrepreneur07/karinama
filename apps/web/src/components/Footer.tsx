@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { CONTENT_IMAGE_QUALITY } from '@/lib/imageDefaults';
 
 type FooterProps = {
   /** Home landing: artisan photo + dark overlay */
@@ -88,6 +89,8 @@ export function Footer({ variant = 'default', backgroundImage }: FooterProps) {
             src={bg}
             alt=""
             fill
+            loading="lazy"
+            quality={CONTENT_IMAGE_QUALITY}
             sizes="100vw"
             className="object-cover object-center"
           />

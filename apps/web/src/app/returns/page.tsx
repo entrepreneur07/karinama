@@ -1,12 +1,13 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PolicyLayout } from '@/components/policy/PolicyLayout';
+import { buildPageMetadata } from '@/lib/seo';
 import { supportEmail } from '@/lib/siteContact';
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: 'Returns & exchanges',
   description: 'Returns, damage claims, and exchange policy for Karinama artisan orders in India.',
-};
+  path: '/returns',
+});
 
 export default function ReturnsPage() {
   return (

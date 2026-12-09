@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { CONTENT_IMAGE_QUALITY } from '@/lib/imageDefaults';
 
 export const SHOP_PANELS = [
   { label: 'Kitchen', href: '/kitchen', image: '/hero/hero-04.jpg' },
@@ -20,6 +21,8 @@ export function ShopCategoryPanels({ className = '' }: { className?: string }) {
             src={panel.image}
             alt=""
             fill
+            loading="lazy"
+            quality={CONTENT_IMAGE_QUALITY}
             sizes="(max-width: 768px) 100vw, 33vw"
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />

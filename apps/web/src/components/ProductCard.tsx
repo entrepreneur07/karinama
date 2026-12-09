@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ProductSummary } from '@/lib/api';
+import { CONTENT_IMAGE_QUALITY } from '@/lib/imageDefaults';
 import { displayProductPrice, statusLabel } from '@/lib/format';
 import { typeBodySm, typeDisplayPrice, typeLabel } from '@/lib/typography';
 
@@ -26,6 +27,8 @@ export function ProductCard({
             src={image}
             alt={product.name}
             fill
+            loading="lazy"
+            quality={CONTENT_IMAGE_QUALITY}
             className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
             sizes="(max-width: 768px) 50vw, 33vw"
           />

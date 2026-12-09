@@ -6,6 +6,7 @@ import { AppError } from '@karinama/api/errors/AppError';
 import { DatabaseUnavailable } from '@/components/DatabaseUnavailable';
 import { isDatabaseUnavailable } from '@/lib/dbUnavailable';
 import { getArtist, getCatalogSlugs } from '@/lib/serverData';
+import { buildPageMetadata, truncateMetaDescription } from '@/lib/seo';
 
 export const revalidate = 300;
 
@@ -24,7 +25,11 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   try {
     const a = await getArtist(slug);
-    return { title: a.name, description: a.bio.slice(0, 160) };
+    return buildPageMetadata({
+      title: a.name,
+      description: truncateMetaDescription(a.bio),
+      path: `/artists/${slug}`,
+    });
   } catch {
     return { title: 'Artist' };
   }
