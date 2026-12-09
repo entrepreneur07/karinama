@@ -6,6 +6,7 @@ import { AppError } from '@karinama/api/errors/AppError';
 import { DatabaseUnavailable } from '@/components/DatabaseUnavailable';
 import { isDatabaseUnavailable } from '@/lib/dbUnavailable';
 import { getArtist, getCatalogSlugs } from '@/lib/serverData';
+import { CONTENT_IMAGE_QUALITY } from '@/lib/imageDefaults';
 import { buildPageMetadata, truncateMetaDescription } from '@/lib/seo';
 
 export const revalidate = 300;
@@ -54,7 +55,14 @@ export default async function ArtistPage({ params }: Props) {
         <div className="text-center lg:text-left">
           <div className="relative mx-auto h-40 w-40 overflow-hidden rounded-full bg-kora-dark lg:mx-0">
             {artist.portraitUrl ? (
-              <Image src={artist.portraitUrl} alt={artist.name} fill className="object-cover" sizes="160px" />
+              <Image
+                src={artist.portraitUrl}
+                alt={artist.name}
+                fill
+                quality={CONTENT_IMAGE_QUALITY}
+                className="object-cover"
+                sizes="160px"
+              />
             ) : (
               <div className="flex h-full items-center justify-center font-display text-3xl text-obsidian/20">
                 {artist.name.slice(0, 1)}

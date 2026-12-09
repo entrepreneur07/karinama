@@ -5,6 +5,7 @@ import { PAGE_BACKGROUNDS } from '@/lib/pageBackgrounds';
 import { DatabaseUnavailable } from '@/components/DatabaseUnavailable';
 import { isDatabaseUnavailable } from '@/lib/dbUnavailable';
 import { getArtists } from '@/lib/serverData';
+import { CONTENT_IMAGE_QUALITY } from '@/lib/imageDefaults';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const revalidate = 300;
@@ -59,6 +60,8 @@ export default async function ArtistsPage() {
                     src={artist.portraitUrl}
                     alt={artist.name}
                     fill
+                    loading="lazy"
+                    quality={CONTENT_IMAGE_QUALITY}
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                     sizes="144px"
                   />

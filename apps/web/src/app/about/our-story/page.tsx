@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { InnerPageHero } from '@/components/InnerPageHero';
 import { PAGE_BACKGROUNDS } from '@/lib/pageBackgrounds';
+import { CONTENT_IMAGE_QUALITY } from '@/lib/imageDefaults';
 import { buildPageMetadata } from '@/lib/seo';
 import { typeBody, typeBodySm, typeDisplayTitle, typeLabel } from '@/lib/typography';
 
@@ -156,6 +157,8 @@ function MilestoneSplitGrid() {
           src={PAGE_BACKGROUNDS.kitchen}
           alt=""
           fill
+          loading="lazy"
+          quality={CONTENT_IMAGE_QUALITY}
           className="object-cover"
           sizes="(max-width: 1024px) 100vw, 50vw"
         />

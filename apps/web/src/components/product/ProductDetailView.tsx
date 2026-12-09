@@ -4,6 +4,7 @@ import type { Product } from '@/lib/api';
 import { ProductPurchasePanel } from '@/components/product/ProductPurchasePanel';
 import type { DeliveryPrefill } from '@/components/checkout/DeliveryDetailsFields';
 import { formatInr, formatLeadTime, formatWeight, statusLabel } from '@/lib/format';
+import { CONTENT_IMAGE_QUALITY, HERO_IMAGE_QUALITY } from '@/lib/imageDefaults';
 import {
   typeBody,
   typeBodySm,
@@ -71,6 +72,8 @@ export function ProductDetailView({
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 55vw"
+                    quality={i === 0 ? HERO_IMAGE_QUALITY : CONTENT_IMAGE_QUALITY}
+                    loading={i === 0 ? undefined : 'lazy'}
                     priority={i === 0}
                   />
                 </div>
@@ -136,6 +139,8 @@ export function ProductDetailView({
                         src={product.artist.portraitUrl}
                         alt={product.artist.name}
                         fill
+                        loading="lazy"
+                        quality={CONTENT_IMAGE_QUALITY}
                         className="object-cover"
                         sizes="96px"
                       />
