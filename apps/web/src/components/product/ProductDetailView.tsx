@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { AtelierPhoto } from '@/components/AtelierPhoto';
 import type { Product } from '@/lib/api';
 import { ProductPurchasePanel } from '@/components/product/ProductPurchasePanel';
 import type { DeliveryPrefill } from '@/components/checkout/DeliveryDetailsFields';
@@ -42,7 +43,7 @@ export function ProductDetailView({
   ].filter((r): r is { label: string; value: string } => r != null);
 
   return (
-    <article className="bg-kora py-10 md:py-14">
+    <article className="texture-grain bg-kora py-10 md:py-14">
       <div className="mx-auto max-w-6xl px-4 pb-4 sm:px-6">
         <nav className={`${typeLabel} tracking-[0.28em] text-brass-dark/90`}>
           {category && (
@@ -53,7 +54,7 @@ export function ProductDetailView({
               <span className="mx-3 text-brass-dark/40">/</span>
             </>
           )}
-          <span className="font-normal text-obsidian/85">{product.name}</span>
+          <span className="font-normal text-ink/85">{product.name}</span>
         </nav>
       </div>
 
@@ -62,9 +63,9 @@ export function ProductDetailView({
           <div className="space-y-4 lg:sticky lg:top-28 lg:self-start">
             {product.images.length > 0 ? (
               product.images.map((src, i) => (
-                <div
+                <AtelierPhoto
                   key={`${src}-${i}`}
-                  className="relative aspect-[4/5] overflow-hidden border border-obsidian/10 bg-kora-dark shadow-md"
+                  className="surface-atelier relative aspect-[4/5] shadow-md"
                 >
                   <Image
                     src={src}
@@ -76,10 +77,10 @@ export function ProductDetailView({
                     loading={i === 0 ? undefined : 'lazy'}
                     priority={i === 0}
                   />
-                </div>
+                </AtelierPhoto>
               ))
             ) : (
-              <div className="relative flex aspect-[4/5] items-center justify-center border border-obsidian/10 bg-kora-muted p-8 text-center">
+              <div className="relative flex aspect-[4/5] items-center justify-center border border-brass/10 bg-kora-muted p-8 text-center">
                 <p className={`font-display text-2xl font-medium ${typeBodySm}`}>{product.name}</p>
               </div>
             )}
@@ -134,7 +135,7 @@ export function ProductDetailView({
               <DensePanel title="The hand" className="mt-10">
                 <div className="flex gap-6">
                   {product.artist.portraitUrl && (
-                    <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border border-obsidian/10 bg-kora-dark">
+                    <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border border-brass/10 bg-kora-dark">
                       <Image
                         src={product.artist.portraitUrl}
                         alt={product.artist.name}
@@ -182,7 +183,7 @@ function DensePanel({
 }) {
   return (
     <section className={className}>
-      <h2 className={`border-b border-obsidian/12 pb-3 ${typeLabel}`}>{title}</h2>
+      <h2 className={`border-b border-brass/12 pb-3 ${typeLabel} tracking-[0.32em]`}>{title}</h2>
       <div className="mt-6">{children}</div>
     </section>
   );

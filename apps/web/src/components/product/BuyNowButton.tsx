@@ -214,7 +214,7 @@ export function BuyNowButton({
               setModalOpen(true);
             }}
             disabled={loading}
-            className="inline-flex w-full items-center justify-center border border-obsidian bg-obsidian px-6 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.24em] text-kora transition-colors hover:bg-obsidian-soft disabled:opacity-60 sm:w-auto sm:px-8 sm:tracking-[0.32em]"
+            className="inline-flex w-full items-center justify-center border border-brass/25 bg-void px-6 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.24em] text-brass-light transition-colors hover:bg-void-soft disabled:opacity-60 sm:w-auto sm:px-8 sm:tracking-[0.32em]"
           >
             {loading ? 'Opening checkout…' : 'Buy now'}
           </button>
@@ -222,7 +222,7 @@ export function BuyNowButton({
           <button
             type="button"
             onClick={openWhatsApp}
-            className="inline-flex w-full items-center justify-center border border-obsidian bg-obsidian px-6 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.24em] text-kora transition-colors hover:bg-obsidian-soft sm:w-auto sm:px-8 sm:tracking-[0.32em]"
+            className="inline-flex w-full items-center justify-center border border-brass/25 bg-void px-6 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.24em] text-brass-light transition-colors hover:bg-void-soft sm:w-auto sm:px-8 sm:tracking-[0.32em]"
           >
             Buy now
           </button>
@@ -230,19 +230,19 @@ export function BuyNowButton({
           <Link
             href={`/connect?object=${product.slug}&intent=buy`}
             onClick={() => track('buy_now_click', { product_slug: product.slug, channel: 'connect' })}
-            className="inline-flex w-full items-center justify-center border border-obsidian bg-obsidian px-6 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.24em] text-kora transition-colors hover:bg-obsidian-soft sm:w-auto sm:px-8 sm:tracking-[0.32em]"
+            className="inline-flex w-full items-center justify-center border border-brass/25 bg-void px-6 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.24em] text-brass-light transition-colors hover:bg-void-soft sm:w-auto sm:px-8 sm:tracking-[0.32em]"
           >
             Buy now
           </Link>
         ) : preorder ? (
           <Link
             href={`/connect?object=${product.slug}&intent=preorder`}
-            className="inline-flex w-full items-center justify-center border border-brass bg-brass px-6 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.24em] text-kora transition-colors hover:bg-brass-dark sm:w-auto sm:px-8 sm:tracking-[0.32em]"
+            className="inline-flex w-full items-center justify-center border border-brass bg-brass px-6 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.24em] text-void transition-colors hover:bg-brass-dark hover:text-brass-light sm:w-auto sm:px-8 sm:tracking-[0.32em]"
           >
             Reserve — notify me
           </Link>
         ) : (
-          <span className="inline-flex w-full cursor-not-allowed items-center justify-center border border-obsidian/20 bg-obsidian/10 px-6 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.24em] text-obsidian/45 sm:w-auto sm:px-8 sm:tracking-[0.32em]">
+          <span className="inline-flex w-full cursor-not-allowed items-center justify-center border border-brass/20 bg-void/10 px-6 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.24em] text-ink/45 sm:w-auto sm:px-8 sm:tracking-[0.32em]">
             Sold out
           </span>
         )}
@@ -251,7 +251,7 @@ export function BuyNowButton({
           <button
             type="button"
             onClick={openWhatsApp}
-            className="inline-flex w-full items-center justify-center border border-obsidian/20 px-6 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-obsidian transition-colors hover:border-brass hover:text-brass-dark sm:w-auto sm:px-8 sm:tracking-[0.28em]"
+            className="inline-flex w-full items-center justify-center border border-brass/20 px-6 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-ink transition-colors hover:border-brass hover:text-brass-dark sm:w-auto sm:px-8 sm:tracking-[0.28em]"
           >
             Order on WhatsApp
           </button>
@@ -259,12 +259,12 @@ export function BuyNowButton({
 
         <Link
           href={`/connect?object=${product.slug}&intent=question`}
-          className="inline-flex w-full items-center justify-center border border-obsidian/20 px-6 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-obsidian transition-colors hover:border-brass hover:text-brass-dark sm:w-auto sm:px-8 sm:tracking-[0.32em]"
+          className="inline-flex w-full items-center justify-center border border-brass/20 px-6 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-ink transition-colors hover:border-brass hover:text-brass-dark sm:w-auto sm:px-8 sm:tracking-[0.32em]"
         >
           Ask a question
         </Link>
       </div>
-      {error && !modalOpen ? <p className="text-sm text-red-900">{error}</p> : null}
+      {error && !modalOpen ? <p className="text-sm form-error">{error}</p> : null}
     </div>
   );
 }

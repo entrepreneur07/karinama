@@ -43,20 +43,20 @@ export function AdminLoginForm({ showGoogle, showDevLogin }: Props) {
     <div className="w-full max-w-md space-y-8">
       <div className="text-center">
         <p className="text-[10px] uppercase tracking-[0.35em] text-brass-dark">Studio</p>
-        <h1 className="mt-3 font-display text-3xl text-obsidian">Admin sign in</h1>
-        <p className="mt-3 text-sm text-obsidian/60 leading-relaxed">
+        <h1 className="mt-3 font-display text-3xl text-ink">Admin sign in</h1>
+        <p className="mt-3 text-sm text-ink/60 leading-relaxed">
           Catalog and inquiry tools are restricted to allowlisted Karinama operators.
         </p>
       </div>
 
       {error === 'Configuration' && (
-        <p className="border border-brass/30 bg-kora-dark px-4 py-3 text-center text-sm text-red-900">
-          Set <code className="text-obsidian">AUTH_SECRET</code> on Vercel (Production + Preview).
+        <p className="border border-brass/30 bg-kora-dark px-4 py-3 text-center text-sm form-error">
+          Set <code className="text-ink">AUTH_SECRET</code> on Vercel (Production + Preview).
         </p>
       )}
 
       {(error === 'AccessDenied' || formError) && error !== 'Configuration' && (
-        <p className="border border-brass/30 bg-kora-dark px-4 py-3 text-center text-sm text-red-900">
+        <p className="border border-brass/30 bg-kora-dark px-4 py-3 text-center text-sm form-error">
           {formError ?? 'Access denied — your Google account is not on the admin allowlist.'}
         </p>
       )}
@@ -65,7 +65,7 @@ export function AdminLoginForm({ showGoogle, showDevLogin }: Props) {
         <button
           type="button"
           onClick={() => signIn('google', { callbackUrl })}
-          className="w-full border border-obsidian/15 bg-kora-dark py-3.5 text-xs font-semibold uppercase tracking-[0.28em] text-obsidian hover:border-brass-dark transition-colors"
+          className="w-full border border-brass/15 bg-kora-dark py-3.5 text-xs font-semibold uppercase tracking-[0.28em] text-ink hover:border-brass-dark transition-colors"
         >
           Continue with Google
         </button>
@@ -74,12 +74,12 @@ export function AdminLoginForm({ showGoogle, showDevLogin }: Props) {
       {showDevLogin && (
         <>
           {showGoogle && (
-            <p className="text-center text-[10px] uppercase tracking-[0.3em] text-obsidian/35">
+            <p className="text-center text-[10px] uppercase tracking-[0.3em] text-ink/35">
               or local dev
             </p>
           )}
           <form onSubmit={onDevSubmit} className="space-y-4">
-            <label className="block text-xs uppercase tracking-widest text-obsidian/50">
+            <label className="block text-xs uppercase tracking-widest text-ink/50">
               Email
               <input
                 type="email"
@@ -87,10 +87,10 @@ export function AdminLoginForm({ showGoogle, showDevLogin }: Props) {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 autoComplete="username"
-                className="mt-2 w-full border border-obsidian/20 bg-kora-dark px-4 py-3 text-obsidian text-sm normal-case tracking-normal focus:border-brass focus:outline-none"
+                className="mt-2 w-full border border-brass/20 bg-kora-dark px-4 py-3 text-ink text-sm normal-case tracking-normal focus:border-brass focus:outline-none"
               />
             </label>
-            <label className="block text-xs uppercase tracking-widest text-obsidian/50">
+            <label className="block text-xs uppercase tracking-widest text-ink/50">
               Password
               <input
                 type="password"
@@ -98,13 +98,13 @@ export function AdminLoginForm({ showGoogle, showDevLogin }: Props) {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 autoComplete="current-password"
-                className="mt-2 w-full border border-obsidian/20 bg-kora-dark px-4 py-3 text-obsidian text-sm normal-case tracking-normal focus:border-brass focus:outline-none"
+                className="mt-2 w-full border border-brass/20 bg-kora-dark px-4 py-3 text-ink text-sm normal-case tracking-normal focus:border-brass focus:outline-none"
               />
             </label>
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-obsidian py-3.5 text-xs font-semibold uppercase tracking-[0.28em] text-kora hover:bg-obsidian-soft disabled:opacity-60 transition-colors"
+              className="w-full bg-void py-3.5 text-xs font-semibold uppercase tracking-[0.28em] text-brass-light hover:bg-void-soft disabled:opacity-60 transition-colors"
             >
               {loading ? 'Signing in…' : 'Sign in'}
             </button>
@@ -113,12 +113,12 @@ export function AdminLoginForm({ showGoogle, showDevLogin }: Props) {
       )}
 
       {!showGoogle && !showDevLogin && (
-        <p className="text-sm text-obsidian/60 text-center">
-          Set <code className="text-obsidian">GOOGLE_CLIENT_ID</code> /{' '}
-          <code className="text-obsidian">GOOGLE_CLIENT_SECRET</code>, or for local dev{' '}
-          <code className="text-obsidian">ADMIN_DEV_EMAIL</code> +{' '}
-          <code className="text-obsidian">ADMIN_DEV_PASSWORD</code> in{' '}
-          <code className="text-obsidian">.env.local</code>.
+        <p className="text-sm text-ink/60 text-center">
+          Set <code className="text-ink">GOOGLE_CLIENT_ID</code> /{' '}
+          <code className="text-ink">GOOGLE_CLIENT_SECRET</code>, or for local dev{' '}
+          <code className="text-ink">ADMIN_DEV_EMAIL</code> +{' '}
+          <code className="text-ink">ADMIN_DEV_PASSWORD</code> in{' '}
+          <code className="text-ink">.env.local</code>.
         </p>
       )}
     </div>

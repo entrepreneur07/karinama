@@ -12,19 +12,19 @@ const triggerClass: Record<Tone, string> = {
   light:
     'text-brass-light/85 hover:text-brass-light data-[open=true]:text-brass-light',
   dark: 'text-brass-dark/90 hover:text-brass data-[open=true]:text-brass',
-  cream: 'text-obsidian/80 hover:text-brass-dark data-[open=true]:text-brass-dark',
+  cream: 'text-ink/85 hover:text-brass data-[open=true]:text-brass',
 };
 
 const panelClass: Record<Tone, string> = {
-  light: 'border-white/15 bg-obsidian/95 text-kora',
-  dark: 'border-obsidian/15 bg-kora text-obsidian shadow-md',
-  cream: 'border-obsidian/12 bg-kora text-obsidian shadow-md',
+  light: 'border-white/15 bg-void/95 text-brass-light',
+  dark: 'border-brass/15 bg-kora text-ink shadow-md',
+  cream: 'border-brass/12 bg-kora text-ink shadow-md',
 };
 
 const itemTitle: Record<Tone, string> = {
   light: 'text-brass-light',
   dark: 'text-brass-dark',
-  cream: 'text-brass-dark',
+  cream: 'text-brass',
 };
 
 export function AboutNavDropdown({ tone }: { tone: Tone }) {
@@ -123,7 +123,7 @@ export function AboutNavMobileLinks({
       ? 'text-brass-light/75 hover:text-brass-light'
       : tone === 'dark'
         ? 'text-brass-dark/80 hover:text-brass'
-        : 'text-obsidian/65 hover:text-brass-dark';
+        : 'text-ink/65 hover:text-brass-dark';
 
   return (
     <>

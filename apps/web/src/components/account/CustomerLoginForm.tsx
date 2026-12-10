@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { signIn } from 'next-auth/react';
 import { useSearchParams } from 'next/navigation';
+import { AuthAtelierPanel } from '@/components/account/AuthAtelierPanel';
 
 type Props = {
   showGoogle: boolean;
@@ -14,18 +15,13 @@ export function CustomerLoginForm({ showGoogle }: Props) {
   const callbackUrl = searchParams.get('callbackUrl') ?? '/account';
 
   return (
-    <div className="mx-auto w-full max-w-md space-y-8">
-      <div className="text-center">
-        <p className="text-[10px] uppercase tracking-[0.35em] text-brass-dark">Karinama</p>
-        <h1 className="mt-3 font-display text-3xl text-obsidian">Sign in</h1>
-        <p className="mt-3 text-sm leading-relaxed text-obsidian/60">
-          View your orders and save your mobile for faster COD checkout. Guest checkout stays available
-          without an account.
-        </p>
-      </div>
-
+    <AuthAtelierPanel
+      title="Sign in"
+      subtitle="View your orders and save your mobile for faster COD checkout. Guest checkout stays available without an account."
+      eyebrow="Karinama"
+    >
       {error === 'admin_only' && (
-        <p className="border border-brass/30 bg-kora-dark px-4 py-3 text-center text-sm text-obsidian/80">
+        <p className="border border-brass/30 bg-kora-dark px-4 py-3 text-center text-sm text-ink/80">
           Studio admin? Use{' '}
           <Link href="/admin/login" className="text-brass-dark underline-offset-2 hover:underline">
             admin sign in
@@ -35,7 +31,7 @@ export function CustomerLoginForm({ showGoogle }: Props) {
       )}
 
       {error && error !== 'admin_only' && (
-        <p className="border border-brass/30 bg-kora-dark px-4 py-3 text-center text-sm text-red-900">
+        <p className="border border-brass/30 bg-kora-dark px-4 py-3 text-center text-sm form-error">
           {error === 'Configuration'
             ? 'Sign-in is misconfigured on the server (check AUTH_SECRET on Vercel).'
             : error === 'AccessDenied'
@@ -48,24 +44,24 @@ export function CustomerLoginForm({ showGoogle }: Props) {
         <button
           type="button"
           onClick={() => signIn('google', { callbackUrl })}
-          className="w-full border border-obsidian/15 bg-kora-dark py-3.5 text-xs font-semibold uppercase tracking-[0.28em] text-obsidian transition-colors hover:border-brass-dark"
+          className="nav-chip w-full justify-center py-3.5 tracking-[0.26em]"
         >
           Continue with Google
         </button>
       ) : (
-        <p className="text-center text-sm text-obsidian/60">
-          Configure <code className="text-obsidian">GOOGLE_CLIENT_ID</code> and{' '}
-          <code className="text-obsidian">GOOGLE_CLIENT_SECRET</code> in{' '}
-          <code className="text-obsidian">apps/web/.env.local</code>.
+        <p className="text-center text-sm text-ink/60">
+          Configure <code className="text-ink">GOOGLE_CLIENT_ID</code> and{' '}
+          <code className="text-ink">GOOGLE_CLIENT_SECRET</code> in{' '}
+          <code className="text-ink">apps/web/.env.local</code>.
         </p>
       )}
 
-      <p className="text-center text-xs text-obsidian/45">
+      <p className="pt-4 text-center text-xs text-ink/45">
         Studio team:{' '}
-        <Link href="/admin/login" className="text-brass-dark hover:underline">
+        <Link href="/admin/login" className="text-brass hover:underline">
           Admin sign in
         </Link>
       </p>
-    </div>
+    </AuthAtelierPanel>
   );
 }

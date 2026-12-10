@@ -16,17 +16,17 @@ type TrustStripProps = {
 export function TrustStrip({ className = '', tone = 'cream' }: TrustStripProps) {
   const onDark = tone === 'dark';
   const shell = onDark
-    ? 'border-y border-white/10 bg-obsidian/50 text-kora'
-    : 'border-y border-obsidian/10 bg-kora-dark/60 text-obsidian';
-  const title = onDark ? 'text-brass-light' : 'text-brass-dark';
-  const titleHover = onDark ? 'hover:text-kora' : 'hover:text-brass';
-  const detail = onDark ? 'text-kora/65' : 'text-obsidian/55';
+    ? 'border-y border-white/10 bg-void/50 text-brass-light'
+    : 'border-y border-brass/15 bg-kora-dark text-ink';
+  const title = onDark ? 'text-brass-light' : 'text-brass';
+  const titleHover = onDark ? 'hover:text-brass-light' : 'hover:text-brass-light';
+  const detail = onDark ? 'text-brass-light/65' : 'text-ink-muted';
 
   return (
     <div className={`${shell} ${className}`} aria-label="Shopping assurances">
-      <ul className="mx-auto grid max-w-6xl gap-4 px-4 py-5 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:gap-6 lg:py-6">
+      <ul className="mx-auto grid max-w-6xl gap-4 px-4 py-5 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-brass/15 lg:py-7">
         {DEFAULT_ITEMS.map((item) => (
-          <li key={item.label} className="text-center sm:text-left">
+          <li key={item.label} className="text-center sm:text-left lg:px-6 lg:first:pl-0 lg:last:pr-0">
             <p
               className={`text-[10px] font-semibold uppercase tracking-[0.22em] sm:tracking-[0.28em] ${title}`}
             >

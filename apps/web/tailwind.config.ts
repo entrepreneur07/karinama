@@ -5,14 +5,35 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        obsidian: { DEFAULT: '#111111', soft: '#181818' },
-        brass: {
-          DEFAULT: '#C89D66',
-          dark: '#B88B52',
-          light: '#E8D4A8',
+        /** Page canvas & dark UI surfaces (Karinama Way — kn-bg) */
+        void: {
+          DEFAULT: '#140e0b',
+          soft: '#1a120e',
         },
-        /** Warm page canvas & surfaces (Zishta-style light golden cream) */
-        kora: { DEFAULT: '#F7F0E6', dark: '#E8E1D4', muted: '#E0D8C8' },
+        /** Primary copy on dark canvas (kn-cream / kn-muted) */
+        ink: {
+          DEFAULT: '#e5d5ad',
+          muted: '#b5aa9a',
+          faint: '#9a8f82',
+        },
+        /**
+         * Legacy names — mapped to dark theme (same as Karinama Way).
+         * kora = canvas; obsidian = void for backgrounds; ink for body text via utilities.
+         */
+        obsidian: {
+          DEFAULT: '#140e0b',
+          soft: '#1a120e',
+        },
+        kora: {
+          DEFAULT: '#140e0b',
+          dark: '#1a120e',
+          muted: '#221912',
+        },
+        brass: {
+          DEFAULT: '#c19f6e',
+          dark: '#b18757',
+          light: '#e5d5ad',
+        },
       },
       fontFamily: {
         display: ['var(--font-cormorant)', 'Georgia', 'Times New Roman', 'serif'],

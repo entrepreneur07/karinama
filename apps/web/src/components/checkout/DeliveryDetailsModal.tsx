@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { OrnamentRule } from '@/components/OrnamentRule';
+import { ScriptAccent } from '@/components/ScriptAccent';
 import {
   DeliveryDetailsFields,
   readDeliveryDetailsFromFormData,
@@ -51,7 +53,7 @@ export function DeliveryDetailsModal({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-obsidian/50 p-0 sm:items-center sm:p-4"
+      className="fixed inset-0 z-[100] flex items-end justify-center bg-void/50 p-0 sm:items-center sm:p-4"
       role="presentation"
       onClick={(e) => {
         if (e.target === e.currentTarget && !loading) onClose();
@@ -62,13 +64,17 @@ export function DeliveryDetailsModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="delivery-modal-title"
-        className="max-h-[92vh] w-full max-w-lg overflow-y-auto border border-obsidian/12 bg-kora p-5 shadow-lg sm:rounded-sm sm:p-6"
+        className="surface-atelier max-h-[92vh] w-full max-w-lg overflow-y-auto p-5 shadow-lg sm:rounded-sm sm:p-6"
       >
-        <p className={typeLabel}>Delivery</p>
-        <h2 id="delivery-modal-title" className={`mt-2 ${typeDisplayTitle}`}>
+        <div className="text-center">
+          <ScriptAccent className="text-base" />
+          <OrnamentRule className="mx-auto mt-3 max-w-[6rem]" />
+        </div>
+        <p className={`mt-5 text-center ${typeLabel}`}>Delivery</p>
+        <h2 id="delivery-modal-title" className={`mt-2 text-center ${typeDisplayTitle}`}>
           {title}
         </h2>
-        <p className={`mt-2 ${typeBodySm}`}>{subtitle}</p>
+        <p className={`mt-2 text-center ${typeBodySm}`}>{subtitle}</p>
 
         <form
           className="mt-6 space-y-4"
@@ -78,12 +84,12 @@ export function DeliveryDetailsModal({
           }}
         >
           <DeliveryDetailsFields idPrefix="prepaid-" defaultValues={defaultValues} />
-          {error ? <p className="text-sm text-red-900">{error}</p> : null}
-          <div className="flex flex-col gap-2 border-t border-obsidian/10 pt-4 sm:flex-row sm:items-center">
+          {error ? <p className="text-sm form-error">{error}</p> : null}
+          <div className="flex flex-col gap-2 border-t border-brass/10 pt-4 sm:flex-row sm:items-center">
             <button
               type="submit"
               disabled={loading}
-              className={`inline-flex items-center justify-center border border-obsidian bg-obsidian px-6 py-3 ${typeUiButton} text-kora disabled:opacity-60`}
+              className={`btn-atelier disabled:opacity-60 ${typeUiButton}`}
             >
               {loading ? 'Please wait…' : submitLabel}
             </button>
@@ -91,7 +97,7 @@ export function DeliveryDetailsModal({
               type="button"
               disabled={loading}
               onClick={onClose}
-              className="text-[10px] font-semibold uppercase tracking-[0.2em] text-obsidian/50 hover:text-obsidian disabled:opacity-50"
+              className="text-[10px] font-semibold uppercase tracking-[0.2em] text-ink/50 hover:text-ink disabled:opacity-50"
             >
               Cancel
             </button>

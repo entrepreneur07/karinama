@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { OrnamentRule } from '@/components/OrnamentRule';
 import { CONTENT_IMAGE_QUALITY } from '@/lib/imageDefaults';
 
 type FooterProps = {
@@ -9,19 +10,17 @@ type FooterProps = {
 };
 
 export function Footer({ variant = 'default', backgroundImage }: FooterProps) {
-  const onDark = variant === 'immersive' || variant === 'default';
-  const muted = onDark ? 'text-kora/60' : 'text-obsidian/55';
-  const body = onDark ? 'text-kora/70' : 'text-obsidian/70';
-  const link = onDark
-    ? 'text-kora hover:text-brass transition-colors'
-    : 'text-obsidian hover:text-brass-dark transition-colors';
-  const faint = onDark ? 'text-kora/50' : 'text-obsidian/45';
-  const copy = onDark ? 'text-kora/40' : 'text-obsidian/40';
-  const divider = onDark ? 'border-kora/10' : 'border-obsidian/10';
+  const muted = 'text-ink-muted';
+  const body = 'text-ink/85';
+  const link = 'text-brass-light hover:text-brass transition-colors';
+  const faint = 'text-ink/50';
+  const copy = 'text-ink/45';
+  const divider = 'border-brass/15';
 
   const inner = (
     <>
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-16 md:grid-cols-3">
+      <OrnamentRule className="mx-auto max-w-md px-4 pt-12 sm:pt-14" variant="gold" />
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 sm:px-6 sm:py-14 md:grid-cols-3">
         <div>
           <p className="font-display text-2xl text-brass tracking-[0.15em]">KARINAMA</p>
           <p className={`mt-2 text-sm ${muted}`}>कारी-नामा · Varanasi · Handcraft atelier</p>
@@ -83,7 +82,7 @@ export function Footer({ variant = 'default', backgroundImage }: FooterProps) {
   if (variant === 'immersive') {
     const bg = backgroundImage ?? '/brand/footer-artisan-bg.jpg';
     return (
-      <footer className="relative isolate text-kora/80">
+      <footer className="relative isolate text-ink/90">
         <div className="absolute inset-0 -z-10">
           <Image
             src={bg}
@@ -94,7 +93,7 @@ export function Footer({ variant = 'default', backgroundImage }: FooterProps) {
             sizes="100vw"
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-obsidian/72 md:bg-obsidian/68" aria-hidden />
+          <div className="absolute inset-0 bg-void/72 md:bg-void/68" aria-hidden />
         </div>
         {inner}
       </footer>
@@ -103,13 +102,13 @@ export function Footer({ variant = 'default', backgroundImage }: FooterProps) {
 
   if (variant === 'glass') {
     return (
-      <footer className="relative z-10 mt-auto border-t border-obsidian/12 bg-kora">
+      <footer className="relative z-10 mt-auto border-t border-brass/12 bg-kora">
         {inner}
       </footer>
     );
   }
 
-  return <footer className="bg-obsidian text-kora/80 mt-auto">{inner}</footer>;
+  return <footer className="bg-kora-dark text-ink/90 mt-auto border-t border-brass/15">{inner}</footer>;
 }
 
 function FooterLink({

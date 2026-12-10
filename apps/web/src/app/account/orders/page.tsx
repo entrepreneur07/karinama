@@ -15,9 +15,9 @@ export default async function AccountOrdersPage() {
 
   return (
     <section>
-      <h2 className="font-display text-2xl text-obsidian">Your orders</h2>
+      <h2 className="font-display text-2xl text-ink">Your orders</h2>
       {orders.length === 0 ? (
-        <p className="mt-6 text-sm text-obsidian/60">
+        <p className="mt-6 text-sm text-ink/60">
           No orders linked yet. Place a COD order while signed in, save your mobile on{' '}
           <Link href="/account" className="text-brass-dark hover:underline">
             Profile
@@ -29,7 +29,7 @@ export default async function AccountOrdersPage() {
           .
         </p>
       ) : (
-        <ul className="mt-8 divide-y divide-obsidian/10 border-y border-obsidian/10">
+        <ul className="mt-8 divide-y divide-brass/15 border-y border-brass/10">
           {orders.map((order) => {
             const trackHref =
               order.trackingToken != null
@@ -39,15 +39,15 @@ export default async function AccountOrdersPage() {
               <li key={order.id} className="py-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="font-medium text-obsidian">{order.productName}</p>
-                    <p className="mt-1 text-xs text-obsidian/50">
+                    <p className="font-medium text-ink">{order.productName}</p>
+                    <p className="mt-1 text-xs text-ink/50">
                       {formatInr(order.amountInrPaise)} · {paymentMethodLabel(order.paymentMethod)}
                     </p>
-                    <p className="mt-2 text-sm text-obsidian/70">
+                    <p className="mt-2 text-sm text-ink/70">
                       {customerOrderStatusLabel(order.status)}
                     </p>
                   </div>
-                  <p className="text-xs text-obsidian/40">
+                  <p className="text-xs text-ink/40">
                     {new Date(order.createdAt).toLocaleDateString('en-IN', { dateStyle: 'medium' })}
                   </p>
                 </div>

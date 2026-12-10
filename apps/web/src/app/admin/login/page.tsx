@@ -22,7 +22,7 @@ function LoginContent() {
 
 export default function AdminLoginPage() {
   return (
-    <Suspense fallback={<form className="w-full max-w-md h-64 border border-obsidian/10 bg-kora-dark/20 animate-pulse" />}>
+    <Suspense fallback={<form className="w-full max-w-md h-64 border border-brass/10 bg-kora-dark/20 animate-pulse" />}>
       <LoginContent />
     </Suspense>
   );

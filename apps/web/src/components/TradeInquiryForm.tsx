@@ -67,15 +67,15 @@ export function TradeInquiryForm({
       <button
         type="submit"
         disabled={status === 'loading'}
-        className="w-full bg-brass text-obsidian py-3 text-xs font-semibold uppercase tracking-widest hover:bg-brass-dark disabled:opacity-60 transition-colors"
+        className="btn-atelier w-full justify-center py-3.5 disabled:opacity-60"
       >
         {status === 'loading' ? 'Sending…' : 'Send inquiry'}
       </button>
 
       {status === 'ok' && (
-        <p className="text-sm text-obsidian/70">Thank you — we will connect with you soon.</p>
+        <p className="form-success">Thank you — we will connect with you soon.</p>
       )}
-      {status === 'error' && error && <p className="text-sm text-red-800">{error}</p>}
+      {status === 'error' && error && <p className="form-error">{error}</p>}
     </form>
   );
 }
@@ -115,11 +115,10 @@ function Field({
   defaultValue?: string;
   children?: React.ReactNode;
 }) {
-  const className =
-    'mt-2 w-full border border-obsidian/15 bg-kora-dark px-4 py-3 text-obsidian focus:border-brass focus:outline-none';
+  const className = 'atelier-field';
 
   return (
-    <label className="block text-xs uppercase tracking-widest text-obsidian/60">
+    <label className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-brass/90">
       {label}
       {as === 'textarea' ? (
         <textarea

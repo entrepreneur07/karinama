@@ -112,12 +112,12 @@ function Field({
   id?: string;
 } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
-    <label htmlFor={id} className={`block ${typeBodySm} font-medium text-obsidian/80 ${className}`}>
+    <label htmlFor={id} className={`block ${typeBodySm} font-medium text-ink/80 ${className}`}>
       {label}
       <input
         id={id}
         name={name}
-        className="mt-1 w-full border border-obsidian/15 bg-kora px-3 py-2 text-sm text-obsidian outline-none focus:border-brass"
+        className="atelier-field"
         {...rest}
       />
     </label>

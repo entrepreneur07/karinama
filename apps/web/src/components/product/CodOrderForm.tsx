@@ -58,19 +58,19 @@ export function CodOrderForm({ product, deliveryPrefill }: Props) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex w-full items-center justify-center border border-obsidian/20 px-6 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-obsidian transition-colors hover:border-brass hover:text-brass-dark sm:w-auto sm:px-8 sm:tracking-[0.28em]"
+          className="inline-flex w-full items-center justify-center border border-brass/20 px-6 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-ink transition-colors hover:border-brass hover:text-brass-dark sm:w-auto sm:px-8 sm:tracking-[0.28em]"
         >
           Buy on COD
         </button>
       ) : (
         <form
           onSubmit={submit}
-          className="mt-2 space-y-4 border border-obsidian/12 bg-kora p-4 text-left sm:p-6"
+          className="mt-2 space-y-4 border border-brass/12 bg-kora p-4 text-left sm:p-6"
         >
           <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-brass-dark">
             Cash on delivery — pan-India
           </p>
-          <p className="text-xs leading-relaxed text-obsidian/65">
+          <p className="text-xs leading-relaxed text-ink/65">
             Pay when the courier delivers. Karinama will confirm your slot by phone or WhatsApp within one
             business day.
           </p>
@@ -79,19 +79,19 @@ export function CodOrderForm({ product, deliveryPrefill }: Props) {
             defaultValues={deliveryPrefill}
             emailOptional
           />
-          {error ? <p className="text-sm text-red-900">{error}</p> : null}
+          {error ? <p className="text-sm form-error">{error}</p> : null}
           <div className="flex flex-col gap-2 sm:flex-row">
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center justify-center border border-obsidian bg-obsidian px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-kora disabled:opacity-60"
+              className="inline-flex items-center justify-center border border-brass/25 bg-void px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-brass-light disabled:opacity-60"
             >
               {loading ? 'Placing order…' : 'Place COD order'}
             </button>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="text-[10px] font-semibold uppercase tracking-[0.2em] text-obsidian/50 hover:text-obsidian"
+              className="text-[10px] font-semibold uppercase tracking-[0.2em] text-ink/50 hover:text-ink"
             >
               Cancel
             </button>

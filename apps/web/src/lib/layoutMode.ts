@@ -8,11 +8,20 @@ export function isCategoryRoute(pathname: string) {
   );
 }
 
+const HERO_OVERLAY_ROUTES = new Set([
+  '/craft-process',
+  '/blogs',
+  '/connect',
+  '/trade',
+]);
+
 /** Routes with a full-bleed top hero (nav floats over the photo, like home) */
 export function isHeroHeaderRoute(pathname: string) {
-  return (
-    isCategoryRoute(pathname) || pathname === '/objects' || pathname === '/artists'
-  );
+  if (isCategoryRoute(pathname) || pathname === '/objects' || pathname === '/artists') {
+    return true;
+  }
+  if (pathname.startsWith('/about/')) return true;
+  return HERO_OVERLAY_ROUTES.has(pathname);
 }
 
 export function isOverlayHeaderRoute(pathname: string) {

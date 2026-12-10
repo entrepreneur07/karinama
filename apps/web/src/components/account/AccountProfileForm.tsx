@@ -41,34 +41,34 @@ export function AccountProfileForm({ initial }: { initial: Profile }) {
   return (
     <form onSubmit={onSubmit} className="max-w-md space-y-6">
       <div>
-        <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-obsidian/45">Email</p>
-        <p className="mt-2 text-sm text-obsidian">{initial.email}</p>
-        <p className="mt-1 text-xs text-obsidian/50">From Google — cannot be changed here.</p>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-ink/45">Email</p>
+        <p className="mt-2 text-sm text-ink">{initial.email}</p>
+        <p className="mt-1 text-xs text-ink/50">From Google — cannot be changed here.</p>
       </div>
-      <label className="block text-xs font-medium text-obsidian/75">
+      <label className="block text-xs font-medium text-ink/75">
         Name
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="mt-1 w-full border border-obsidian/15 bg-kora px-3 py-2 text-sm"
+          className="atelier-field"
         />
       </label>
-      <label className="block text-xs font-medium text-obsidian/75">
+      <label className="block text-xs font-medium text-ink/75">
         Mobile (India)
         <input
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
           type="tel"
           placeholder="10-digit — links past COD orders"
-          className="mt-1 w-full border border-obsidian/15 bg-kora px-3 py-2 text-sm"
+          className="atelier-field"
         />
       </label>
-      {message ? <p className="text-sm text-obsidian/75">{message}</p> : null}
-      {error ? <p className="text-sm text-red-900">{error}</p> : null}
+      {message ? <p className="text-sm text-ink/75">{message}</p> : null}
+      {error ? <p className="text-sm form-error">{error}</p> : null}
       <button
         type="submit"
         disabled={loading}
-        className="border border-obsidian bg-obsidian px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-kora disabled:opacity-60"
+        className="border border-brass/25 bg-void px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-brass-light disabled:opacity-60"
       >
         {loading ? 'Saving…' : 'Save profile'}
       </button>

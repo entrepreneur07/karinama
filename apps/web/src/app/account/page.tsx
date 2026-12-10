@@ -12,7 +12,7 @@ export default async function AccountProfilePage() {
 
   if (session.user.role === UserRole.ADMIN) {
     return (
-      <p className="text-sm text-obsidian/70">
+      <p className="text-sm text-ink/70">
         You are signed in as studio admin. Open{' '}
         <a href="/admin" className="text-brass-dark underline-offset-2 hover:underline">
           Admin
@@ -27,8 +27,8 @@ export default async function AccountProfilePage() {
 
   return (
     <section>
-      <h2 className="font-display text-2xl text-obsidian">Profile</h2>
-      <p className="mt-2 text-sm text-obsidian/60">
+      <h2 className="font-display text-2xl text-ink">Profile</h2>
+      <p className="mt-2 text-sm text-ink/60">
         Add your mobile to attach previous guest orders placed with the same number (COD or prepaid).
       </p>
       <div className="mt-8">

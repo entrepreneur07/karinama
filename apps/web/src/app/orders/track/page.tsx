@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { AuthAtelierPanel } from '@/components/account/AuthAtelierPanel';
 import { OrderTrackClient } from '@/components/orders/OrderTrackClient';
 
 export const metadata: Metadata = {
@@ -12,17 +13,15 @@ export default async function TrackOrderPage({ searchParams }: Props) {
   const { order, t } = await searchParams;
 
   return (
-    <div className="mx-auto max-w-3xl bg-kora px-6 py-16 md:py-24">
-      <p className="text-center text-[10px] font-semibold uppercase tracking-[0.38em] text-brass-dark">
-        Orders
-      </p>
-      <h1 className="mt-4 text-center font-display text-4xl font-medium text-obsidian">Track your order</h1>
-      <p className="mx-auto mt-4 max-w-lg text-center text-sm leading-relaxed text-obsidian/70">
-        Enter your order reference and the mobile number you used at checkout (prepaid or COD).
-      </p>
-      <div className="mt-12">
+    <div className="texture-grain mx-auto flex min-h-[70vh] max-w-6xl items-start justify-center px-4 py-14 sm:px-6 md:py-20">
+      <AuthAtelierPanel
+        title="Track your order"
+        subtitle="Enter your order reference and the mobile number you used at checkout (prepaid or COD)."
+        eyebrow="Orders"
+        script="कारी-नामा"
+      >
         <OrderTrackClient initialOrderId={order ?? ''} initialToken={t ?? ''} />
-      </div>
+      </AuthAtelierPanel>
     </div>
   );
 }

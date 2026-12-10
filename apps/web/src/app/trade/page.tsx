@@ -1,4 +1,6 @@
+import { InnerPageHero } from '@/components/InnerPageHero';
 import { TradeInquiryForm } from '@/components/TradeInquiryForm';
+import { PAGE_BACKGROUNDS } from '@/lib/pageBackgrounds';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
@@ -10,22 +12,32 @@ export const metadata = buildPageMetadata({
 
 export default function TradePage() {
   return (
-    <div className="mx-auto max-w-6xl grid gap-12 px-4 py-14 sm:gap-16 sm:px-6 sm:py-16 lg:grid-cols-2">
-      <div>
-        <p className="text-xs uppercase tracking-widest2 text-brass-dark">Wholesale</p>
-        <h1 className="font-display text-5xl text-obsidian mt-2">Trade</h1>
-        <p className="mt-4 text-obsidian/70 leading-relaxed">
-          Karinama works with design-led boutiques, hospitality groups, and regional distributors in
-          the US, UK, and EU. Share your category interest, target MOQ, and timeline — we respond with
-          chronicle-led line sheets as objects move from development to available.
-        </p>
-        <ul className="mt-8 space-y-3 text-sm text-obsidian/70">
-          <li>FOB / CIF terms discussed per SKU</li>
-          <li>Prototype and sampling windows before container programs</li>
-          <li>Material declarations and photography for your PDPs</li>
-        </ul>
+    <>
+      <InnerPageHero
+        image={PAGE_BACKGROUNDS.decor}
+        script="व्यापार"
+        eyebrow="Wholesale"
+        title="Trade"
+        description="Karinama works with design-led boutiques, hospitality groups, and regional distributors in the US, UK, and EU."
+      />
+      <div className="texture-grain bg-kora">
+        <div className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:gap-16 sm:px-6 sm:py-20 lg:grid-cols-2">
+          <h2 id="trade-terms" className="sr-only">
+            Trade terms
+          </h2>
+          <ul className="space-y-4 text-base leading-[1.75] text-ink/85">
+            <li className="surface-atelier p-5">FOB / CIF terms discussed per SKU</li>
+            <li className="surface-atelier p-5">Prototype and sampling windows before container programs</li>
+            <li className="surface-atelier p-5">Material declarations and photography for your PDPs</li>
+            <li className="surface-atelier p-5">
+              Chronicle-led line sheets as objects move from development to available
+            </li>
+          </ul>
+          <div className="surface-atelier p-6 sm:p-8">
+            <TradeInquiryForm />
+          </div>
+        </div>
       </div>
-      <TradeInquiryForm />
-    </div>
+    </>
   );
 }

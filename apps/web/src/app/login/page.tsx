@@ -10,7 +10,7 @@ function LoginInner() {
     process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET,
   );
   return (
-    <div className="mx-auto flex min-h-[70vh] max-w-6xl items-center justify-center px-6 py-20">
+    <div className="texture-grain mx-auto flex min-h-[75vh] max-w-6xl items-center justify-center px-4 py-16 sm:px-6 sm:py-20">
       <CustomerLoginForm showGoogle={showGoogle} />
     </div>
   );
@@ -20,7 +20,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto h-64 w-full max-w-md animate-pulse border border-obsidian/10 bg-kora-dark/20" />
+        <div className="skeleton-atelier mx-auto h-64 w-full max-w-md" />
       }
     >
       <LoginInner />

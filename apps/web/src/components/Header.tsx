@@ -19,7 +19,7 @@ export function Header({ variant = 'solid', overlayTone = 'muted' }: HeaderProps
             <BrandMark overlay overlayOnDark={onDark} compact />
           </Link>
           <div
-            className={`mt-3 border-t pt-3 lg:mt-2 lg:border-0 lg:pt-0 ${onDark ? 'border-white/10' : 'border-obsidian/10'}`}
+            className={`mt-3 border-t pt-3 lg:mt-2 lg:border-0 lg:pt-0 ${onDark ? 'border-white/10' : 'border-brass/10'}`}
           >
             <SiteHeaderNav tone={navTone} />
           </div>
@@ -29,13 +29,13 @@ export function Header({ variant = 'solid', overlayTone = 'muted' }: HeaderProps
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-brass/20 bg-kora pt-[env(safe-area-inset-top)]">
+    <header className="sticky top-0 z-50 border-b border-brass/20 bg-kora/90 pt-[env(safe-area-inset-top)] shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-md supports-[backdrop-filter]:bg-kora/82">
       <div className="mx-auto max-w-6xl px-4 py-3 md:px-6 md:py-4">
         <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-4 group">
           <BrandEmblem size="sm" className="!h-9 !w-9 sm:!h-11 sm:!w-11" />
           <BrandMark compact />
         </Link>
-        <div className="mt-3 border-t border-obsidian/10 pt-3 lg:mt-4 lg:border-0 lg:pt-0">
+        <div className="mt-3 border-t border-brass/10 pt-3 lg:mt-4 lg:border-0 lg:pt-0">
           <SiteHeaderNav tone="cream" />
         </div>
       </div>
@@ -60,7 +60,7 @@ function BrandMark({
             ? overlayOnDark
               ? 'text-brass-light group-hover:text-brass-light'
               : 'text-brass-dark group-hover:text-brass'
-            : 'text-obsidian group-hover:text-brass-dark'
+            : 'text-brass group-hover:text-brass-light'
         }`}
       >
         KARINAMA
@@ -72,7 +72,7 @@ function BrandMark({
               ? overlayOnDark
                 ? 'text-brass-light/70'
                 : 'text-brass-dark/65'
-              : 'text-obsidian/50'
+              : 'text-ink-muted'
           }`}
         >
           Chronicles of the Hand
@@ -85,7 +85,7 @@ function BrandMark({
               ? overlayOnDark
                 ? 'text-brass-light/70'
                 : 'text-brass-dark/65'
-              : 'text-obsidian/50'
+              : 'text-ink-muted'
           }`}
         >
           Chronicles

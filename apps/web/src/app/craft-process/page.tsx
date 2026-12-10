@@ -1,3 +1,6 @@
+import { InnerPageHero } from '@/components/InnerPageHero';
+import { SectionIntro } from '@/components/SectionIntro';
+import { PAGE_BACKGROUNDS } from '@/lib/pageBackgrounds';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
@@ -28,24 +31,39 @@ const steps = [
 
 export default function CraftProcessPage() {
   return (
-    <div className="mx-auto max-w-6xl px-6 py-16">
-      <p className="text-xs uppercase tracking-widest2 text-brass-dark">Studio method</p>
-      <h1 className="font-display text-5xl text-obsidian mt-2">Craft process</h1>
-      <p className="mt-4 max-w-2xl text-obsidian/70 leading-relaxed">
-        Asset-light does not mean asset-less documentation. Karinama is the chronicle layer between
-        karkhana and buyer.
-      </p>
-      <ol className="mt-16 space-y-12 border-l border-brass/30 pl-8">
-        {steps.map((step, i) => (
-          <li key={step.title} className="relative">
-            <span className="absolute -left-[2.35rem] top-0 flex h-8 w-8 items-center justify-center rounded-full bg-brass text-obsidian text-xs font-semibold">
-              {i + 1}
-            </span>
-            <h2 className="font-display text-3xl text-obsidian">{step.title}</h2>
-            <p className="mt-3 text-obsidian/75 leading-relaxed max-w-xl">{step.body}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
+    <>
+      <InnerPageHero
+        image={PAGE_BACKGROUNDS.craft}
+        script="विधि"
+        eyebrow="Studio method"
+        title="How we chronicle"
+        description="Asset-light does not mean asset-less documentation. Karinama is the chronicle layer between karkhana and buyer."
+      />
+      <div className="texture-grain bg-kora">
+        <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
+          <SectionIntro
+            align="left"
+            script="कारी-नामा"
+            eyebrow="Four gates"
+            title="From cluster to chronicle pack"
+          />
+          <ol className="mt-12 space-y-10 border-l border-brass/25 pl-8 md:mt-16 md:pl-10">
+            {steps.map((step, i) => (
+              <li key={step.title} className="relative">
+                <span className="absolute -left-[2.15rem] top-0.5 flex h-8 w-8 items-center justify-center border border-brass/40 bg-kora-dark font-display text-sm text-brass md:-left-[2.45rem]">
+                  {i + 1}
+                </span>
+                <div className="surface-atelier p-6 sm:p-8">
+                  <h2 className="font-display text-2xl font-normal tracking-[0.03em] text-ink md:text-3xl">
+                    {step.title}
+                  </h2>
+                  <p className="mt-3 max-w-xl text-base leading-[1.75] text-ink/85">{step.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+    </>
   );
 }

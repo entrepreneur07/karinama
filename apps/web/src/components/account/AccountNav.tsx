@@ -13,13 +13,13 @@ export function AccountNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="flex flex-wrap items-center gap-4 border-b border-obsidian/10 pb-6 text-[10px] font-semibold uppercase tracking-[0.22em]">
+    <nav className="flex flex-wrap items-center gap-4 border-b border-brass/10 pb-6 text-[10px] font-semibold uppercase tracking-[0.22em]">
       {links.map((l) => (
         <Link
           key={l.href}
           href={l.href}
           className={
-            pathname === l.href ? 'text-brass-dark' : 'text-obsidian/55 hover:text-obsidian'
+            pathname === l.href ? 'text-brass-dark' : 'text-ink/55 hover:text-ink'
           }
         >
           {l.label}
@@ -28,7 +28,7 @@ export function AccountNav() {
       <button
         type="button"
         onClick={() => signOut({ callbackUrl: '/' })}
-        className="ml-auto text-obsidian/45 hover:text-obsidian"
+        className="ml-auto text-ink/45 hover:text-ink"
       >
         Sign out
       </button>

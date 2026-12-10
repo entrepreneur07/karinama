@@ -1,7 +1,9 @@
 import Link from 'next/link';
+import { InnerPageHero } from '@/components/InnerPageHero';
 import { DatabaseUnavailable } from '@/components/DatabaseUnavailable';
 import { isDatabaseUnavailable } from '@/lib/dbUnavailable';
 import { getCategories } from '@/lib/serverData';
+import { PAGE_BACKGROUNDS } from '@/lib/pageBackgrounds';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const revalidate = 300;
@@ -25,31 +27,35 @@ export default async function BlogsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-      <p className="text-[10px] uppercase tracking-[0.35em] text-brass-dark">Journal</p>
-      <h1 className="mt-4 font-display text-4xl md:text-5xl text-obsidian">Field notes</h1>
-      <p className="mt-4 max-w-xl text-obsidian/70 leading-relaxed">
-        Cluster stories, artisan lanes, and export documentation — organised by collection.
-      </p>
-      <ul className="mt-16 space-y-0 border-t border-obsidian/10">
-        {categories.map((c) => (
-          <li key={c.id} className="border-b border-obsidian/10">
-            <Link
-              href={`/${c.slug}`}
-              className="-mx-2 flex flex-col gap-2 px-2 py-10 transition-colors hover:bg-kora-dark sm:flex-row sm:items-center sm:justify-between"
-            >
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.32em] text-brass-dark">{c.name}</p>
-                <p className="mt-2 font-display text-2xl text-obsidian">{c.tagline}</p>
-                <p className="mt-2 text-sm text-obsidian/55 max-w-lg">{c.description}</p>
-              </div>
-              <span className="text-[10px] uppercase tracking-[0.3em] text-obsidian/40 shrink-0">
-                Explore →
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <>
+      <InnerPageHero
+        image={PAGE_BACKGROUNDS.journal}
+        script="यात्रा"
+        eyebrow="Journal"
+        title="Field notes"
+        description="Cluster stories, artisan lanes, and export documentation — organised by collection."
+      />
+      <div className="texture-grain bg-kora">
+        <ul className="mx-auto max-w-6xl border-t border-brass/10 px-4 sm:px-6">
+          {categories.map((c) => (
+            <li key={c.id} className="border-b border-brass/10">
+              <Link
+                href={`/${c.slug}`}
+                className="-mx-2 flex flex-col gap-2 px-2 py-10 transition-colors hover:bg-kora-dark/60 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-brass">{c.name}</p>
+                  <p className="mt-2 font-display text-2xl font-normal text-ink">{c.tagline}</p>
+                  <p className="mt-2 max-w-lg text-sm leading-relaxed text-ink-muted">{c.description}</p>
+                </div>
+                <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.3em] text-ink/45">
+                  Explore →
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
   );
 }

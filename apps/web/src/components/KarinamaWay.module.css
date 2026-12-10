@@ -1,0 +1,91 @@
+/* Colours sampled from the karinama.com homepage */
+.section {
+  --kn-card: #1a120e;
+  --kn-cream: #e5d5ad;
+  --kn-gold: #c19f6e;
+  --kn-emblem: #b18757;
+  --kn-muted: #b5aa9a;
+  --kn-line: rgba(193, 159, 110, 0.28);
+  --kn-display: var(--kn-font-display, "Cormorant Garamond"), Georgia, serif;
+
+  background: var(--kn-bg, #140e0b);
+  font-family: var(--kn-font-body, "Source Sans 3"), system-ui, sans-serif;
+  padding: clamp(64px, 9vw, 120px) 20px;
+}
+
+.header { text-align: center; margin: 0 auto 56px; }
+.script { margin: 0 0 14px; color: var(--kn-gold); font-size: 1.05rem; }
+.heading {
+  margin: 0;
+  color: var(--kn-cream);
+  font-family: var(--kn-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+}
+.sub {
+  margin: 18px 0 0;
+  color: var(--kn-gold);
+  font-size: 0.8rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.grid {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 1200px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--kn-card);
+  border: 1px solid var(--kn-line);
+  padding: 44px 22px 48px;
+  text-align: center;
+}
+
+/* Gold roundel, echoing the Karinama emblem */
+.medallion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 30px;
+  border-radius: 50%;
+  background: var(--kn-emblem);
+  color: var(--kn-bg);
+  box-shadow: inset 0 0 0 4px var(--kn-emblem), inset 0 0 0 5px rgba(20, 14, 11, 0.65);
+}
+
+.icon { width: 66px; height: 66px; }
+
+.title {
+  margin: 0 0 14px;
+  color: var(--kn-cream);
+  font-family: var(--kn-display);
+  font-weight: 500;
+  font-size: 1.55rem;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-wrap: balance;
+}
+.line {
+  margin: 0;
+  color: var(--kn-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+@media (max-width: 960px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
+}
+@media (max-width: 540px) {
+  .grid { grid-template-columns: 1fr; max-width: 360px; gap: 14px; }
+}

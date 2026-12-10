@@ -1,3 +1,11 @@
+export const IMAGE_CREDITS: Record<string, string> = {
+  '/backgrounds/kitchen-copper.jpg': 'Photo: Colin Watts / Unsplash',
+  '/backgrounds/craft-hands.jpg': 'Photo: Amrit Das / Unsplash',
+  '/backgrounds/decor-bazaar.jpg': 'Photo: Felis Amafeles / Unsplash',
+  '/backgrounds/artist-wheel.jpg': 'Photo: Rahim Saikat / Unsplash',
+  '/hero/hero-01.jpg': 'Karinama atelier set',
+};
+
 export const PAGE_BACKGROUNDS = {
   kitchen: '/backgrounds/kitchen-copper.jpg',
   dining: '/backgrounds/craft-hands.jpg',

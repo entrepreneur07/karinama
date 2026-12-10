@@ -1,15 +1,24 @@
+import Link from 'next/link';
+import { OrnamentRule } from '@/components/OrnamentRule';
+import { ScriptAccent } from '@/components/ScriptAccent';
 import { databaseUnavailableMessage } from '@/lib/dbUnavailable';
 
 export function DatabaseUnavailable() {
   return (
-    <div className="mx-auto max-w-xl px-6 py-20 text-center">
-      <p className="text-[10px] uppercase tracking-[0.35em] text-brass-dark">Connection</p>
-      <h1 className="mt-4 font-display text-3xl text-obsidian">Database unavailable</h1>
-      <p className="mt-4 text-sm text-obsidian/65 leading-relaxed">{databaseUnavailableMessage()}</p>
-      <p className="mt-6 text-xs text-obsidian/45">
-        Wake Neon in the console (SQL → <code className="text-obsidian/70">SELECT 1</code>), then
-        refresh. Restart <code className="text-obsidian/70">npm run dev</code> after env changes.
-      </p>
+    <div className="texture-grain flex min-h-[50vh] items-center justify-center bg-kora px-4 py-20">
+      <div className="max-w-xl text-center">
+        <ScriptAccent />
+        <OrnamentRule className="mx-auto mt-4 max-w-[6rem]" />
+        <p className="mt-8 text-[10px] font-semibold uppercase tracking-[0.35em] text-brass">Connection</p>
+        <h1 className="mt-4 font-display text-3xl font-normal text-ink">Studio ledger paused</h1>
+        <p className="mt-4 text-sm leading-relaxed text-ink-muted">{databaseUnavailableMessage()}</p>
+        <p className="mt-6 text-xs text-ink/45">
+          Wake Neon in the console (SQL → <code className="text-ink/70">SELECT 1</code>), then refresh.
+        </p>
+        <Link href="/" className="nav-chip mt-8 inline-flex">
+          Return home
+        </Link>
+      </div>
     </div>
   );
 }

@@ -66,34 +66,34 @@ export function OrderTrackClient({
 
   return (
     <div>
-      <form onSubmit={onSubmit} className="mx-auto max-w-md space-y-4 text-left">
+      <form onSubmit={onSubmit} className="w-full space-y-4 text-left">
         <div>
-          <label className="block text-xs font-medium text-obsidian/75">
+          <label className="block text-xs font-medium text-ink/75">
             Order reference
             <input
               value={orderId}
               onChange={(e) => setOrderId(e.target.value)}
               required
               readOnly={useTrackingToken && Boolean(initialToken)}
-              className="mt-1 w-full border border-obsidian/15 bg-kora px-3 py-2 text-sm"
+              className="atelier-field"
               placeholder="From confirmation page or email"
             />
           </label>
         </div>
         {showPhoneFields ? (
           <div>
-            <label className="block text-xs font-medium text-obsidian/75">
+            <label className="block text-xs font-medium text-ink/75">
               Mobile number
               <input
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 required
                 type="tel"
-                className="mt-1 w-full border border-obsidian/15 bg-kora px-3 py-2 text-sm"
+                className="atelier-field"
                 placeholder="10-digit number used on order"
               />
             </label>
-            <p className="mt-2 text-xs text-obsidian/50">
+            <p className="mt-2 text-xs text-ink/50">
               Use the mobile you gave at checkout. If you only have an email link, open the full
               tracking URL from your confirmation page.
             </p>
@@ -103,22 +103,22 @@ export function OrderTrackClient({
           <button
             type="submit"
             disabled={loading}
-            className="w-full border border-obsidian bg-obsidian py-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-kora disabled:opacity-60"
+            className="btn-atelier w-full justify-center py-3.5 disabled:opacity-60"
           >
             {loading ? 'Looking up…' : 'Track order'}
           </button>
         ) : loading ? (
-          <p className="text-center text-sm text-obsidian/55">Loading order…</p>
+          <p className="text-center text-sm text-ink/55">Loading order…</p>
         ) : null}
       </form>
 
       {error ? (
         <div className="mx-auto mt-8 max-w-md space-y-3 text-center">
-          <p className="text-sm text-red-900">{error}</p>
+          <p className="text-sm form-error">{error}</p>
           {!showPhoneFields ? null : initialToken ? (
             <button
               type="button"
-              className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brass-dark hover:underline"
+              className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brass hover:underline"
               onClick={() => {
                 setUseTrackingToken(true);
                 setError(null);
@@ -131,7 +131,7 @@ export function OrderTrackClient({
         </div>
       ) : null}
       {order ? (
-        <div className="mx-auto mt-12 max-w-lg border-t border-obsidian/10 pt-12">
+        <div className="mx-auto mt-12 max-w-lg border-t border-brass/10 pt-12">
           <OrderStatusTimeline order={order} />
         </div>
       ) : null}

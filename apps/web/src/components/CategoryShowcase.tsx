@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { InnerPageHero } from '@/components/InnerPageHero';
 import { ProductCard } from '@/components/ProductCard';
+import { SectionIntro } from '@/components/SectionIntro';
 import { PAGE_BACKGROUNDS } from '@/lib/pageBackgrounds';
 import type { Category } from '@/lib/api';
 
@@ -24,23 +25,23 @@ export function CategoryShowcase({ category }: { category: Category }) {
         description={category.description}
       />
 
-      <section className="mx-auto max-w-6xl bg-kora px-4 py-14 sm:px-6 sm:py-20">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-obsidian/65 sm:tracking-[0.35em]">
-            {category.products?.length ?? 0} object
-            {(category.products?.length ?? 0) === 1 ? '' : 's'}
-          </p>
-          <Link
-            href="/objects"
-            className="text-[10px] font-semibold uppercase tracking-[0.3em] text-obsidian/70 hover:text-brass-dark"
-          >
+      <section className="texture-grain border-t border-brass/10 bg-kora">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+          <div className="mb-12 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+          <SectionIntro
+            align="left"
+            eyebrow={`${category.products?.length ?? 0} piece${(category.products?.length ?? 0) === 1 ? '' : 's'}`}
+            title={`Objects for ${category.name.toLowerCase()}`}
+          />
+          <Link href="/objects" className="nav-chip shrink-0 self-start sm:self-auto">
             Full catalog →
           </Link>
-        </div>
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {category.products?.map((p) => (
-            <ProductCard key={p.id} product={p} />
-          ))}
+          </div>
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {category.products?.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
         </div>
       </section>
     </>
