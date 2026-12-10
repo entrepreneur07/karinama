@@ -11,7 +11,8 @@ import { DatabaseUnavailable } from '@/components/DatabaseUnavailable';
 import { isDatabaseUnavailable } from '@/lib/dbUnavailable';
 import { getArtist, getCatalogSlugs } from '@/lib/serverData';
 import { CONTENT_IMAGE_QUALITY } from '@/lib/imageDefaults';
-import { buildPageMetadata, truncateMetaDescription } from '@/lib/seo';
+import { ArtistJsonLd } from '@/components/seo/ArtistJsonLd';
+import { buildArtistMetadata } from '@/lib/seo';
 
 export const revalidate = 300;
 
@@ -30,11 +31,7 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   try {
     const a = await getArtist(slug);
-    return buildPageMetadata({
-      title: a.name,
-      description: truncateMetaDescription(a.bio),
-      path: `/artists/${slug}`,
-    });
+    return buildArtistMetadata(a);
   } catch {
     return { title: 'Artist' };
   }
@@ -54,7 +51,9 @@ export default async function ArtistPage({ params }: Props) {
   }
 
   return (
-    <div className="texture-grain bg-kora">
+    <>
+      <ArtistJsonLd artist={artist} />
+      <div className="texture-grain bg-kora">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
         <div className="text-center lg:text-left">
           <ScriptAccent>कारीगर</ScriptAccent>
@@ -120,6 +119,7 @@ export default async function ArtistPage({ params }: Props) {
           </Link>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 }

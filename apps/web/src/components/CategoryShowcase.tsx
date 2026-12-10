@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { InnerPageHero } from '@/components/InnerPageHero';
 import { ProductCard } from '@/components/ProductCard';
+import { CategoryJsonLd } from '@/components/seo/CategoryJsonLd';
 import { SectionIntro } from '@/components/SectionIntro';
 import { PAGE_BACKGROUNDS } from '@/lib/pageBackgrounds';
 import type { Category } from '@/lib/api';
@@ -17,8 +18,10 @@ export function CategoryShowcase({ category }: { category: Category }) {
 
   return (
     <>
+      <CategoryJsonLd category={category} />
       <InnerPageHero
         image={hero}
+        imageAlt={`${category.name} — traditional Indian handcrafted objects by Karinama`}
         eyebrow="Karinama"
         title={category.name}
         tagline={category.tagline ?? undefined}

@@ -1,9 +1,13 @@
 import { Suspense } from 'react';
 import { CustomerLoginForm } from '@/components/account/CustomerLoginForm';
+import { noIndexMetadata } from '@/lib/noIndexMetadata';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata = { title: 'Sign in', robots: { index: false, follow: false } };
+export const metadata = noIndexMetadata(
+  'Sign in',
+  'Sign in to view your Karinama orders and saved delivery details.',
+);
 
 function LoginInner() {
   const showGoogle = Boolean(

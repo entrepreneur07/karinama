@@ -29,7 +29,7 @@ export function LandingHero() {
         <div className="absolute inset-0">
           <Image
             src={HERO_IMAGE}
-            alt=""
+            alt="Traditional Indian handcrafted kitchen, brass, and artisan atelier — Karinama"
             fill
             priority
             quality={HERO_IMAGE_QUALITY}

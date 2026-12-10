@@ -8,6 +8,7 @@ import { DatabaseUnavailable } from '@/components/DatabaseUnavailable';
 import { isDatabaseUnavailable } from '@/lib/dbUnavailable';
 import { getArtists } from '@/lib/serverData';
 import { CONTENT_IMAGE_QUALITY } from '@/lib/imageDefaults';
+import { ArtistsIndexJsonLd } from '@/components/seo/ArtistsIndexJsonLd';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const revalidate = 300;
@@ -42,7 +43,9 @@ export default async function ArtistsPage() {
 
   return (
     <>
+      <ArtistsIndexJsonLd artists={artists} />
       <InnerPageHero
+        imageAlt="Indian master artisans and craft clusters partnered with Karinama"
         image={PAGE_BACKGROUNDS.artists}
         script="कारीगर"
         eyebrow="The hands"

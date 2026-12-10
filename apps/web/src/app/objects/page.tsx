@@ -6,6 +6,7 @@ import { typeLabel } from '@/lib/typography';
 import { DatabaseUnavailable } from '@/components/DatabaseUnavailable';
 import { isDatabaseUnavailable } from '@/lib/dbUnavailable';
 import { getCategories, getProducts } from '@/lib/serverData';
+import { CatalogJsonLd } from '@/components/seo/CatalogJsonLd';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const revalidate = 300;
@@ -31,7 +32,9 @@ export default async function ObjectsPage() {
 
   return (
     <>
+      <CatalogJsonLd products={products} />
       <InnerPageHero
+        imageAlt="Karinama catalog of traditional Indian kitchen, dining, and home objects"
         image={PAGE_BACKGROUNDS.catalog}
         eyebrow="Catalog"
         title="Objects"

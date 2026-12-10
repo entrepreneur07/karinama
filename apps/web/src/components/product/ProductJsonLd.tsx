@@ -1,12 +1,15 @@
 import type { Product } from '@/lib/api';
-import { organizationJsonLd, productJsonLd } from '@/lib/seo';
+import { JsonLdScript } from '@/components/seo/JsonLdScript';
+import { breadcrumbJsonLd, productJsonLd } from '@/lib/seo';
 
 export function ProductJsonLd({ product }: { product: Product }) {
-  const data = [organizationJsonLd, productJsonLd(product)];
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
-  );
+  const crumbs = breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    ...(product.category
+      ? [{ name: product.category.name, path: `/${product.category.slug}` }]
+      : [{ name: 'Objects', path: '/objects' }]),
+    { name: product.name, path: `/objects/${product.slug}` },
+  ]);
+
+  return <JsonLdScript data={[productJsonLd(product), crumbs]} />;
 }

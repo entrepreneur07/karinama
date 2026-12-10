@@ -1,10 +1,6 @@
-import { organizationJsonLd } from '@/lib/seo';
+import { JsonLdScript } from '@/components/seo/JsonLdScript';
+import { buildSiteGraphJsonLd } from '@/lib/seo';
 
 export function SiteOrganizationJsonLd() {
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-    />
-  );
+  return <JsonLdScript data={buildSiteGraphJsonLd()} />;
 }

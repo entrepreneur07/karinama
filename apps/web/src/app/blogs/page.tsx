@@ -9,7 +9,7 @@ import { buildPageMetadata } from '@/lib/seo';
 export const revalidate = 300;
 
 export const metadata = buildPageMetadata({
-  title: 'Blogs',
+  title: 'Field notes',
   description:
     'Karinama field notes — cluster visits, craft documentation, and stories behind traditional Indian kitchen, dining, and home collections.',
   path: '/blogs',

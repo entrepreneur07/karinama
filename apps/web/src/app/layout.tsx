@@ -4,6 +4,8 @@ import { Analytics } from '@vercel/analytics/react';
 import { LayoutShell } from '@/components/LayoutShell';
 import { AppSessionProvider } from '@/components/providers/AppSessionProvider';
 import { SiteOrganizationJsonLd } from '@/components/SiteOrganizationJsonLd';
+import { getSiteUrl } from '@/lib/siteUrl';
+import { googleSiteVerificationMetadata } from '@/lib/seo';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({
@@ -20,6 +22,8 @@ const sourceSans = Source_Sans_3({
   display: 'swap',
 });
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
   title: {
     default: 'Karinama — Chronicles of the Hand',
@@ -27,7 +31,8 @@ export const metadata: Metadata = {
   },
   description:
     'Karinama — Indian handcrafted kitchen, dining, and home objects with documented artisan provenance.',
-  metadataBase: new URL('https://www.karinama.com'),
+  metadataBase: new URL(siteUrl),
+  ...googleSiteVerificationMetadata(),
   icons: {
     icon: [{ url: '/icon.png', type: 'image/png', sizes: '32x32' }],
     shortcut: '/favicon.ico',

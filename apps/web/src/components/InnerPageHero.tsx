@@ -13,6 +13,7 @@ type InnerPageHeroProps = {
   title: string;
   tagline?: string;
   description?: string;
+  imageAlt?: string;
   children?: React.ReactNode;
 };
 
@@ -24,6 +25,7 @@ export function InnerPageHero({
   title,
   tagline,
   description,
+  imageAlt,
   children,
 }: InnerPageHeroProps) {
   const credit = IMAGE_CREDITS[image];
@@ -33,7 +35,7 @@ export function InnerPageHero({
       <div className="atelier-photo atelier-photo--editorial absolute inset-0">
         <Image
           src={image}
-          alt=""
+          alt={imageAlt ?? `${title} — Karinama handcrafted objects`}
           fill
           priority
           quality={HERO_IMAGE_QUALITY}

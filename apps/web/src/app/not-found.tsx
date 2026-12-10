@@ -1,6 +1,13 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { OrnamentRule } from '@/components/OrnamentRule';
 import { ScriptAccent } from '@/components/ScriptAccent';
+
+export const metadata: Metadata = {
+  title: 'Page not found',
+  description: 'This page is not in the Karinama chronicle.',
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (
